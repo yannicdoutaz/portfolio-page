@@ -422,6 +422,8 @@ body > header:not(.kopfzeile) nav a {
 /* ---------- Abschnitte ---------- */
 .abschnitt {
     padding: var(--abstand-xl) var(--rand) 0;
+    /* Ankersprung: das obere Polster grösstenteils überspringen, damit über dem Titel nur ein kleiner Rand bleibt */
+    scroll-margin-top: calc(var(--abstand-s) - var(--abstand-xl));
 }
 
 .abschnitt-kopf {
