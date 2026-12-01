@@ -310,7 +310,6 @@ Der Nachname in Anton über die ganze Breite (bis 20.5rem), in Moosfläche auf W
 
 Stand des Builds vom 17.11.2026, noch nicht Teil des Systems:
 
-- **Schriften:** Anton und Familjen Grotesk laden über Google Fonts (`@import` in `css/style.css`). Eigene Schriftdateien im Repo sind geplant.
 - **Formular:** Das Feldset ist deaktiviert, bis der Versand über Formspree angeschlossen ist. Der gedämpfte Zustand mit Hinweis ist eine Übergangslösung, keine Regel für künftige Formulare.
 - **Unterseiten:** Galerie und Projekt-Unterseiten übernehmen bisher nur Farben, Schrift und einfache Ersatzregeln für Kopfzeile, Inhalt und Fuss. Ihr eigener Aufbau im Stil folgt.
 - **Bilder:** Bis auf das Porträt sind alle Bildfelder Platzhalter.

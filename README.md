@@ -54,8 +54,8 @@ responsiv und mit Menü für das Handy. Offen sind echte Projektbilder, die Unte
 neuen Stil, die Galerie sowie Versand und Validierung des Formulars. Siehe die
 [Issues](https://github.com/yannicdoutaz/portfolio-page/issues).
 
-Schriften: Anton und Familjen Grotesk (SIL Open Font License), derzeit über Google Fonts
-eingebunden.
+Schriften: Anton und Familjen Grotesk (SIL Open Font License), selbst gehostet unter
+`assets/fonts/` mit den Lizenztexten. Die Seite fragt keine Schriften bei Google an.
 
 ## KI-Nutzung
 
