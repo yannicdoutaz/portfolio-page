@@ -20,6 +20,15 @@
         ],
         "createdAt": "2026-11-17T15:23:45.131Z",
         "reason": "Claude: false positive, the notes inside image fields are absolutely positioned with 1rem inset; detector reads the field as flush"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "rechtliches.html"
+        ],
+        "createdAt": "2026-12-01T23:14:18.627Z",
+        "reason": "Claude: false positive, rechtliches.html contains no .band element; detector reads the marquee animation from the shared css/style.css (Laufband chosen by Yannic, Entscheid 003)"
       }
     ]
   }

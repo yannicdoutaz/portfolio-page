@@ -928,6 +928,12 @@ body > header:not(.kopfzeile) nav a {
     border-top: 1px solid #2b3326;
 }
 
+.fuss-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+}
+
 /* Unterseiten: einfacher Rahmen, bis sie neu gestaltet sind */
 main:not(.start) {
     max-width: calc(var(--breite-text) + 2 * var(--rand));
@@ -943,6 +949,11 @@ main:not(.start) h1 {
 main:not(.start) h2 {
     margin: 2.5rem 0 1rem;
     font-size: var(--titel-m);
+}
+
+/* Impressum: Adresse ohne die kursive Standardschrift des Browsers */
+main:not(.start) address {
+    font-style: normal;
 }
 
 body > footer:not(.schluss) {

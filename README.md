@@ -9,6 +9,7 @@ Portfolioseite von Yannic Doutaz, Einzelarbeit im Modul EWEB Web Engineering (BF
 
 ```
 index.html                 Startseite: Hero mit Bildmosaik, Über mich, Bereiche, Projekte, Kontakt
+rechtliches.html           Impressum und Datenschutz
 hauptner-coverfoto.html    Projekt: Coverfoto Herbstkatalog, Hauptner Jagd
 reka-abschiedsfilm.html    Projekt: Abschiedsfilm, Reka
 galerie.html               Fotogalerie
