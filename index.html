@@ -238,6 +238,21 @@
                 </article>
             </div>
         </section>
+
+        <section id="als-naechstes" class="abschnitt">
+            <div class="abschnitt-kopf">
+                <h2>Als Nächstes</h2>
+            </div>
+
+            <!-- js/main.js füllt die Liste mit Projekten, die in data/projekte.json "status": "geplant" haben.
+                 Gibt es keine, bleibt der Aufruf stehen. Ohne JavaScript ist ebenfalls der Aufruf sichtbar. -->
+            <div id="geplant-liste" class="projekt-liste" hidden></div>
+
+            <div id="geplant-aufruf" class="aufruf">
+                <p class="einstieg">Gerade ist nichts geplant. Vielleicht wird deine Idee das nächste Projekt.</p>
+                <a class="knopf knopf--gold" href="#kontakt">Sei das nächste Projekt <span class="knopf-kreis"><svg aria-hidden="true"><use href="#pfeil"/></svg></span></a>
+            </div>
+        </section>
     </main>
 
     <footer id="kontakt" class="schluss">

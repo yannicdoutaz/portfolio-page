@@ -1,4 +1,4 @@
-// Startseite: Menü auf dem Handy, Reiter «Bereiche», Projektkarten mit Filter.
+// Startseite: Menü auf dem Handy, Reiter «Bereiche», Projektkarten mit Filter, Abschnitt «Als Nächstes».
 // Alles baut auf funktionierendem HTML auf: Ohne JavaScript bleibt die Seite vollständig.
 
 // Ab hier läuft JavaScript: CSS darf Navigation und Bereiche einklappen.
@@ -187,6 +187,21 @@ function filtere(liste, filterLeiste, id) {
     }
 }
 
+// ---------- Als Nächstes ----------
+
+// Gibt es geplante Projekte, ersetzen ihre Karten den Aufruf «Sei das nächste Projekt».
+// Gibt es keine, bleibt der Aufruf aus dem HTML stehen.
+function zeigeGeplante(geplante, labels) {
+    const liste = document.getElementById("geplant-liste");
+    const aufruf = document.getElementById("geplant-aufruf");
+    if (!liste || !aufruf || geplante.length === 0) {
+        return;
+    }
+    liste.replaceChildren(...geplante.map((p) => erstelleKarte(p, labels.get(p.kategorie))));
+    liste.hidden = false;
+    aufruf.hidden = true;
+}
+
 async function zeigeProjekte() {
     const liste = document.getElementById("projekt-liste");
     const filterLeiste = document.getElementById("projekt-filter");
@@ -204,12 +219,17 @@ async function zeigeProjekte() {
 
     const labels = new Map(daten.kategorien.map((k) => [k.id, k.label]));
 
+    // Geplante Projekte erscheinen im Abschnitt «Als Nächstes», nicht in der Projektliste
+    const fertige = daten.projekte.filter((p) => p.status !== "geplant");
+    const geplante = daten.projekte.filter((p) => p.status === "geplant");
+    zeigeGeplante(geplante, labels);
+
     liste.replaceChildren(
-        ...daten.projekte.map((p) => erstelleKarte(p, labels.get(p.kategorie)))
+        ...fertige.map((p) => erstelleKarte(p, labels.get(p.kategorie)))
     );
 
     filterLeiste.replaceChildren(
-        erstelleFilterKnopf("alle", `Alle ${daten.projekte.length}`, true),
+        erstelleFilterKnopf("alle", `Alle ${fertige.length}`, true),
         ...daten.kategorien.map((k) => erstelleFilterKnopf(k.id, k.label, false))
     );
     filterLeiste.hidden = false;

@@ -787,6 +787,28 @@ body > header:not(.kopfzeile) nav a {
     height: 0.9rem;
 }
 
+/* ---------- Als Nächstes: geplante Projekte oder Aufruf ---------- */
+/* display: grid/flex würde das hidden-Attribut überschreiben, darum ausdrücklich ausblenden */
+.projekt-liste[hidden],
+.aufruf[hidden] {
+    display: none;
+}
+
+.aufruf {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--abstand-m) var(--abstand-l);
+    padding: var(--abstand-l) clamp(1.25rem, 4vw, 3rem);
+    background-color: var(--farbe-flaeche);
+    border-radius: var(--radius);
+}
+
+.aufruf .einstieg {
+    margin: 0;
+}
+
 /* ---------- Schluss: Kontakt und Fuss ---------- */
 .schluss {
     margin-top: var(--abstand-xl);

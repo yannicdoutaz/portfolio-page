@@ -14,8 +14,8 @@ hauptner-coverfoto.html    Projekt: Coverfoto Herbstkatalog, Hauptner Jagd
 reka-abschiedsfilm.html    Projekt: Abschiedsfilm, Reka
 galerie.html               Fotogalerie
 css/style.css              Design-Tokens, Layout
-js/main.js                 Projektkarten und Filter aus data/projekte.json
-data/projekte.json         Projektdaten (Titel, Kategorie, Text, Tags, Link)
+js/main.js                 Projektkarten, Filter und «Als Nächstes» aus data/projekte.json
+data/projekte.json         Projektdaten (Titel, Kategorie, Text, Tags, Link, Status)
 assets/img/                web-optimierte Bilder: Porträt und Logo von Yannic Doutaz
 docs/design/               Design-Prozess in Figma und Design-Entscheide
 ```
