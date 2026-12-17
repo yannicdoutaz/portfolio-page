@@ -1,0 +1,26 @@
+#!/bin/sh
+# Vor jedem Commit: neue oder geänderte Lightroom-Exporte fürs Web aufbereiten.
+# Aktivieren (einmal pro Gerät, im Projektordner): git config core.hooksPath tools/git-hooks
+# Einmal überspringen: git commit --no-verify
+
+cd "$(git rev-parse --show-toplevel)" || exit 0
+
+# Ohne Bild-Ordner (z. B. auf einem Gerät ohne Originale) gibt es nichts zu tun
+[ -d "Webseite - Bilder" ] || exit 0
+
+if ! python3 tools/bilder.py; then
+    # Fehlt Pillow oder exiftool, soll das keinen Commit blockieren. Nur warnen.
+    echo "Hinweis: tools/bilder.py ist fehlgeschlagen, Fotos wurden nicht geprüft." >&2
+    exit 0
+fi
+
+# Sind neue Web-Fotos oder ein neues Manifest entstanden, die noch nicht im Commit sind?
+offen=$(git status --porcelain -- assets/img/fotos data/fotos.json)
+if [ -n "$offen" ]; then
+    echo "Neue oder geänderte Web-Fotos sind noch nicht im Commit:" >&2
+    echo "$offen" >&2
+    echo "Prüfen, mit git add hinzufügen und erneut committen." >&2
+    exit 1
+fi
+
+exit 0

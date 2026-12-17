@@ -18,6 +18,7 @@ js/main.js                 Projektkarten, Filter und «Als Nächstes» aus data/
 data/projekte.json         Projektdaten (Titel, Kategorie, Text, Tags, Link, Status)
 assets/img/                web-optimierte Bilder: Porträt und Logo von Yannic Doutaz
 docs/design/               Design-Prozess in Figma und Design-Entscheide
+tools/                     Bild-Skript und Git-Hook
 ```
 
 Die Bild-Originale liegen in `Webseite - Bilder/` und sind per `.gitignore` von der
@@ -39,6 +40,14 @@ Ein Export ohne Urheber und Copyright in den Metadaten wird abgelehnt. Braucht P
 und exiftool. Den ganzen Ablauf für Fotos, fremde Bilder und PDFs als Diagramm zeigt
 [docs/prozess/bilder-und-dateien.md](docs/prozess/bilder-und-dateien.md), Urheber und
 offene Freigaben stehen in [docs/bildrechte.md](docs/bildrechte.md).
+
+Damit kein Foto vergessen geht, startet ein Git-Hook das Skript vor jedem Commit. Sind
+dabei neue Web-Fotos entstanden, hält der Hook den Commit an, bis sie hinzugefügt sind.
+Einmal pro Gerät aktivieren: `git config core.hooksPath tools/git-hooks`.
+
+Kundengalerien in voller Auflösung laufen bewusst nicht über diese Seite, weil GitHub
+Pages alles öffentlich ausliefert. Begründung und Weg:
+[Entscheid 004](docs/design/entscheide/004-kundengalerien-ausserhalb.md).
 
 ## Lokal starten
 
