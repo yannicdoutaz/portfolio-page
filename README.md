@@ -70,12 +70,67 @@ HTML vor dem Commit prüfen (gleiche Regeln wie die GitHub Action, `.htmlvalidat
 
 Die Startseite ist im Stil «Moos bei Nacht» gestaltet
 ([Design-Entscheid 003](docs/design/entscheide/003-visuelle-welt-moos-bei-nacht.md)),
-responsiv und mit Menü für das Handy. Offen sind echte Projektbilder, die Unterseiten im
-neuen Stil, die Galerie sowie Versand und Validierung des Formulars. Siehe die
+responsiv und mit Menü für das Handy. Galerie, Kontaktformular und der Abschnitt «Aus der
+Werkstatt» sind fertig. Offen sind die Unterseiten im neuen Stil und Bilder zu den Projekten
+aus Automatisierung und Studium. Siehe die
 [Issues](https://github.com/yannicdoutaz/portfolio-page/issues).
 
 Schriften: Anton und Familjen Grotesk (SIL Open Font License), selbst gehostet unter
 `assets/fonts/` mit den Lizenztexten. Die Seite fragt keine Schriften bei Google an.
+
+## Kriterien mit Belegen
+
+Wo im Code die Bewertungskriterien des Moduls umgesetzt sind. Die Links zeigen auf die
+Stelle im Code.
+
+**Erreichbarkeit:** https://yannicdoutaz.github.io/portfolio-page/ über GitHub Pages. Nach
+jedem Deployment prüft [.github/workflows/pruefen.yml](.github/workflows/pruefen.yml), ob
+die Live-Seite antwortet.
+
+**Responsivität**
+- Zwei Umbrüche für Tablet und Handy: [css/style.css#L1286](css/style.css#L1286) und
+  [#L1317](css/style.css#L1317), Menü-Knopf fürs Handy in [js/main.js](js/main.js).
+- Raster, die sich selbst anpassen, ohne Media Query: Projektkarten
+  [css/style.css#L744](css/style.css#L744), Galerie in Spalten
+  [#L1225](css/style.css#L1225).
+- Schriftgrössen und Abstände wachsen mit der Fensterbreite (`clamp()`,
+  [css/style.css#L71](css/style.css#L71)).
+- Bilder in mehreren Breiten mit `srcset`, der Browser lädt die passende Grösse
+  ([js/galerie.js](js/galerie.js), Dateien aus [tools/bilder.py](tools/bilder.py)).
+- Geprüft bei 320, 375, 768, 1024, 1440 und 1920 px: kein horizontales Scrollen.
+
+**Codequalität und Komplexität**
+- Trennung von HTML, CSS und JavaScript, ein Modul pro Aufgabe in [js/](js/), Design-Tokens
+  als CSS-Variablen ([css/style.css#L49](css/style.css#L49)).
+- Dynamische Inhalte: Projekte und Filter aus JSON
+  ([js/main.js#L99](js/main.js#L99)), sicher mit `textContent` statt `innerHTML`
+  ([#L129](js/main.js#L129)).
+- Formularvalidierung mit Meldung beim Feld und Fokus auf den ersten Fehler
+  ([js/formular.js#L8](js/formular.js#L8), [#L90](js/formular.js#L90)).
+- API-Integration mit Datenkombination: Repository, Sprachen und Commits aus der GitHub-API
+  gleichzeitig geladen ([js/github.js#L165](js/github.js#L165)).
+- Caching: Antworten im `localStorage`, danach Rückfrage mit ETag; Antworten mit 304 zählen
+  nicht gegen das Limit ([js/github.js#L36](js/github.js#L36)).
+- Pagination: ältere Commits seitenweise über den `Link`-Header
+  ([js/github.js#L76](js/github.js#L76)), Laden erst in Sichtweite
+  ([#L208](js/github.js#L208)).
+- Third-Party-Bibliothek: PhotoSwipe für die Grossansicht, der Hauptteil lädt erst beim
+  ersten Klick ([js/galerie.js#L84](js/galerie.js#L84)).
+- Bild-Skript in Python: Wasserzeichen, Urheber-Metadaten, Manifest für die Galerie
+  ([tools/bilder.py#L77](tools/bilder.py#L77), [#L116](tools/bilder.py#L116)).
+- Automatische HTML-Prüfung bei jedem Push ([.htmlvalidate.json](.htmlvalidate.json)).
+
+**Commit-History:** kleine Commits mit beschreibenden Nachrichten seit Oktober 2026,
+siehe [Verlauf](https://github.com/yannicdoutaz/portfolio-page/commits/main/). Die
+Startseite zeigt die letzten Commits live im Abschnitt «Aus der Werkstatt».
+
+**Gestaltung und Funktionalität**
+- Gestaltungssystem «Moos bei Nacht» in [DESIGN.md](DESIGN.md), Weg dahin mit Varianten in
+  Figma in [docs/design/](docs/design/).
+- Bedienbar mit Tastatur: Reiter mit Pfeiltasten ([js/main.js#L56](js/main.js#L56)),
+  Menü mit Escape, Grossansicht mit Pfeiltasten und Escape.
+- Weniger Bewegung, wenn das System es verlangt
+  ([css/style.css#L406](css/style.css#L406)).
 
 ## KI-Nutzung
 
@@ -85,6 +140,10 @@ Claude hilft beim Entwerfen und Prüfen von HTML, CSS und JavaScript, erklärt C
 und recherchiert Bibliotheken und APIs. Für das Redesign hat Claude Gestaltungsvarianten
 in Figma entworfen und die gewählte Variante in HTML, CSS und JavaScript umgesetzt. Ich
 prüfe jeden Vorschlag, bevor er ins Repo kommt.
+
+Im Dezember 2026 hat Claude das Kontaktformular, den Abschnitt «Aus der Werkstatt», die
+Galerie mit PhotoSwipe und diesen Abschnitt mit Belegen geschrieben, die Fotos ausgewählt
+und aufbereitet sowie die Alt-Texte entworfen. Die Auswahl und die Texte habe ich geprüft.
 
 Commits, an denen Claude mitgeschrieben hat, tragen in der Nachricht eine Zeile
 `KI: …` mit Angabe, wofür KI eingesetzt wurde.
