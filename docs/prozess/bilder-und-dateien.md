@@ -53,7 +53,8 @@ flowchart LR
 | Dateiname | sprechend, z. B. `haslimoos-jaeger-nebel.jpg` | wird zum Namen der Web-Datei |
 
 Der Unterordner bestimmt die Kategorie in der Galerie: `natur`, `auftraege`, `sport`, `making-of`.
-Andere Ordner (z. B. ein ganzes Shooting zur Auswahl) lässt das Skript liegen.
+Das Skript liest nur die oberste Ebene. Ganze Shootings und Rohdateien liegen darum in
+`<kategorie>/originale/`, Material von Kunden in `auftraege/material/`, beides lässt es liegen.
 
 ### Warum Wasserzeichen und Metadaten im Bild und nicht auf der Webseite
 
@@ -110,3 +111,19 @@ flowchart LR
   «Fast Web View» ordnet die Datei so, dass PDF.js die erste Seite zeigen kann, bevor der
   Rest geladen ist. PDF.js wird erst beim Klick geladen, die Seite bleibt bis dahin leicht.
   Status: zurzeit nicht nötig, der einzige Katalog läuft über C1.
+
+## 6. Weg D: Videos
+
+```mermaid
+flowchart LR
+    orig[("Videos/kategorie/<br/>Original, nicht im Repo")] --> skript["tools/video.sh"]
+    skript --> an["Tonspur entfernen (-an)<br/>1280 px, MP4 und WebM"]
+    an --> poster["Posterbild als WebP"]
+    poster --> pruef{"ffprobe:<br/>Tonspur übrig?"}
+    pruef -->|"Ja"| stopp["Abbruch"]
+    pruef -->|"Nein"| ziel[("assets/video/")]
+```
+
+- Tonspur immer aus der Datei entfernen, nicht nur `muted` setzen: Wer die Datei herunterlädt, hörte sonst den Ton.
+- Zielgrösse unter 20 MB pro Datei. GitHub lehnt Dateien über 100 MB ab, Originale gehören nie ins Repo.
+- Einbau mit `<video controls muted playsinline loop preload="none" poster="…">`, ohne `autoplay`. Bildunterschrift und eine Beschreibung des Inhalts über `aria-describedby`.

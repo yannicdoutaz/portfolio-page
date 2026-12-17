@@ -21,14 +21,17 @@ js/galerie.js              Galerie aus data/fotos.json: Filter, Grossansicht mit
 data/projekte.json         Projektdaten (Titel, Kategorie, Text, Tags, Link, Status)
 data/fotos.json            Fotoliste für die Galerie, erzeugt von tools/bilder.py
 assets/img/                web-optimierte Bilder: Porträt, Logo, Fotos (fotos/, mit Wasserzeichen)
+assets/video/              Video ohne Tonspur (MP4 und WebM) mit Posterbild
 assets/vendor/photoswipe/  PhotoSwipe 5.4.4 (MIT) für die Grossansicht, selbst gehostet
 .github/workflows/         Automatische Prüfung: HTML bei jedem Push, Live-Seite nach jedem Deployment
 docs/design/               Design-Prozess in Figma und Design-Entscheide
-tools/                     Bild-Skript und Git-Hook
+tools/                     Bild-Skript, Video-Skript und Git-Hook
 ```
 
-Die Bild-Originale liegen in `Webseite - Bilder/` und sind per `.gitignore` von der
-Versionierung ausgeschlossen. Ins Repo kommen nur Exporte für das Web.
+Die Originale liegen in `Webseite - Bilder/` (Fotos) und `Videos/` (Filme) und sind per
+`.gitignore` von der Versionierung ausgeschlossen. Ins Repo kommen nur Exporte für das Web.
+Pro Kategorie liegen die Web-Auswahl oben und die Rohdateien in `originale/`, Material von
+Kunden (PDFs, Screenshots) in `auftraege/material/`.
 
 ## Fotos aufbereiten
 
@@ -47,6 +50,17 @@ Ein Export ohne Urheber und Copyright in den Metadaten wird abgelehnt. Braucht P
 und exiftool. Den ganzen Ablauf für Fotos, fremde Bilder und PDFs als Diagramm zeigt
 [docs/prozess/bilder-und-dateien.md](docs/prozess/bilder-und-dateien.md), Urheber und
 offene Freigaben stehen in [docs/bildrechte.md](docs/bildrechte.md).
+
+## Video aufbereiten
+
+`tools/video.sh` macht aus einem Original eine Web-Fassung in `assets/video/`: H.264 (MP4)
+und VP9 (WebM) in 1280 px Breite, dazu ein Posterbild als WebP. Die Tonspur wird dabei
+entfernt (`ffmpeg -an`), `muted` im HTML würde sie nur stummschalten. Am Schluss prüft das
+Skript mit `ffprobe`, dass keine Tonspur übrig ist. Braucht ffmpeg und cwebp.
+
+```
+tools/video.sh "Videos/natur/Hobbyvideo Jagd und Wildtierfotografie.mp4" jagd-und-wildtiere 128
+```
 
 Damit kein Foto vergessen geht, startet ein Git-Hook das Skript vor jedem Commit. Sind
 dabei neue Web-Fotos entstanden, hält der Hook den Commit an, bis sie hinzugefügt sind.
