@@ -54,6 +54,7 @@
     --farbe-linie: #3c4535;
     --farbe-gold: #d8b04c;         /* einzige Signalfarbe: Aktionen, Bögen */
     --farbe-auf-gold: #1b2117;
+    --farbe-fehler: #ec9a7c;       /* Rostrot, nur für Fehlermeldungen im Formular */
     /* Erdtöne nur für Bildfelder */
     --ton-oliv: #56633a;
     --ton-rinde: #7a5b3a;
@@ -894,19 +895,6 @@ body > header:not(.kopfzeile) nav a {
     min-width: 0;
 }
 
-/* Solange der Versand fehlt: Felder sichtbar, aber gedämpft und nicht bedienbar */
-.formular fieldset:disabled {
-    opacity: 0.55;
-}
-
-.formular fieldset:disabled .knopf {
-    cursor: not-allowed;
-}
-
-.formular fieldset:disabled textarea {
-    resize: none;
-}
-
 .formular-hinweis {
     margin: 0;
     padding: 0.9rem 1.1rem;
@@ -920,6 +908,39 @@ body > header:not(.kopfzeile) nav a {
 .formular textarea:focus-visible {
     border-color: var(--farbe-gold);
     outline: none;
+}
+
+/* Meldungen beim Feld: Hilfe leise, Fehler in Rostrot und mit Rahmen, damit sie nicht nur über die Farbe auffallen */
+.feld-hilfe,
+.feld-fehler {
+    margin: 0.45rem 0 0;
+    font-size: 0.8125rem;
+}
+
+.feld-hilfe {
+    color: var(--farbe-text-leise);
+}
+
+.feld-fehler {
+    font-weight: 600;
+    color: var(--farbe-fehler);
+}
+
+.feld-fehler::before {
+    content: "! ";
+}
+
+.formular [aria-invalid="true"] {
+    border-color: var(--farbe-fehler);
+}
+
+.formular-status:empty {
+    display: none;
+}
+
+.formular-status {
+    margin: 0;
+    font-size: var(--text-s);
 }
 
 .formular .knopf {

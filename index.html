@@ -9,6 +9,7 @@
     <link rel="icon" type="image/png" href="assets/img/logo-d.png">
     <link rel="stylesheet" href="css/style.css">
     <script src="js/main.js" defer></script>
+    <script type="module" src="js/formular.js"></script>
     <!-- Strukturierte Daten (schema.org) für Suchmaschinen. Vor jedem Commit prüfen, ob sie noch zum Inhalt passen. -->
     <script type="application/ld+json">
     {
@@ -286,25 +287,31 @@
                 <a class="knopf knopf--gold" href="mailto:doutaz.yannic@gmail.com">doutaz.yannic@gmail.com <span class="knopf-kreis"><svg aria-hidden="true"><use href="#pfeil"/></svg></span></a>
             </div>
 
-            <!-- Versand über Formspree folgt: action und method="post" ergänzen, fieldset freigeben
-                 und den Datenschutz-Satz zu Formspree wieder einsetzen, sobald der Endpoint steht. -->
-            <form class="formular">
-                <p class="formular-hinweis">Das Formular wird gerade angeschlossen. Bis dahin erreichst du mich direkt per E-Mail.</p>
-                <fieldset disabled>
+            <!-- Ohne JavaScript schickt der Browser das Formular per mailto an mich.
+                 Mit JavaScript prüft js/formular.js die Felder und öffnet das E-Mail-Programm
+                 mit der fertigen Nachricht. So braucht das Formular keinen fremden Dienst. -->
+            <form class="formular" id="kontaktformular" action="mailto:doutaz.yannic@gmail.com" method="post" enctype="text/plain">
+                <fieldset>
                 <legend class="sr-only">Nachricht schreiben</legend>
                 <div>
                     <label for="name">Name</label>
-                    <input type="text" id="name" name="name" autocomplete="name" required>
+                    <input type="text" id="name" name="name" autocomplete="name" maxlength="80" required aria-describedby="name-fehler">
+                    <p class="feld-fehler" id="name-fehler" hidden></p>
                 </div>
                 <div>
                     <label for="email">E-Mail</label>
-                    <input type="email" id="email" name="email" autocomplete="email" required>
+                    <input type="email" id="email" name="email" autocomplete="email" maxlength="120" required aria-describedby="email-fehler">
+                    <p class="feld-fehler" id="email-fehler" hidden></p>
                 </div>
                 <div>
                     <label for="nachricht">Nachricht</label>
-                    <textarea id="nachricht" name="nachricht" rows="5" minlength="10" required></textarea>
+                    <textarea id="nachricht" name="nachricht" rows="5" minlength="10" maxlength="2000" required aria-describedby="nachricht-hilfe nachricht-fehler"></textarea>
+                    <p class="feld-hilfe" id="nachricht-hilfe"><span data-zaehler>0</span> von 2000 Zeichen, mindestens 10</p>
+                    <p class="feld-fehler" id="nachricht-fehler" hidden></p>
                 </div>
+                <p class="formular-hinweis">Beim Senden öffnet sich dein E-Mail-Programm mit der fertigen Nachricht. Es wird nichts über diese Seite gespeichert.</p>
                 <button class="knopf" type="submit">Nachricht senden <span class="knopf-kreis"><svg aria-hidden="true"><use href="#pfeil"/></svg></span></button>
+                <p class="formular-status" role="status"></p>
                 </fieldset>
             </form>
         </div>
