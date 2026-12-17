@@ -9,7 +9,7 @@ Eigene Fotos in `assets/img/fotos/` tragen Urheber und Copyright in den Metadate
 | Bild | Urheber | Herkunft | Nennung auf der Seite | Freigabe |
 | --- | --- | --- | --- | --- |
 | `assets/img/portraet-ruecken-*.webp` | Joel Künzli | aufgenommen auf Madeira | «Foto: Joel Künzli» beim Bild und im Fuss der Startseite | **offen**, schriftliche Bestätigung einholen |
-| Screenshots Herbstkatalog (geplant) | Hauptner Jagd (Layout), Coverfoto Yannic Doutaz | öffentliches [E-Paper](https://www.yumpu.com/de/document/read/67102472/j1-jagd-katalog) | «Katalog: Hauptner Jagd» mit Link aufs E-Paper | Kundenauftrag, Nutzung als Referenz |
+| `assets/img/fremd/hauptner-*.webp` (Website-Banner, Kachel «Optik», Flyer-Ausschnitt ohne Gutscheincode) | Hauptner Jagd (Layout und Text), Fotos Yannic Doutaz | hauptner-jagd.ch und Flyer zum Optik-Sortiment | Bildunterschrift und Satz «Layout und Texte stammen von Hauptner Jagd» auf `hauptner-coverfoto.html` | Kundenauftrag, Nutzung als Referenz |
 
 ## Offen
 

@@ -1155,6 +1155,51 @@ body > footer:not(.schluss) {
     border-top: 1px solid var(--farbe-linie);
 }
 
+/* ---------- Projektseiten: Bilder ---------- */
+.projekt-bild {
+    margin: var(--abstand-l) 0 0;
+}
+
+.projekt-bild img,
+.bildreihe img {
+    width: 100%;
+    border-radius: calc(var(--radius) / 2);
+}
+
+.projekt-bild figcaption,
+.bildreihe figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.8125rem;
+    color: var(--farbe-text-leise);
+}
+
+.bildreihe {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.bildreihe figure {
+    margin: 0;
+}
+
+.bildreihe img {
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+}
+
+.bildreihe--einsatz img {
+    aspect-ratio: auto;
+}
+
+/* Breites Bild über die ganze Reihe, z. B. ein Banner */
+.bildreihe .breit {
+    grid-column: 1 / -1;
+}
+
 /* ---------- Galerie ---------- */
 /* Breiter als die Textseiten, damit drei Spalten Platz haben */
 main.galerie-seite {
