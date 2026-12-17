@@ -9,6 +9,38 @@
     <link rel="icon" type="image/png" href="assets/img/logo-d.png">
     <link rel="stylesheet" href="css/style.css">
     <script src="js/main.js" defer></script>
+    <!-- Strukturierte Daten (schema.org) für Suchmaschinen. Vor jedem Commit prüfen, ob sie noch zum Inhalt passen. -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Person",
+                "@id": "https://yannicdoutaz.github.io/portfolio-page/#person",
+                "name": "Yannic Doutaz",
+                "url": "https://yannicdoutaz.github.io/portfolio-page/",
+                "image": "https://yannicdoutaz.github.io/portfolio-page/assets/img/portraet.jpg",
+                "email": "mailto:doutaz.yannic@gmail.com",
+                "jobTitle": "Teamleiter Technischer Support",
+                "address": {
+                    "@type": "PostalAddress",
+                    "addressLocality": "Allmendingen bei Thun",
+                    "addressCountry": "CH"
+                },
+                "knowsAbout": ["Fotografie", "Video und Schnitt", "Support-Prozesse", "Automatisierung", "KI-Werkzeuge", "Webentwicklung"],
+                "sameAs": ["https://github.com/yannicdoutaz"]
+            },
+            {
+                "@type": "WebSite",
+                "@id": "https://yannicdoutaz.github.io/portfolio-page/#website",
+                "name": "Yannic Doutaz · Technik und Gestaltung",
+                "url": "https://yannicdoutaz.github.io/portfolio-page/",
+                "inLanguage": "de-CH",
+                "author": { "@id": "https://yannicdoutaz.github.io/portfolio-page/#person" }
+            }
+        ]
+    }
+    </script>
 </head>
 <body>
     <!-- Pfeil-Symbol einmal definieren, danach mit <use> wiederverwenden -->
