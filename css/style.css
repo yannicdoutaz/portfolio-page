@@ -1195,6 +1195,31 @@ body > footer:not(.schluss) {
     aspect-ratio: auto;
 }
 
+/* Liste mit Beiträgen auf Instagram: Titel links, Art und Datum leise daneben */
+.bildreihe + h3 {
+    margin-top: var(--abstand-l);
+}
+
+.einsatz-liste {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.einsatz-liste li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    padding: 0.625rem 0;
+    border-bottom: 1px solid var(--farbe-linie);
+}
+
+.einsatz-art {
+    font-size: 0.8125rem;
+    color: var(--farbe-text-leise);
+}
+
 /* Breites Bild über die ganze Reihe, z. B. ein Banner */
 .bildreihe .breit {
     grid-column: 1 / -1;
