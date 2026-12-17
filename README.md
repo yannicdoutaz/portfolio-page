@@ -8,11 +8,12 @@ Portfolioseite von Yannic Doutaz, Einzelarbeit im Modul EWEB Web Engineering (BF
 ## Struktur
 
 ```
-index.html                 Startseite: Hero mit Bildmosaik, Über mich, Bereiche, Projekte, Werkstatt, Kontakt
+index.html                 Startseite: Hero mit Bildmosaik, Über mich, Bereiche, Im Film, Projekte, Kontakt
 rechtliches.html           Impressum und Datenschutz
 hauptner-coverfoto.html    Projekt: Coverfoto Herbstkatalog, Hauptner Jagd
 reka-abschiedsfilm.html    Projekt: Abschiedsfilm, Reka
 galerie.html               Fotogalerie
+werkstatt.html             So entsteht diese Seite: Commits live aus der GitHub-API
 css/style.css              Design-Tokens, Layout
 js/main.js                 Projektkarten, Filter und «Als Nächstes» aus data/projekte.json
 js/formular.js             Kontaktformular: Prüfung mit Meldung beim Feld, Versand per E-Mail-Programm
@@ -136,7 +137,7 @@ die Live-Seite antwortet.
 
 **Commit-History:** kleine Commits mit beschreibenden Nachrichten seit Oktober 2026,
 siehe [Verlauf](https://github.com/yannicdoutaz/portfolio-page/commits/main/). Die
-Startseite zeigt die letzten Commits live im Abschnitt «Aus der Werkstatt».
+Die Seite «So entsteht diese Seite» (werkstatt.html) zeigt die letzten Commits live.
 
 **Gestaltung und Funktionalität**
 - Gestaltungssystem «Moos bei Nacht» in [DESIGN.md](DESIGN.md), Weg dahin mit Varianten in

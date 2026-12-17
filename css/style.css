@@ -1262,6 +1262,20 @@ main.galerie-seite {
     max-width: 90rem;
 }
 
+/* Werkstatt: breiter als die Textseiten, weil Zahlen und Commit-Liste nebeneinander stehen */
+main.werkstatt-seite {
+    max-width: 90rem;
+}
+
+.werkstatt-lead {
+    max-width: var(--breite-text);
+    margin-bottom: var(--abstand-l);
+}
+
+.werkstatt-seite .abschnitt-kopf h2 {
+    margin: 0;
+}
+
 .galerie-lead {
     max-width: var(--breite-text);
 }

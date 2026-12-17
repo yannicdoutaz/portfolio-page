@@ -29,6 +29,15 @@
         ],
         "createdAt": "2026-12-01T23:14:18.627Z",
         "reason": "Claude: false positive, rechtliches.html contains no .band element; detector reads the marquee animation from the shared css/style.css (Laufband chosen by Yannic, Entscheid 003)"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "werkstatt.html"
+        ],
+        "createdAt": "2026-12-17T07:30:55.624Z",
+        "reason": "Claude: false positive, werkstatt.html contains no .band element; detector reads the marquee animation from the shared css/style.css (Laufband chosen by Yannic, Entscheid 003)"
       }
     ]
   }
