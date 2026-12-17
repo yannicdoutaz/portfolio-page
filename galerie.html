@@ -5,7 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Galerie · Yannic Doutaz</title>
     <meta name="description" content="Fotografien von Yannic Doutaz aus Aufträgen und aus der Natur.">
+    <link rel="icon" type="image/png" href="assets/img/logo-d.png">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="assets/vendor/photoswipe/photoswipe.css">
+    <script type="module" src="js/galerie.js"></script>
 </head>
 <body>
     <header>
@@ -18,19 +21,20 @@
         </nav>
     </header>
 
-    <main>
+    <main class="galerie-seite">
         <p class="zurueck"><a href="index.html">&larr; Zurück zur Startseite</a></p>
 
         <h1>Galerie</h1>
-        <p>Bilder aus Aufträgen und aus der Natur, die meisten am frühen Morgen entstanden.</p>
+        <p class="galerie-lead">Bilder aus Aufträgen, aus der Natur und vom Strassenrand, die meisten am frühen Morgen entstanden. Ein Klick öffnet die Grossansicht, auf dem Handy lässt sich wischen und zoomen.</p>
 
-        <!-- Filter (Alle · Natur und Wildtiere · Aufträge · Making-of) kommt zusammen mit dem
-             JavaScript, siehe Issue #4. Vorher keine Buttons einbauen, die nichts tun. -->
+        <!-- Filter und Bilder erzeugt js/galerie.js aus data/fotos.json (Liste von tools/bilder.py).
+             Die Grossansicht kommt von PhotoSwipe 5.4.4 (MIT), selbst gehostet in assets/vendor/. -->
+        <div id="galerie-filter" class="filter" hidden></div>
+        <p class="galerie-zahl" role="status"></p>
 
-        <!-- Bilder kommen hierhin, sobald die Auswahl steht und die Exporte in assets/img/ liegen:
-             max. 1600 px, WebP, unter 200 KB, je mit loading="lazy" und eigenem Alt-Text. -->
-        <section class="galerie">
-        </section>
+        <ul id="galerie" class="galerie">
+            <li class="galerie-hinweis">Die Galerie braucht JavaScript. Eine Auswahl der Bilder steht auch auf der <a href="index.html">Startseite</a>.</li>
+        </ul>
     </main>
 
     <footer>

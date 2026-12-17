@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fotos fürs Web aufbereiten: verkleinern, Wasserzeichen, Urheber-Metadaten, Manifest.
 
-Ablauf pro Foto in «Webseite - Bilder/<kategorie>/»:
+Ablauf pro Foto in «Webseite - Bilder/<kategorie>/» (Kategorien siehe KATEGORIEN):
   1. Prüfen, ob der Export aus Lightroom Urheber und Copyright enthält. Fehlt etwas,
      wird das Foto nicht verarbeitet.
   2. In mehreren Breiten als WebP speichern (für srcset), jeweils mit Wasserzeichen.
@@ -39,6 +39,10 @@ WASSERZEICHEN = f"© {URHEBER}"
 EINGANG = PROJEKT / "Webseite - Bilder"      # Lightroom-Exporte, nicht im Repo
 AUSGANG = PROJEKT / "assets" / "img" / "fotos"
 MANIFEST = PROJEKT / "data" / "fotos.json"
+
+# Nur diese Unterordner gehen auf die Seite. Andere Ordner (z. B. ganze Shootings zur Auswahl)
+# lässt das Skript liegen, auch wenn ihnen noch Urheber-Angaben fehlen.
+KATEGORIEN = ("natur", "auftraege", "sport", "making-of")
 
 BREITEN = (640, 1280, 1920, 2560)  # 2560 nur für die Grossansicht auf grossen Bildschirmen
 QUALITAET = 80                     # WebP-Qualität, ab ca. 80 sieht man keinen Unterschied mehr
@@ -202,7 +206,12 @@ def aufbereiten(alle):
         sys.exit(f"Ordner fehlt: {EINGANG}\nLege die Lightroom-Exporte dort in Unterordnern pro Kategorie ab.")
     AUSGANG.mkdir(parents=True, exist_ok=True)
 
-    quellen = sorted(p for p in EINGANG.rglob("*") if p.suffix.lower() in ENDUNGEN)
+    quellen = sorted(
+        p
+        for kategorie in KATEGORIEN
+        for p in (EINGANG / kategorie).glob("*")
+        if p.suffix.lower() in ENDUNGEN
+    )
     metadaten = lies_metadaten(quellen)
     fotos = lade_manifest()
     abgelehnt, neu = [], 0
@@ -216,9 +225,8 @@ def aufbereiten(alle):
         name = kurzname(quelle)
         if not alle and aktuell(quelle, fotos.get(name)):
             continue
-        # Unterordner = Kategorie, Fotos direkt im Eingang landen unter «allgemein»
-        kategorie = quelle.parent.name if quelle.parent != EINGANG else "allgemein"
-        eintrag = verarbeite(quelle, meta, kategorie)
+        # Unterordner = Kategorie
+        eintrag = verarbeite(quelle, meta, quelle.parent.name)
         if not eintrag["alt"]:
             print(f"Hinweis: {name} hat keine Bildbeschreibung (Lightroom: Bildunterschrift), Alt-Text fehlt.")
         fotos[name] = eintrag

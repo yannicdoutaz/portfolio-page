@@ -1,0 +1,339 @@
+{
+    "fotos": [
+        {
+            "datei": "hauptner-alpengluehen",
+            "kategorie": "auftraege",
+            "breiten": [
+                640,
+                1280,
+                1667
+            ],
+            "breite": 1667,
+            "hoehe": 2500,
+            "alt": "Zwei Jäger stehen in einer Wiese, dahinter Nebel, Wald und Berggipfel im ersten Sonnenlicht.",
+            "titel": "Alpenglühen",
+            "farbe": "#7a685a"
+        },
+        {
+            "datei": "hauptner-ansitz-am-baum",
+            "kategorie": "auftraege",
+            "breiten": [
+                640,
+                1280,
+                1667
+            ],
+            "breite": 1667,
+            "hoehe": 2500,
+            "alt": "Zwei Jäger an einem Baum im Nebel, der jüngere legt das Gewehr an, der ältere schaut durch das Fernglas.",
+            "titel": "Am Baum angestrichen",
+            "farbe": "#6e6554"
+        },
+        {
+            "datei": "hauptner-im-anschlag",
+            "kategorie": "auftraege",
+            "breiten": [
+                640,
+                1280,
+                1920,
+                2500
+            ],
+            "breite": 2500,
+            "hoehe": 1667,
+            "alt": "Jäger mit Tarnmütze legt das Gewehr an, hinter ihm liegt Nebel über dem Waldrand.",
+            "titel": "Im Anschlag",
+            "farbe": "#625952"
+        },
+        {
+            "datei": "hauptner-messestand-hund",
+            "kategorie": "auftraege",
+            "breiten": [
+                640,
+                1280,
+                1920,
+                2560
+            ],
+            "breite": 3419,
+            "hoehe": 4782,
+            "alt": "Brauner Vorstehhund schaut am Messestand neugierig in die Kamera.",
+            "titel": "Besuch am Stand",
+            "farbe": "#715141"
+        },
+        {
+            "datei": "hauptner-messestand-laterne",
+            "kategorie": "auftraege",
+            "breiten": [
+                640,
+                1280,
+                1920,
+                2560
+            ],
+            "breite": 4000,
+            "hoehe": 6000,
+            "alt": "Leuchtende Laterne auf einem Tarnnetz am Messestand von Hauptner Jagd.",
+            "titel": "Messestand, Laterne",
+            "farbe": "#58483c"
+        },
+        {
+            "datei": "hauptner-messestand-messer",
+            "kategorie": "auftraege",
+            "breiten": [
+                640,
+                1280,
+                1920,
+                2560
+            ],
+            "breite": 3707,
+            "hoehe": 5637,
+            "alt": "Jagdmesser mit Holzgriffen stecken in einem Baumstrunk am Messestand von Hauptner Jagd.",
+            "titel": "Messestand, Messer",
+            "farbe": "#8a7064"
+        },
+        {
+            "datei": "hauptner-nach-der-pirsch",
+            "kategorie": "auftraege",
+            "breiten": [
+                640,
+                1280,
+                1667
+            ],
+            "breite": 1667,
+            "hoehe": 2500,
+            "alt": "Zwei Jäger im Gegenlicht in hohem Gras, der ältere mit Hut und Fernglas, der jüngere mit Zielstock.",
+            "titel": "Nach der Pirsch",
+            "farbe": "#7c7663"
+        },
+        {
+            "datei": "hauptner-pirsch-morgennebel",
+            "kategorie": "auftraege",
+            "breiten": [
+                640,
+                1280,
+                1667
+            ],
+            "breite": 1667,
+            "hoehe": 2500,
+            "alt": "Zwei Jäger pirschen geduckt durch hohes Gras, dahinter Wald und Morgennebel.",
+            "titel": "Pirsch im Morgennebel",
+            "farbe": "#484431"
+        },
+        {
+            "datei": "hauptner-rucksack-produktbild",
+            "kategorie": "auftraege",
+            "breiten": [
+                640,
+                1280,
+                1667
+            ],
+            "breite": 1667,
+            "hoehe": 2500,
+            "alt": "Jagdrucksack mit Hut und Wildkamera steht im nassen Gras.",
+            "titel": "Produktbild Rucksack",
+            "farbe": "#5a5a42"
+        },
+        {
+            "datei": "hauptner-zielstock-sonnenaufgang",
+            "kategorie": "auftraege",
+            "breiten": [
+                640,
+                1280,
+                1667
+            ],
+            "breite": 1667,
+            "hoehe": 2500,
+            "alt": "Zwei Jäger mit Gewehr auf dem Zielstock am Waldrand, durch die Bäume scheint die aufgehende Sonne.",
+            "titel": "Sonnenaufgang am Waldrand",
+            "farbe": "#4e4a35"
+        },
+        {
+            "datei": "blaesshuhn-see",
+            "kategorie": "natur",
+            "breiten": [
+                640,
+                1280,
+                1920,
+                2500
+            ],
+            "breite": 2500,
+            "hoehe": 1667,
+            "alt": "Blässhuhn schwimmt auf ruhigem, blauem Wasser.",
+            "titel": "Blässhuhn",
+            "farbe": "#b1bdcf"
+        },
+        {
+            "datei": "fuchs-blick",
+            "kategorie": "natur",
+            "breiten": [
+                640,
+                1280,
+                1920,
+                2000
+            ],
+            "breite": 2000,
+            "hoehe": 2500,
+            "alt": "Rotfuchs mit zerzaustem Fell steht im Gras und schaut in die Kamera.",
+            "titel": "Fuchs",
+            "farbe": "#667546"
+        },
+        {
+            "datei": "rehbock-loewenzahn",
+            "kategorie": "natur",
+            "breiten": [
+                640,
+                1280,
+                1920,
+                2000
+            ],
+            "breite": 2000,
+            "hoehe": 2500,
+            "alt": "Rehbock äst auf einer Wiese mit Löwenzahn.",
+            "titel": "Rehbock im Löwenzahn",
+            "farbe": "#697e47"
+        },
+        {
+            "datei": "rehbock-waldrand",
+            "kategorie": "natur",
+            "breiten": [
+                640,
+                1280,
+                1920,
+                2500
+            ],
+            "breite": 2500,
+            "hoehe": 1667,
+            "alt": "Rehbock schreitet über eine Wiese, dahinter dunkler Tannenwald.",
+            "titel": "Rehbock am Waldrand",
+            "farbe": "#4f563b"
+        },
+        {
+            "datei": "rehboecke-kampf",
+            "kategorie": "natur",
+            "breiten": [
+                640,
+                1280,
+                1664
+            ],
+            "breite": 1664,
+            "hoehe": 2500,
+            "alt": "Zwei Rehböcke kämpfen auf einer Wiese vor dem Waldrand mit den Geweihen gegeneinander.",
+            "titel": "Kampf um das Revier",
+            "farbe": "#757f4f"
+        },
+        {
+            "datei": "rehe-zwischen-staemmen",
+            "kategorie": "natur",
+            "breiten": [
+                640,
+                1280,
+                1920,
+                2500
+            ],
+            "breite": 2500,
+            "hoehe": 1667,
+            "alt": "Zwei Rehe stehen versteckt zwischen hellen Baumstämmen im Wald.",
+            "titel": "Zwischen den Stämmen",
+            "farbe": "#929581"
+        },
+        {
+            "datei": "reiher-kormoran-pfahl",
+            "kategorie": "natur",
+            "breiten": [
+                640,
+                1280,
+                1920,
+                2500
+            ],
+            "breite": 2500,
+            "hoehe": 1666,
+            "alt": "Ein Graureiher und ein Kormoran fliegen mit ausgebreiteten Flügeln auf denselben Holzpfahl im See zu.",
+            "titel": "Streit um den Pfahl",
+            "farbe": "#767f90"
+        },
+        {
+            "datei": "rotmilan-ast",
+            "kategorie": "natur",
+            "breiten": [
+                640,
+                1280,
+                1667
+            ],
+            "breite": 1667,
+            "hoehe": 2500,
+            "alt": "Rotmilan sitzt auf einem kahlen Ast vor dunklem Wald.",
+            "titel": "Rotmilan",
+            "farbe": "#191910"
+        },
+        {
+            "datei": "triathlon-aerohelm",
+            "kategorie": "sport",
+            "breiten": [
+                640,
+                1280,
+                1667
+            ],
+            "breite": 1667,
+            "hoehe": 2500,
+            "alt": "Triathlet mit Aerohelm und Visier von der Seite auf seinem Zeitfahrrad.",
+            "titel": "Aerohelm",
+            "farbe": "#6a674c"
+        },
+        {
+            "datei": "triathlon-bauernhaus",
+            "kategorie": "sport",
+            "breiten": [
+                640,
+                1280,
+                1920,
+                2500
+            ],
+            "breite": 2500,
+            "hoehe": 1667,
+            "alt": "Triathlet in rotem Anzug fährt eine Kurve vor einem Bauernhaus, daneben ein Tempo-50-Schild.",
+            "titel": "Tempo 50",
+            "farbe": "#737160"
+        },
+        {
+            "datei": "triathlon-bergkulisse",
+            "kategorie": "sport",
+            "breiten": [
+                640,
+                1280,
+                1920,
+                2500
+            ],
+            "breite": 2500,
+            "hoehe": 2146,
+            "alt": "Radfahrer fährt eine Strassenkurve hinunter, dahinter Berge im Dunst.",
+            "titel": "Vor den Bergen",
+            "farbe": "#8a897c"
+        },
+        {
+            "datei": "triathlon-kurve",
+            "kategorie": "sport",
+            "breiten": [
+                640,
+                1280,
+                1920,
+                2500
+            ],
+            "breite": 2500,
+            "hoehe": 1667,
+            "alt": "Triathlet mit schwarzem Helm fährt mit den Unterarmen auf dem Aerolenker durch eine Kurve.",
+            "titel": "In der Kurve",
+            "farbe": "#6d726f"
+        },
+        {
+            "datei": "triathlon-zeitfahrrad",
+            "kategorie": "sport",
+            "breiten": [
+                640,
+                1280,
+                1667
+            ],
+            "breite": 1667,
+            "hoehe": 2500,
+            "alt": "Triathlet in grün-blauem Anzug auf dem Zeitfahrrad, tief über den Lenker gebeugt.",
+            "titel": "Auf dem Aerolenker",
+            "farbe": "#626b6f"
+        }
+    ]
+}

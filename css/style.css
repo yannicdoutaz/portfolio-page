@@ -408,6 +408,10 @@ body > header:not(.kopfzeile) nav a {
         animation: none;
     }
 
+    .galerie img {
+        transition: none;
+    }
+
     html {
         scroll-behavior: auto;
     }
@@ -1131,6 +1135,88 @@ body > footer:not(.schluss) {
     padding: 1.5rem var(--rand);
     color: var(--farbe-text-leise);
     border-top: 1px solid var(--farbe-linie);
+}
+
+/* ---------- Galerie ---------- */
+/* Breiter als die Textseiten, damit drei Spalten Platz haben */
+main.galerie-seite {
+    max-width: 90rem;
+}
+
+.galerie-lead {
+    max-width: var(--breite-text);
+}
+
+.galerie-seite .filter {
+    margin-top: var(--abstand-m);
+}
+
+.galerie-zahl {
+    margin: var(--abstand-s) 0;
+    font-size: var(--text-s);
+    color: var(--farbe-text-leise);
+}
+
+/* Spalten statt Raster: Hoch- und Querformate behalten ihr Seitenverhältnis */
+.galerie {
+    columns: 3 16rem;
+    column-gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.galerie li {
+    margin-bottom: 1rem;
+    break-inside: avoid;
+}
+
+.galerie li[hidden] {
+    display: none;
+}
+
+.galerie a {
+    display: block;
+    overflow: hidden;
+    border-radius: calc(var(--radius) / 2);
+}
+
+.galerie img {
+    width: 100%;
+    background-color: var(--platzhalter, var(--farbe-flaeche));
+    transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.galerie a:hover img,
+.galerie a:focus-visible img {
+    transform: scale(1.03);
+    opacity: 0.9;
+}
+
+.galerie-hinweis {
+    color: var(--farbe-text-leise);
+}
+
+/* PhotoSwipe: Beschreibung unten, Farben passend zum Stil */
+.pswp {
+    --pswp-bg: var(--farbe-tief);
+    --pswp-icon-color: var(--farbe-text);
+}
+
+.pswp__beschreibung {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding: 1rem var(--rand) 1.25rem;
+    font-size: var(--text-s);
+    color: var(--farbe-text);
+    text-align: center;
+    background: linear-gradient(transparent, rgb(20 25 17 / 0.85));
+}
+
+.pswp__beschreibung:empty {
+    display: none;
 }
 
 /* ---------- Tablet ---------- */

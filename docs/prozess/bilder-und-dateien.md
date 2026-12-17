@@ -52,7 +52,8 @@ flowchart LR
 | Wasserzeichen | keines | setzt das Skript, so bleiben die Originale sauber |
 | Dateiname | sprechend, z. B. `haslimoos-jaeger-nebel.jpg` | wird zum Namen der Web-Datei |
 
-Der Unterordner bestimmt die Kategorie in der Galerie: `natur`, `auftraege`, `making-of`.
+Der Unterordner bestimmt die Kategorie in der Galerie: `natur`, `auftraege`, `sport`, `making-of`.
+Andere Ordner (z. B. ein ganzes Shooting zur Auswahl) lässt das Skript liegen.
 
 ### Warum Wasserzeichen und Metadaten im Bild und nicht auf der Webseite
 

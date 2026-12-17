@@ -17,8 +17,11 @@ css/style.css              Design-Tokens, Layout
 js/main.js                 Projektkarten, Filter und «Als Nächstes» aus data/projekte.json
 js/formular.js             Kontaktformular: Prüfung mit Meldung beim Feld, Versand per E-Mail-Programm
 js/github.js               «Aus der Werkstatt»: Commits, Sprachen und Zahlen live aus der GitHub-API, mit Zwischenspeicher
+js/galerie.js              Galerie aus data/fotos.json: Filter, Grossansicht mit PhotoSwipe
 data/projekte.json         Projektdaten (Titel, Kategorie, Text, Tags, Link, Status)
-assets/img/                web-optimierte Bilder: Porträt und Logo von Yannic Doutaz
+data/fotos.json            Fotoliste für die Galerie, erzeugt von tools/bilder.py
+assets/img/                web-optimierte Bilder: Porträt, Logo, Fotos (fotos/, mit Wasserzeichen)
+assets/vendor/photoswipe/  PhotoSwipe 5.4.4 (MIT) für die Grossansicht, selbst gehostet
 .github/workflows/         Automatische Prüfung: HTML bei jedem Push, Live-Seite nach jedem Deployment
 docs/design/               Design-Prozess in Figma und Design-Entscheide
 tools/                     Bild-Skript und Git-Hook
@@ -30,6 +33,7 @@ Versionierung ausgeschlossen. Ins Repo kommen nur Exporte für das Web.
 ## Fotos aufbereiten
 
 `tools/bilder.py` macht aus den Lightroom-Exporten in `Webseite - Bilder/<kategorie>/`
+(`natur`, `auftraege`, `sport`, `making-of`; andere Ordner lässt es liegen)
 Web-Fotos in `assets/img/fotos/`: vier Breiten (640 bis 2560 px) als WebP für `srcset`,
 Wasserzeichen unten rechts, Urheber und Copyright in den Metadaten, ohne GPS-Daten.
 Die Liste für die Galerie steht danach in `data/fotos.json`.
