@@ -17,6 +17,7 @@ css/style.css              Design-Tokens, Layout
 js/main.js                 Projektkarten, Filter und «Als Nächstes» aus data/projekte.json
 data/projekte.json         Projektdaten (Titel, Kategorie, Text, Tags, Link, Status)
 assets/img/                web-optimierte Bilder: Porträt und Logo von Yannic Doutaz
+.github/workflows/         Automatische Prüfung: HTML bei jedem Push, Live-Seite nach jedem Deployment
 docs/design/               Design-Prozess in Figma und Design-Entscheide
 tools/                     Bild-Skript und Git-Hook
 ```
@@ -55,6 +56,9 @@ In VS Code mit «Live Server» oder im Projektordner `python3 -m http.server 808
 und dann `http://localhost:8080` öffnen. Per Doppelklick (`file://`) blockiert der
 Browser das Laden von `data/projekte.json`, dann erscheinen nur die zwei statischen
 Projektkarten.
+
+HTML vor dem Commit prüfen (gleiche Regeln wie die GitHub Action, `.htmlvalidate.json`):
+`npx html-validate *.html`
 
 ## Stand
 

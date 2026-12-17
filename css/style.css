@@ -160,6 +160,11 @@ p {
     white-space: nowrap;
 }
 
+/* Unsichtbarer Symbol-Speicher im HTML (Pfeile, Menü), soll keinen Platz belegen */
+.symbole {
+    position: absolute;
+}
+
 /* ---------- Logo (Maske, damit es jede Farbe annehmen kann) ---------- */
 .logo {
     display: inline-block;

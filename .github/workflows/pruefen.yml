@@ -1,0 +1,51 @@
+# Automatische Prüfungen
+# 1. HTML: Bei jedem Push und Pull Request prüft html-validate alle Seiten
+#    (Regeln in .htmlvalidate.json). Ein Fehler macht den Lauf rot.
+# 2. Erreichbarkeit: Nach jedem Deployment von GitHub Pages und alle drei Tage
+#    wird geprüft, ob die Live-Seite und die Projektdaten antworten.
+
+name: Prüfen
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_run:
+    workflows: ["pages-build-deployment"]
+    types: [completed]
+  schedule:
+    - cron: "0 6 */3 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  html:
+    name: HTML validieren
+    if: github.event_name == 'push' || github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+      - run: npx --yes html-validate@11.21.1 *.html
+
+  erreichbar:
+    name: Live-Seite erreichbar
+    if: github.event_name == 'workflow_run' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    env:
+      BASIS: https://yannicdoutaz.github.io/portfolio-page
+    steps:
+      - name: Seiten und Daten abrufen
+        run: |
+          set -e
+          for pfad in "/" "/rechtliches.html" "/galerie.html" "/data/projekte.json"; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" "$BASIS$pfad")
+            echo "$code $pfad"
+            [ "$code" = "200" ] || { echo "Nicht erreichbar: $pfad"; exit 1; }
+          done
+      - name: Startseite enthält den Namen
+        run: curl -sf "$BASIS/" | grep -q "Yannic Doutaz"
