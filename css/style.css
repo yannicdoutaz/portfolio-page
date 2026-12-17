@@ -451,6 +451,24 @@ body > header:not(.kopfzeile) nav a {
 .feld--ocker { background-color: var(--ton-ocker); }
 .feld--tief { background-color: var(--ton-tief); }
 
+/* Feld ohne Foto: grosses Logo als Zeichen statt Platzhaltertext */
+.feld--zeichen {
+    display: grid;
+    place-items: center;
+}
+
+.feld--zeichen .logo {
+    width: clamp(5rem, 12vw, 9rem);
+    color: rgb(236 229 210 / 0.18);
+}
+
+.mosaik-link {
+    margin: 1rem 0 0;
+    padding: 0 var(--rand);
+    font-size: var(--text-s);
+    text-align: right;
+}
+
 /* ---------- Mosaik ---------- */
 .mosaik {
     display: grid;

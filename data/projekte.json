@@ -11,7 +11,9 @@
             "meta": "Hauptner Jagd · Kundenauftrag · 2022",
             "text": "Das Titelbild für den Herbstkatalog von Hauptner Jagd in der Schweiz und in Deutschland: zwei Jäger auf der Pirsch im Haslimoos, im Morgennebel bei Sonnenaufgang.",
             "tags": ["Fotografie", "Shooting-Planung", "Print"],
-            "link": "hauptner-coverfoto.html"
+            "link": "hauptner-coverfoto.html",
+            "bild": "hauptner-zielstock-sonnenaufgang",
+            "bildAlt": "Zwei Jäger mit Gewehr auf dem Zielstock am Waldrand, durch die Bäume scheint die aufgehende Sonne."
         },
         {
             "titel": "Abschiedsfilm",

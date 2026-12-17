@@ -6,7 +6,7 @@ document.documentElement.classList.replace("no-js", "js");
 
 const PROJEKTE_URL = "data/projekte.json";
 
-// Farbfeld pro Kategorie, bis echte Bilder vorliegen
+// Farbfeld pro Kategorie für Projekte ohne Bild
 const FELD_PRO_KATEGORIE = {
     "foto-video": "feld--ocker",
     "automatisierung-ki": "feld--oliv",
@@ -132,8 +132,21 @@ function erstelleKarte(projekt, kategorieLabel) {
     const karte = element("article", "karte");
     karte.dataset.kategorie = projekt.kategorie;
 
-    const feld = element("div", `feld ${FELD_PRO_KATEGORIE[projekt.kategorie] ?? ""}`);
-    feld.append(element("span", "notiz", `${kategorieLabel} · Bild folgt`));
+    // Mit Bild: Vorschau aus den Web-Fotos von tools/bilder.py. Ohne: Farbfeld mit Kategorie.
+    let feld;
+    if (projekt.bild) {
+        feld = element("figure", "feld");
+        const bild = document.createElement("img");
+        bild.src = `assets/img/fotos/${projekt.bild}-640.webp`;
+        bild.srcset = `assets/img/fotos/${projekt.bild}-640.webp 640w, assets/img/fotos/${projekt.bild}-1280.webp 1280w`;
+        bild.sizes = "(max-width: 47.5rem) 100vw, 33vw";
+        bild.alt = projekt.bildAlt ?? "";
+        bild.loading = "lazy";
+        feld.append(bild);
+    } else {
+        feld = element("div", `feld ${FELD_PRO_KATEGORIE[projekt.kategorie] ?? ""}`);
+        feld.append(element("span", "notiz", kategorieLabel));
+    }
 
     const titel = element("h3");
     if (projekt.link) {
