@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="css/style.css">
     <script src="js/main.js" defer></script>
     <script type="module" src="js/formular.js"></script>
+    <script type="module" src="js/github.js"></script>
     <!-- Strukturierte Daten (schema.org) für Suchmaschinen. Vor jedem Commit prüfen, ob sie noch zum Inhalt passen. -->
     <script type="application/ld+json">
     {
@@ -252,6 +253,33 @@
             <div id="geplant-aufruf" class="aufruf">
                 <p class="einstieg">Gerade ist nichts geplant. Vielleicht wird deine Idee das nächste Projekt.</p>
                 <a class="knopf knopf--gold" href="#kontakt">Sei das nächste Projekt <span class="knopf-kreis"><svg aria-hidden="true"><use href="#pfeil"/></svg></span></a>
+            </div>
+        </section>
+
+        <section id="werkstatt" class="abschnitt">
+            <div class="abschnitt-kopf">
+                <h2>Aus der Werkstatt</h2>
+                <a class="knopf knopf--rahmen" href="https://github.com/yannicdoutaz/portfolio-page/commits/main/">Ganzer Verlauf auf GitHub</a>
+            </div>
+
+            <!-- js/github.js füllt Zahlen, Sprachen und Commits live aus der GitHub-API.
+                 Ohne JavaScript bleiben Text und Link auf GitHub stehen. -->
+            <div class="werkstatt">
+                <div>
+                    <p class="werkstatt-text">Diese Seite entsteht offen auf GitHub. Hier die letzten Änderungen, direkt aus dem Repository.</p>
+                    <dl class="werkstatt-zahlen">
+                        <div><dt>Commits</dt><dd data-zahl="commits">–</dd></div>
+                        <div><dt>Letzte Änderung</dt><dd data-zahl="stand">–</dd></div>
+                    </dl>
+                    <div class="sprachen"></div>
+                </div>
+                <div>
+                    <ol class="commit-liste">
+                        <li class="commit commit--leer">Die letzten Änderungen erscheinen hier, sobald GitHub antwortet.</li>
+                    </ol>
+                    <button class="knopf knopf--rahmen commit-mehr" type="button" hidden>Ältere Änderungen laden</button>
+                    <p class="werkstatt-status" role="status"></p>
+                </div>
             </div>
         </section>
     </main>

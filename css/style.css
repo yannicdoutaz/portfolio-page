@@ -815,6 +815,129 @@ body > header:not(.kopfzeile) nav a {
     margin: 0;
 }
 
+/* ---------- Aus der Werkstatt: Daten aus der GitHub-API ---------- */
+.werkstatt {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    gap: var(--abstand-l);
+}
+
+.werkstatt-text {
+    max-width: 30rem;
+    margin: 0;
+    color: var(--farbe-text-leise);
+}
+
+.werkstatt-zahlen {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--abstand-m) var(--abstand-l);
+    margin: var(--abstand-m) 0;
+}
+
+.werkstatt-zahlen dt {
+    font-size: 0.8125rem;
+    color: var(--farbe-text-leise);
+}
+
+.werkstatt-zahlen dd {
+    margin: 0;
+    font-family: var(--schrift-titel);
+    font-size: var(--titel-m);
+    line-height: 1.1;
+}
+
+/* Sprachbalken: Breite kommt aus --anteil, das js/github.js pro Sprache setzt */
+.sprach-balken {
+    display: flex;
+    height: 0.75rem;
+    overflow: hidden;
+    border-radius: var(--radius-pille);
+}
+
+.sprache {
+    flex: 0 0 var(--anteil);
+}
+
+.sprach-legende {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.2rem;
+    margin: 0.8rem 0 0;
+    padding: 0;
+    font-size: 0.8125rem;
+    color: var(--farbe-text-leise);
+    list-style: none;
+}
+
+.sprach-legende li::before {
+    content: "";
+    display: inline-block;
+    width: 0.6rem;
+    height: 0.6rem;
+    margin-right: 0.4rem;
+    background-color: var(--ton);
+    border-radius: 50%;
+}
+
+.sprache--0 { --ton: var(--farbe-gold); }
+.sprache--1 { --ton: var(--ton-oliv); }
+.sprache--2 { --ton: var(--ton-rinde); }
+.sprache--3 { --ton: var(--farbe-text-leise); }
+
+.sprache {
+    background-color: var(--ton);
+}
+
+.commit-liste {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--farbe-linie);
+}
+
+.commit {
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--farbe-linie);
+}
+
+.commit--leer {
+    color: var(--farbe-text-leise);
+}
+
+.commit-titel {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.commit-meta {
+    margin: 0.25rem 0 0;
+    font-size: 0.8125rem;
+    color: var(--farbe-text-leise);
+}
+
+.ki-marke {
+    padding: 0.05rem 0.5rem;
+    color: var(--farbe-auf-gold);
+    background-color: var(--farbe-gold);
+    border-radius: var(--radius-pille);
+}
+
+.commit-mehr {
+    margin-top: var(--abstand-m);
+}
+
+.commit-mehr[hidden],
+.werkstatt-status:empty {
+    display: none;
+}
+
+.werkstatt-status {
+    margin: var(--abstand-s) 0 0;
+    font-size: var(--text-s);
+    color: var(--farbe-text-leise);
+}
+
 /* ---------- Schluss: Kontakt und Fuss ---------- */
 .schluss {
     margin-top: var(--abstand-xl);
@@ -1031,6 +1154,7 @@ body > footer:not(.schluss) {
 
     .ueber,
     .bereich,
+    .werkstatt,
     .schluss-inhalt {
         grid-template-columns: 1fr;
     }
