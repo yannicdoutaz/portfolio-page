@@ -39,6 +39,17 @@
                 "url": "https://yannicdoutaz.github.io/portfolio-page/",
                 "inLanguage": "de-CH",
                 "author": { "@id": "https://yannicdoutaz.github.io/portfolio-page/#person" }
+            },
+            {
+                "@type": "VideoObject",
+                "@id": "https://yannicdoutaz.github.io/portfolio-page/#film",
+                "name": "Unterwegs mit der Kamera: Jagdbegleitung und Wildtiere",
+                "description": "Kurzfilm ohne Ton: Jagdbegleitung am Morgen, danach Rehe, ein Fuchs und ein Rehbock auf einer Blumenwiese.",
+                "thumbnailUrl": "https://yannicdoutaz.github.io/portfolio-page/assets/video/jagd-und-wildtiere-poster.webp",
+                "contentUrl": "https://yannicdoutaz.github.io/portfolio-page/assets/video/jagd-und-wildtiere.mp4",
+                "uploadDate": "2026-12-17",
+                "duration": "PT2M33S",
+                "creator": { "@id": "https://yannicdoutaz.github.io/portfolio-page/#person" }
             }
         ]
     }
@@ -207,6 +218,26 @@
                 </div>
                 <div class="feld feld--moos feld--zeichen" aria-hidden="true"><span class="logo"></span></div>
             </div>
+        </section>
+
+        <section id="film" class="abschnitt">
+            <div class="abschnitt-kopf">
+                <h2>Im Film</h2>
+            </div>
+            <!-- Die Web-Fassung hat keine Tonspur, tools/video.sh entfernt sie beim Aufbereiten.
+                 muted allein würde den Ton nur stummschalten. Kein autoplay: Das Video startet
+                 nur auf Klick, also auch nie ungefragt bei prefers-reduced-motion. -->
+            <figure class="film">
+                <video controls muted playsinline loop preload="none" width="1280" height="720" poster="assets/video/jagd-und-wildtiere-poster.webp" aria-describedby="film-beschreibung">
+                    <source src="assets/video/jagd-und-wildtiere.webm" type="video/webm">
+                    <source src="assets/video/jagd-und-wildtiere.mp4" type="video/mp4">
+                    <a href="assets/video/jagd-und-wildtiere.mp4">Video als MP4 öffnen (16 MB)</a>
+                </video>
+                <figcaption>
+                    <strong>Unterwegs mit der Kamera</strong> · Jagdbegleitung und Wildtiere · 2024 · 2:33, ohne Ton
+                    <span id="film-beschreibung" class="film-text">Mein Bruder schnürt die Schuhe und geht mit Rucksack und Gewehr einen Feldweg entlang. Danach Aufnahmen vom Ansitz: ein Vogel auf einem Pfahl, Rehe zwischen Baumstämmen, ein Fuchs im hohen Gras und zum Schluss ein Rehbock, der über eine Wiese voller Butterblumen zieht. Kamera, Schnitt und Bildstabilisierung: Yannic Doutaz.</span>
+                </figcaption>
+            </figure>
         </section>
 
         <section id="projekte" class="abschnitt">

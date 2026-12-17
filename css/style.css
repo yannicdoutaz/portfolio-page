@@ -707,6 +707,37 @@ body > header:not(.kopfzeile) nav a {
     display: none;
 }
 
+/* ---------- Im Film: Video ohne Ton ---------- */
+.film {
+    margin: 0;
+    max-width: 72rem;
+}
+
+.film video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius);
+    background-color: var(--ton-tief);
+}
+
+.film figcaption {
+    max-width: var(--breite-text);
+    margin-top: var(--abstand-s);
+    font-size: var(--text-s);
+    color: var(--farbe-text-leise);
+}
+
+.film figcaption strong {
+    color: var(--farbe-text);
+}
+
+.film-text {
+    display: block;
+    margin-top: var(--abstand-xs);
+}
+
 /* ---------- Projekte ---------- */
 .filter {
     display: flex;
