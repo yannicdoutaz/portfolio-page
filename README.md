@@ -20,12 +20,13 @@ leihbar.html               Projekt: LeihBar, Teamprojekt
 mylearnconnect.html        Projekt: MyLearnConnect, vom Entwurf zum Figma-Prototyp
 demo/support-cockpit/      Lauffähiger Nachbau des Support-Cockpits mit erfundenen Daten
 galerie.html               Fotogalerie
-werkstatt.html             So entsteht diese Seite: Commits live aus der GitHub-API
+werkstatt.html             So entsteht diese Seite: Commits und Diagramm live aus der GitHub-API
 css/style.css              Design-Tokens, Layout
 js/main.js                 Menü auf dem Handy (alle Seiten) und Reiter «Bereiche» (Startseite)
 js/projekte.js             Projektkarten, Filter und «Als Nächstes» aus data/projekte.json
 js/formular.js             Kontaktformular: Prüfung mit Meldung beim Feld, Versand per E-Mail-Programm
 js/github.js               «Aus der Werkstatt»: Commits, Sprachen und Zahlen live aus der GitHub-API, mit Zwischenspeicher
+js/diagramm.js             Diagramm «Wann die Seite entsteht» mit D3: Commits nach Wochentag und Tageszeit
 js/galerie.js              Galerie aus data/fotos.json mit Filter
 js/grossansicht.js         Grossansicht als Popup mit PhotoSwipe, genutzt von Galerie und Projektseiten
 js/projektbilder.js        Startet die Grossansicht auf den Projektseiten
@@ -38,6 +39,7 @@ assets/img/                web-optimierte Bilder: Porträt, Logo, Fotos (fotos/,
 assets/video/              Videos ohne Tonspur (MP4 und WebM) mit Posterbild
 assets/vendor/photoswipe/  PhotoSwipe 5.4.4 (MIT) für die Grossansicht, selbst gehostet
 assets/vendor/leaflet/     Leaflet 1.9.4 (BSD-2-Clause) für die Karte, selbst gehostet
+assets/vendor/d3/          D3 7.9.0 (ISC) für das Diagramm, selbst gehostet
 .github/workflows/         Automatische Prüfung: HTML bei jedem Push, Live-Seite nach jedem Deployment
 docs/design/               Design-Prozess in Figma und Design-Entscheide
 tools/                     Bild-Skript, Video-Skript und Git-Hook
@@ -142,6 +144,10 @@ die Live-Seite antwortet.
 - Pagination: ältere Commits seitenweise über den `Link`-Header
   ([js/github.js#L76](js/github.js#L76)), Laden erst in Sichtweite
   ([#L208](js/github.js#L208)).
+- Diagramm mit D3: Commits nach Wochentag und Tageszeit. Die Zeitpunkte aller Commits kommen
+  seitenweise aus der GitHub-API, D3 zählt sie pro Feld (`d3.rollup`), rechnet mit Skalen in
+  Pixel um und zeichnet Achsen und Kreise ([js/diagramm.js](js/diagramm.js)). Bei neuer
+  Breite zeichnet es neu.
 - Third-Party-Bibliothek: PhotoSwipe für die Grossansicht in Galerie und Projektseiten, der
   Hauptteil lädt erst beim ersten Klick
   ([js/grossansicht.js#L25](js/grossansicht.js#L25)).

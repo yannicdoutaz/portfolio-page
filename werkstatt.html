@@ -8,6 +8,7 @@
     <link rel="icon" type="image/png" href="assets/img/logo-d.png">
     <link rel="stylesheet" href="css/style.css">
     <script src="js/main.js" defer></script>
+    <script src="assets/vendor/d3/d3.min.js" defer></script>
     <script type="module" src="js/github.js"></script>
 </head>
 <body>
@@ -37,7 +38,7 @@
         <p class="zurueck"><a href="index.html">&larr; Zurück zur Startseite</a></p>
 
         <h1>So entsteht diese Seite</h1>
-        <p class="werkstatt-lead">Die Seite ist im Modul Web Engineering an der BFH entstanden und wächst offen auf GitHub. Hier stehen die letzten Änderungen, direkt aus dem Repository. Änderungen mit dem Hinweis «mit KI» sind zusammen mit Claude entstanden. Wofür genau, steht in der Commit-Nachricht und im <a href="https://github.com/yannicdoutaz/portfolio-page#ki-nutzung">README</a>.</p>
+        <p class="werkstatt-lead">Die Seite ist im Modul Web Engineering an der BFH entstanden und wächst offen auf GitHub. Hier stehen die letzten Änderungen und ein Diagramm dazu, wann sie entstehen, direkt aus dem Repository. Änderungen mit dem Hinweis «mit KI» sind zusammen mit Claude entstanden. Wofür genau, steht in der Commit-Nachricht und im <a href="https://github.com/yannicdoutaz/portfolio-page#ki-nutzung">README</a>.</p>
 
         <section id="werkstatt">
             <div class="abschnitt-kopf">
@@ -55,6 +56,12 @@
                         <div><dt>Letzte Änderung</dt><dd data-zahl="stand">–</dd></div>
                     </dl>
                     <div class="sprachen"></div>
+                    <!-- Diagramm mit D3 aus den Zeitpunkten aller Commits, erscheint erst mit Daten -->
+                    <figure class="rhythmus" hidden>
+                        <h3>Wann die Seite entsteht</h3>
+                        <div class="rhythmus-diagramm"></div>
+                        <figcaption></figcaption>
+                    </figure>
                 </div>
                 <div>
                     <ol class="commit-liste">

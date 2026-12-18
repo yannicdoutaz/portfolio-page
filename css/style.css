@@ -1072,6 +1072,58 @@ p {
     background-color: var(--ton);
 }
 
+/* Diagramm aus js/diagramm.js (D3): Kreise in Gold, Achsen leise */
+.rhythmus {
+    min-width: 0;
+    margin: var(--abstand-l) 0 0;
+}
+
+.rhythmus h3 {
+    margin: 0 0 var(--abstand-s);
+    font-family: var(--schrift-text);
+    font-size: var(--text-l);
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+/* max-width: Das Diagramm darf die Spalte nie aufdrücken. Wird sie schmaler,
+   zeichnet js/diagramm.js in der neuen Breite neu. */
+.rhythmus svg {
+    display: block;
+    max-width: 100%;
+}
+
+.rhythmus .feld-kreis {
+    fill: var(--farbe-gold);
+}
+
+.rhythmus .feld-leer {
+    fill: var(--farbe-linie);
+}
+
+.rhythmus .achse text,
+.rhythmus .achse-titel {
+    font: 0.75rem var(--schrift-text);
+    fill: var(--farbe-text-leise);
+}
+
+.rhythmus .achse line,
+.rhythmus .achse .domain {
+    stroke: var(--farbe-linie);
+}
+
+.rhythmus .achse--tage .domain {
+    stroke: none;
+}
+
+.rhythmus figcaption {
+    margin-top: var(--abstand-xs);
+    font-size: var(--text-s);
+    color: var(--farbe-text-leise);
+}
+
 .commit-liste {
     margin: 0;
     padding: 0;

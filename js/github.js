@@ -1,6 +1,9 @@
 // Abschnitt «Aus der Werkstatt»: zeigt live aus der GitHub-API, wie diese Seite entsteht.
 // Kombiniert drei Quellen (Repository, Sprachen, Commits), speichert Antworten im
-// localStorage zwischen und lädt ältere Commits seitenweise nach.
+// localStorage zwischen und lädt ältere Commits seitenweise nach. Aus den Zeitpunkten
+// aller Commits zeichnet js/diagramm.js ein Diagramm mit D3.
+
+import { zeichneRhythmus } from "./diagramm.js";
 
 const REPO = "yannicdoutaz/portfolio-page";
 const API = `https://api.github.com/repos/${REPO}`;
@@ -33,7 +36,8 @@ function schreibeSpeicher(url, eintrag) {
 // 2. Älterer Eintrag: Anfrage mit ETag. Antwortet GitHub mit 304, gilt der alte Eintrag weiter.
 //    Solche Antworten zählen nicht gegen das Limit von 60 Anfragen pro Stunde.
 // 3. Fehler oder Limit erreicht: lieber alte Daten zeigen als gar keine.
-async function holeJson(url) {
+// kuerze: optionale Funktion, die die Antwort vor dem Speichern auf das Nötige reduziert.
+async function holeJson(url, kuerze = (daten) => daten) {
     const gespeichert = liesSpeicher(url);
     if (gespeichert && Date.now() - gespeichert.zeit < FRISCH_MS) {
         return { ...gespeichert, quelle: "speicher" };
@@ -59,7 +63,7 @@ async function holeJson(url) {
             zeit: Date.now(),
             etag: antwort.headers.get("ETag"),
             link: antwort.headers.get("Link"),
-            daten: await antwort.json(),
+            daten: kuerze(await antwort.json()),
         };
         schreibeSpeicher(url, eintrag);
         return { ...eintrag, quelle: "netz" };
@@ -79,6 +83,20 @@ function seitenAusLink(link) {
         seiten[rel] = Number(new URL(url).searchParams.get("page"));
     }
     return seiten;
+}
+
+// Zeitpunkte aller Commits für das Diagramm: 100 pro Anfrage, weiter über den Link-Header,
+// bis keine nächste Seite mehr kommt. Gespeichert wird nur das Datum, nicht der ganze Commit.
+async function ladeZeitpunkte() {
+    const nurDatum = (commits) => commits.map((c) => c.commit.author.date);
+    const zeitpunkte = [];
+    let seite = 1;
+    while (seite && seite <= 10) {
+        const antwort = await holeJson(`${API}/commits?per_page=100&page=${seite}`, nurDatum);
+        zeitpunkte.push(...antwort.daten);
+        seite = seitenAusLink(antwort.link).next;
+    }
+    return zeitpunkte;
 }
 
 // ---------- Darstellen ----------
@@ -185,6 +203,11 @@ async function ladeWerkstatt(abschnitt) {
     if (veraltet) {
         status.textContent = "GitHub antwortet gerade nicht, du siehst den zuletzt gespeicherten Stand.";
     }
+
+    // Das Diagramm ist ein Zusatz: Scheitert es, bleibt der Rest der Seite stehen.
+    ladeZeitpunkte()
+        .then((zeitpunkte) => zeichneRhythmus(abschnitt.querySelector(".rhythmus"), zeitpunkte))
+        .catch((fehler) => console.warn(fehler));
 
     mehr.addEventListener("click", async () => {
         mehr.disabled = true;
