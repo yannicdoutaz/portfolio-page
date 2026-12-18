@@ -19,6 +19,7 @@
             "@id": "https://yannicdoutaz.github.io/portfolio-page/#person",
             "name": "Yannic Doutaz",
             "url": "https://yannicdoutaz.github.io/portfolio-page/",
+            "image": "https://yannicdoutaz.github.io/portfolio-page/assets/img/portraet-gesicht-1179.webp",
             "jobTitle": "Teamleiter Technischer Support",
             "knowsLanguage": ["de", "en", "fr"],
             "hasCredential": [
@@ -48,18 +49,26 @@
         <p class="zurueck"><a href="index.html">&larr; Zurück zur Startseite</a></p>
 
         <h1>Über mich</h1>
-        <p class="projekt-lead">Teamleiter im technischen Support, Student und gelernter Mediamatiker. Mich fasziniert, wie Systeme zusammenspielen.</p>
 
-        <div class="textpaar">
-            <section>
-                <h2>Was mich antreibt</h2>
-                <p>Wo hängt das eine vom anderen ab? Welcher Schritt löst welchen aus? Ich befasse mich gerne vertieft mit komplexen Systemen und Abläufen, analysiere sie und will sie wirklich verstehen.</p>
-                <p>Danach versuche ich, sie zu vereinfachen, zu verbinden, zu optimieren oder zu automatisieren.</p>
-            </section>
-            <section>
-                <h2>Der Ausgleich</h2>
-                <p>Privat fotografiere und filme ich, am liebsten draussen in der Natur und bei Wildtieren, oft bei Sonnenaufgang. Eine Auswahl zeigt die <a href="galerie.html">Galerie</a>.</p>
-            </section>
+        <!-- Auf der Startseite ist nur der Rücken zu sehen, das Gesicht erst hier -->
+        <div class="ueber">
+            <figure class="bildrahmen">
+                <span class="bogen bogen--oben" aria-hidden="true"></span>
+                <span class="bogen bogen--unten" aria-hidden="true"></span>
+                <img class="portraet" src="assets/img/portraet-gesicht-640.webp" srcset="assets/img/portraet-gesicht-640.webp 640w, assets/img/portraet-gesicht-1179.webp 1179w" sizes="(max-width: 47.5rem) 90vw, 40vw" width="1179" height="1759" alt="Yannic Doutaz im schwarzen T-Shirt, lächelt mit leicht geneigtem Kopf in die Kamera. Schwarz-Weiss-Aufnahme.">
+            </figure>
+            <div>
+                <p class="projekt-lead">Teamleiter im technischen Support, Student und gelernter Mediamatiker. Mich fasziniert, wie Systeme zusammenspielen.</p>
+                <section>
+                    <h2>Was mich antreibt</h2>
+                    <p>Wo hängt das eine vom anderen ab? Welcher Schritt löst welchen aus? Ich befasse mich gerne vertieft mit komplexen Systemen und Abläufen, analysiere sie und will sie wirklich verstehen.</p>
+                    <p>Danach versuche ich, sie zu vereinfachen, zu verbinden, zu optimieren oder zu automatisieren.</p>
+                </section>
+                <section>
+                    <h2>Der Ausgleich</h2>
+                    <p>Privat fotografiere und filme ich, am liebsten draussen in der Natur und bei Wildtieren, oft bei Sonnenaufgang. Eine Auswahl zeigt die <a href="galerie.html">Galerie</a>.</p>
+                </section>
+            </div>
         </div>
 
         <section id="werdegang">
@@ -178,7 +187,7 @@
     </main>
 
     <footer>
-        <small>&copy; 2026 Yannic Doutaz · Fotos und Videos: Yannic Doutaz</small>
+        <small>&copy; 2026 Yannic Doutaz · Fotos und Videos: Yannic Doutaz, Porträt: Joel Künzli</small>
         · <a href="rechtliches.html#impressum">Impressum</a>
         · <a href="rechtliches.html#datenschutz">Datenschutz</a>
         · <a href="werkstatt.html">So entsteht diese Seite</a>

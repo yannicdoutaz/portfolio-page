@@ -8,7 +8,8 @@ Eigene Fotos in `assets/img/fotos/` tragen Urheber und Copyright in den Metadate
 
 | Bild | Urheber | Herkunft | Nennung auf der Seite | Freigabe |
 | --- | --- | --- | --- | --- |
-| `assets/img/portraet-ruecken-*.webp` | Joel Künzli | aufgenommen auf Madeira | «Foto: Joel Künzli» beim Bild und im Fuss der Startseite | **offen**, schriftliche Bestätigung einholen |
+| `assets/img/portraet-ruecken-*.webp` | Joel Künzli | aufgenommen auf Madeira | «Foto: Joel Künzli» beim Bild und im Fuss der Startseite | mündlich von Joel Künzli am Telefon bestätigt, 18.12.2026 |
+| `assets/img/portraet-gesicht-*.webp` | Joel Künzli | Schwarz-Weiss-Porträt | «Porträt: Joel Künzli» im Fuss von `ueber-mich.html` | mündlich von Joel Künzli am Telefon bestätigt, 18.12.2026 |
 | `assets/img/fremd/hauptner-*.webp` (Website-Banner, Kachel «Optik», Flyer-Ausschnitt ohne Gutscheincode) | Hauptner Jagd (Layout und Text), Fotos Yannic Doutaz | hauptner-jagd.ch und Flyer zum Optik-Sortiment | Bildunterschrift und Satz «Layout und Texte stammen von Hauptner Jagd» auf `hauptner-coverfoto.html` | Kundenauftrag, Nutzung als Referenz |
 | `assets/img/projekte/leihbar-*.webp` (Bildschirmfoto der Demo) | Team «Murmeli Bisu», Fotos in den Inseraten von Unsplash | statische Demo des Teamprojekts | Projektseite `leihbar.html` nennt das Team | **offen**, OK des Teams einholen (Unsplash-Fotos sind frei nutzbar) |
 | `assets/img/projekte/myle-*.webp`, `mylearnconnect-*.webp` | Gruppenarbeit zu viert | Figma-Prototyp, Export als PDF | `mylearnconnect.html` nennt die Gruppenarbeit | **offen**, OK der Gruppe einholen und Herkunft von Logo «myle», Icons und Kopfbildern klären |
@@ -17,4 +18,4 @@ Eigene Fotos in `assets/img/fotos/` tragen Urheber und Copyright in den Metadate
 ## Offen
 
 - [x] Porträt von Stefan Wermuth (Dezember 2026) durch das Rückenporträt von Joel Künzli ersetzt, die Freigabe war noch offen.
-- [ ] Neues Porträt: schriftliche Bestätigung von Joel Künzli für Verwendung und Nennung.
+- [x] Beide Porträts (Rücken und Gesicht): Joel Künzli hat Verwendung und Nennung am 18. Dezember 2026 mündlich bestätigt.
