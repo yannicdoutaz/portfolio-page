@@ -1332,7 +1332,6 @@ p {
     padding: 1.4rem var(--rand) 1.6rem;
     font-size: 0.8125rem;
     color: var(--farbe-text-leise);
-    border-top: 1px solid #2b3326;
 }
 
 .fuss-links {
