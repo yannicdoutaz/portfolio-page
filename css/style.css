@@ -1551,6 +1551,53 @@ main.breite-seite {
     padding: 0;
 }
 
+/* ---------- MyLearnConnect: Entwurf und Design übereinander ---------- */
+.vergleich-reihe {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 2rem;
+    align-items: start;
+    max-width: 62rem;
+    margin-top: var(--abstand-m);
+}
+
+.vergleich-reihe figure {
+    margin: 0;
+}
+
+.vergleich-reihe figure img,
+.vergleich img {
+    width: 100%;
+    aspect-ratio: 480 / 1040;
+    object-fit: cover;
+    object-position: top;
+    border-radius: var(--radius);
+}
+
+.vergleich-reihe figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.8125rem;
+    color: var(--farbe-text-leise);
+}
+
+.vergleich {
+    --anteil: 50%;
+    position: relative;
+}
+
+.vergleich .vergleich-oben {
+    position: absolute;
+    inset: 0 0 auto;
+    clip-path: inset(0 calc(100% - var(--anteil)) 0 0);
+}
+
+.vergleich input {
+    width: 100%;
+    margin: 0.75rem 0 0;
+    accent-color: var(--farbe-gold);
+    cursor: pointer;
+}
+
 /* ---------- Galerie ---------- */
 /* Breiter als die Textseiten, damit drei Spalten Platz haben */
 main.galerie-seite {
@@ -1680,6 +1727,16 @@ main.werkstatt-seite {
 
 /* ---------- Mobile ---------- */
 @media (max-width: 47.5rem) {
+    /* MyLearnConnect am Handy: Regler über die ganze Breite, Bildschirme zu zweit */
+    .vergleich-reihe {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem 1rem;
+    }
+
+    .vergleich {
+        grid-column: 1 / -1;
+    }
+
     /* Ironman: Zahl unter den Text, damit beides lesbar bleibt */
     .einsatz-steuerung {
         grid-template-columns: minmax(0, 1fr);

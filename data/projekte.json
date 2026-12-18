@@ -80,6 +80,16 @@
             "bildAlt": "LeihBar mit drei Beispiel-Inseraten: Bohrmaschine, Wurfzelt und Standmixer."
         },
         {
+            "titel": "MyLearnConnect",
+            "kategorie": "studium",
+            "meta": "Studium und Arbeit · Gruppenarbeit · 2025",
+            "text": "Eine App für Lernende und Lehrbetriebe: Noten, Aufgaben, Dokumente und Lernjournal an einem Ort. Von grauen Wireframes bis zum klickbaren Prototyp in Figma.",
+            "tags": ["Figma", "Wireframes", "Prototyp"],
+            "link": "mylearnconnect.html",
+            "bild": "projekte/mylearnconnect",
+            "bildAlt": "Drei App-Bildschirme nebeneinander: grauer Entwurf, fertige Startseite und Notenübersicht."
+        },
+        {
             "titel": "Helfer am Ironman in Thun",
             "kategorie": "engagement",
             "meta": "Ironman Switzerland · Helfereinsatz · seit fünf Jahren",

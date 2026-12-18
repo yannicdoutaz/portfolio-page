@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MyLearnConnect · Yannic Doutaz</title>
+    <meta name="description" content="MyLearnConnect: App-Entwurf für Lernende und Lehrbetriebe, vom Wireframe bis zum klickbaren Prototyp in Figma.">
+    <link rel="icon" type="image/png" href="assets/img/logo-d.png">
+    <link rel="stylesheet" href="css/style.css">
+    <script type="module" src="js/prototyp.js"></script>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html">Start</a>
+            <a href="index.html#ueber-mich">Über mich</a>
+            <a href="index.html#projekte">Projekte</a>
+            <a href="galerie.html">Galerie</a>
+            <a href="index.html#kontakt">Kontakt</a>
+        </nav>
+    </header>
+
+    <main class="breite-seite">
+        <p class="zurueck"><a href="index.html#projekte">&larr; Zurück zu den Projekten</a></p>
+
+        <article class="projekt">
+            <h1>MyLearnConnect</h1>
+            <p class="projekt-meta">Studium und Arbeit · Design und Prototyp im Team · 2025</p>
+
+            <p class="projekt-lead">Wer eine Lehre macht, jongliert mit Noten, Lernjournal, Aufgaben und Dokumenten. MyLearnConnect bringt alles in eine App. Wir haben sie vom ersten Entwurf bis zum klickbaren Prototyp gestaltet.</p>
+
+            <section>
+                <h2>Die Idee</h2>
+                <p>Der Anstoss kam aus eigener Erfahrung in der Berufsbildung: Unterlagen liegen verstreut, vieles läuft umständlich. Darum stand eine Frage am Anfang: Was brauchen Lernende wirklich? Wir haben uns auf ihre Sicht konzentriert, die Seite der Lehrbetriebe wäre der nächste Schritt.</p>
+            </section>
+
+            <section>
+                <h2>Vom Entwurf zum Design</h2>
+                <p>Zuerst entstanden graue Wireframes, 23 Bildschirme nur mit Struktur. Daraus wurde ein Design mit 48 Bildschirmen. Zieh den Regler, um beide zu vergleichen.</p>
+                <div class="vergleich-reihe">
+                    <div class="vergleich" data-vergleich>
+                        <img src="assets/img/projekte/myle-start-480.webp" width="480" height="1040" alt="Startseite im fertigen Design: rotes Logo, vier Kacheln für Aufgaben, Noten, Ablage und Journal.">
+                        <img class="vergleich-oben" src="assets/img/projekte/myle-entwurf-480.webp" width="480" height="1040" alt="Dieselbe Startseite als grauer Entwurf mit Platzhaltern.">
+                        <label class="sr-only" for="vergleich-regler">Anteil des Entwurfs im Bild</label>
+                        <input type="range" id="vergleich-regler" min="0" max="100" value="50">
+                    </div>
+                    <figure>
+                        <img src="assets/img/projekte/myle-noten-480.webp" width="480" height="1328" loading="lazy" alt="Noten eines Semesters, Mathematik ist aufgeklappt und zeigt drei Einzelnoten.">
+                        <figcaption>Noten pro Semester</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="assets/img/projekte/myle-journal-480.webp" width="480" height="1379" loading="lazy" alt="Liste mit fünf Einträgen im Lernjournal, darunter ein Knopf für einen neuen Eintrag.">
+                        <figcaption>Lernjournal</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <section>
+                <h2>Was die App abdeckt</h2>
+                <ul class="funktionen">
+                    <li><h3>Aufgaben</h3><p>Nach Priorität geordnet, mit Fälligkeit und Beschreibung.</p></li>
+                    <li><h3>Noten</h3><p>Pro Semester und Fach, für Betrieb, Berufsfachschule und Berufsmaturität.</p></li>
+                    <li><h3>Ablage</h3><p>Ordner für Bildungsplan, Bildungsberichte und Zeugnisse, mit Vorschau der Dateien.</p></li>
+                    <li><h3>Lernjournal</h3><p>Festhalten, was man im Betrieb gelernt hat, Eintrag für Eintrag.</p></li>
+                </ul>
+                <div class="vergleich-reihe">
+                    <figure>
+                        <img src="assets/img/projekte/myle-kalender-480.webp" width="480" height="1759" loading="lazy" alt="Neue Aufgabe erfassen: Titel, Kalender für das Datum, Priorität und Beschreibung.">
+                        <figcaption>Aufgabe erfassen</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="assets/img/projekte/myle-ablage-480.webp" width="480" height="1930" loading="lazy" alt="Ablage mit vier Ordnern für Bildungsplan, Bildungsberichte, Zeugnisse und weitere Dateien.">
+                        <figcaption>Ablage mit Ordnern</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <section>
+                <h2>Prototyp zum Durchklicken</h2>
+                <p>Knöpfe zeigen ihren Zustand, Felder öffnen eine nachgestellte Tastatur, Termine wählt man im Kalender. Alles entsteht in Figma, ohne Code. Personen und Noten darin sind Platzhalter.</p>
+                <!-- js/prototyp.js ersetzt den Knopf erst nach dem Klick durch den Figma-Rahmen.
+                     Ohne JavaScript bleibt der Link auf Figma. -->
+                <div class="demo demo--figma" id="prototyp">
+                    <p>Der Prototyp kommt direkt von Figma. Beim Laden erhält Figma deine IP-Adresse und kann Cookies setzen.</p>
+                    <a class="knopf" id="prototyp-laden" href="https://embed.figma.com/proto/95PPW6OtOSpKqDjuvFmfMr/MyLearnConnect?node-id=2026-348&amp;page-id=0%3A1&amp;starting-point-node-id=2026%3A348&amp;show-proto-sidebar=0&amp;footer=false&amp;embed-host=share">Prototyp laden <span class="knopf-kreis" aria-hidden="true">&rarr;</span></a>
+                </div>
+            </section>
+
+            <section>
+                <h2>Was wir gelernt haben</h2>
+                <p>Mit Figma lässt sich eine Idee prüfen, bevor eine Zeile Code geschrieben ist. Wir sind den Prototyp selbst durchgegangen und haben Rückmeldungen aus der Klasse geholt: Der Aufbau war auch ohne Anleitung verständlich. Einfach zu bleiben war schwieriger als gedacht, und genau das hat sich gelohnt.</p>
+            </section>
+
+            <section>
+                <h2>Fakten</h2>
+                <dl class="fakten">
+                    <div><dt>Team</dt><dd>Gruppenarbeit zu viert</dd></div>
+                    <div><dt>Mein Anteil</dt><dd>Aufbau der Bildschirme und Abläufe im Prototyp, zu zweit umgesetzt</dd></div>
+                    <div><dt>Umfang</dt><dd>23 Wireframes, 48 Bildschirme im Design</dd></div>
+                    <div><dt>Werkzeug</dt><dd>Figma</dd></div>
+                </dl>
+            </section>
+        </article>
+    </main>
+
+    <footer>
+        <small>&copy; 2026 Yannic Doutaz · Fotos und Videos: Yannic Doutaz</small>
+        · <a href="rechtliches.html#impressum">Impressum</a>
+        · <a href="rechtliches.html#datenschutz">Datenschutz</a>
+        · <a href="werkstatt.html">So entsteht diese Seite</a>
+    </footer>
+    <!-- Besucherstatistik ohne Cookies, siehe rechtliches.html#datenschutz -->
+    <script data-goatcounter="https://yannicdoutaz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
