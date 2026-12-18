@@ -98,6 +98,8 @@ main {
 
 .kachel {
     display: grid;
+    min-width: 0;
+    overflow-wrap: anywhere;
     padding: 0.9rem 1.1rem;
     text-align: left;
     background: var(--flaeche);
@@ -147,8 +149,12 @@ h2 {
     font-size: 1.1rem;
 }
 
+/* Titel und Auswahl «Person»: brechen um, wenn sie nebeneinander keinen Platz haben.
+   Wie breit die Auswahl ist, hängt vom Betriebssystem ab. */
 .zeile {
     display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 0.75rem;
