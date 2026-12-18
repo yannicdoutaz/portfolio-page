@@ -1286,6 +1286,26 @@ body > footer:not(.schluss) {
     border-radius: calc(var(--radius) / 2);
 }
 
+/* Bild mit Grossansicht: der Link umschliesst das Bild, der Fokusrahmen folgt den runden Ecken */
+.bild-link {
+    display: block;
+    border-radius: calc(var(--radius) / 2);
+    cursor: zoom-in;
+}
+
+.ansichten .bild-link,
+.vergleich-reihe .bild-link {
+    border-radius: var(--radius);
+}
+
+.bild-link img {
+    transition: opacity 0.2s ease-out;
+}
+
+.bild-link:hover img {
+    opacity: 0.85;
+}
+
 .projekt-bild figcaption,
 .bildreihe figcaption {
     margin-top: 0.5rem;
@@ -1891,7 +1911,7 @@ main.werkstatt-seite {
     font-size: var(--text-s);
     color: var(--farbe-text);
     text-align: center;
-    background: linear-gradient(transparent, rgb(20 25 17 / 0.85));
+    background-color: rgb(20 25 17 / 0.92);
 }
 
 .pswp__beschreibung:empty {

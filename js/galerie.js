@@ -2,7 +2,7 @@
 // Die Bilddateien erzeugt tools/bilder.py in mehreren Breiten. Der Browser wählt per srcset
 // die kleinste Datei, die noch scharf ist; die grossen Stufen lädt nur, wer ein Bild öffnet.
 
-import PhotoSwipeLightbox from "../assets/vendor/photoswipe/photoswipe-lightbox.esm.min.js";
+import { starteGrossansicht } from "./grossansicht.js";
 
 const FOTOS_URL = "data/fotos.json";
 const BILD_ORDNER = "assets/img/fotos/";
@@ -79,39 +79,6 @@ function filtere(galerie, leiste, zahl, id) {
     history.replaceState(null, "", id === "alle" ? location.pathname : `#${id}`);
 }
 
-// Grossansicht. Nur sichtbare Bilder gehören dazu, damit die Pfeile den Filter respektieren.
-function initialisiereGrossansicht() {
-    const lightbox = new PhotoSwipeLightbox({
-        gallery: "#galerie",
-        children: "li:not([hidden]) > a",
-        // Der Hauptteil von PhotoSwipe (54 KB) lädt erst beim ersten Klick
-        pswpModule: () => import("../assets/vendor/photoswipe/photoswipe.esm.min.js"),
-        bgOpacity: 0.94,
-        closeTitle: "Schliessen",
-        zoomTitle: "Zoomen",
-        arrowPrevTitle: "Vorheriges Bild",
-        arrowNextTitle: "Nächstes Bild",
-        errorMsg: "Das Bild konnte nicht geladen werden.",
-        indexIndicatorSep: " von ",
-    });
-
-    // Bildbeschreibung unten einblenden, aus dem Alt-Text des Vorschaubilds
-    lightbox.on("uiRegister", () => {
-        lightbox.pswp.ui.registerElement({
-            name: "beschreibung",
-            order: 9,
-            isButton: false,
-            appendTo: "root",
-            onInit: (feld, pswp) => {
-                pswp.on("change", () => {
-                    feld.textContent = pswp.currSlide.data.element?.querySelector("img")?.alt ?? "";
-                });
-            },
-        });
-    });
-    lightbox.init();
-}
-
 async function zeigeGalerie() {
     const galerie = document.getElementById("galerie");
     const leiste = document.getElementById("galerie-filter");
@@ -149,7 +116,8 @@ async function zeigeGalerie() {
 
     const start = location.hash.slice(1);
     filtere(galerie, leiste, zahl, vorhanden.includes(start) ? start : "alle");
-    initialisiereGrossansicht();
+    // Nur sichtbare Bilder gehören dazu, damit die Pfeile den Filter respektieren
+    starteGrossansicht("#galerie", "li:not([hidden]) > a");
 }
 
 zeigeGalerie();

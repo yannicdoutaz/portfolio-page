@@ -7,9 +7,11 @@
     <meta name="description" content="Seit fünf Jahren stellen wir zu dritt rund 80 Umleitungsschilder an der Radstrecke des Ironman in Thun. Mit interaktiver Karte vom Aufbau bis zum Abbau.">
     <link rel="icon" type="image/png" href="assets/img/logo-d.png">
     <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
+    <link rel="stylesheet" href="assets/vendor/photoswipe/photoswipe.css">
     <link rel="stylesheet" href="css/style.css">
     <script src="assets/vendor/leaflet/leaflet.js" defer></script>
     <script type="module" src="js/ironman.js"></script>
+    <script type="module" src="js/projektbilder.js"></script>
 </head>
 <body>
     <header>
@@ -92,7 +94,7 @@
                 <p>Der Einsatz beginnt im Dunkeln und endet am Abend. Dazwischen liegen Morgenlicht, Pausen im Lieferwagen und ein Glace.</p>
                 <ul class="kulissen">
                     <li><figure>
-                        <img src="assets/img/ironman/schild-in-der-nacht-640.webp" srcset="assets/img/ironman/schild-in-der-nacht-640.webp 640w, assets/img/ironman/schild-in-der-nacht-1280.webp 1280w" sizes="(max-width: 47.5rem) 50vw, 25rem" width="1280" height="1707" loading="lazy" alt="Nachts am Strassenrand: Ein Helfer sitzt einem anderen auf den Schultern, greift an ein abgedecktes Schild und hält den Daumen hoch.">
+                        <a class="bild-link" href="assets/img/ironman/schild-in-der-nacht-1280.webp" data-pswp-width="1280" data-pswp-height="1707"><img src="assets/img/ironman/schild-in-der-nacht-640.webp" srcset="assets/img/ironman/schild-in-der-nacht-640.webp 640w, assets/img/ironman/schild-in-der-nacht-1280.webp 1280w" sizes="(max-width: 47.5rem) 50vw, 25rem" width="1280" height="1707" loading="lazy" alt="Nachts am Strassenrand: Ein Helfer sitzt einem anderen auf den Schultern, greift an ein abgedecktes Schild und hält den Daumen hoch."></a>
                         <figcaption>Vor dem Sonnenaufgang: zu zweit ans Schild</figcaption>
                     </figure></li>
                     <!-- Ohne Tonspur (tools/video.sh). Startet nur auf Klick. -->
@@ -105,15 +107,15 @@
                         <figcaption>Sonnenaufgang, 6 Sekunden, ohne Ton</figcaption>
                     </figure></li>
                     <li><figure>
-                        <img src="assets/img/ironman/glacepause-640.webp" srcset="assets/img/ironman/glacepause-640.webp 640w, assets/img/ironman/glacepause-1280.webp 1280w" sizes="(max-width: 47.5rem) 50vw, 25rem" width="1280" height="1707" loading="lazy" alt="Drei Helfer in dunklen Ironman-Shirts stehen mit einem Glace an einer Strasse, im Vordergrund das angebissene Glace der fotografierenden Person.">
+                        <a class="bild-link" href="assets/img/ironman/glacepause-1280.webp" data-pswp-width="1280" data-pswp-height="1707"><img src="assets/img/ironman/glacepause-640.webp" srcset="assets/img/ironman/glacepause-640.webp 640w, assets/img/ironman/glacepause-1280.webp 1280w" sizes="(max-width: 47.5rem) 50vw, 25rem" width="1280" height="1707" loading="lazy" alt="Drei Helfer in dunklen Ironman-Shirts stehen mit einem Glace an einer Strasse, im Vordergrund das angebissene Glace der fotografierenden Person."></a>
                         <figcaption>Glacepause am Strassenrand</figcaption>
                     </figure></li>
                     <li class="quer"><figure>
-                        <img src="assets/img/ironman/morgenlicht-640.webp" srcset="assets/img/ironman/morgenlicht-640.webp 640w, assets/img/ironman/morgenlicht-1280.webp 1280w" sizes="(max-width: 47.5rem) 100vw, 38rem" width="1280" height="960" loading="lazy" alt="Ein Helfer mit Stirnlampe und Leuchtstreifen steht in einer Wiese, dahinter ein See und Berggipfel im ersten Licht.">
+                        <a class="bild-link" href="assets/img/ironman/morgenlicht-1280.webp" data-pswp-width="1280" data-pswp-height="960"><img src="assets/img/ironman/morgenlicht-640.webp" srcset="assets/img/ironman/morgenlicht-640.webp 640w, assets/img/ironman/morgenlicht-1280.webp 1280w" sizes="(max-width: 47.5rem) 100vw, 38rem" width="1280" height="960" loading="lazy" alt="Ein Helfer mit Stirnlampe und Leuchtstreifen steht in einer Wiese, dahinter ein See und Berggipfel im ersten Licht."></a>
                         <figcaption>Morgenlicht mit Blick auf See und Alpen</figcaption>
                     </figure></li>
                     <li class="quer"><figure>
-                        <img src="assets/img/ironman/lieferwagen-640.webp" srcset="assets/img/ironman/lieferwagen-640.webp 640w, assets/img/ironman/lieferwagen-1280.webp 1280w" sizes="(max-width: 47.5rem) 100vw, 38rem" width="1280" height="960" loading="lazy" alt="Selfie im Laderaum eines Lieferwagens: drei lachende Helfer, zwei davon in Leuchtwesten, dazwischen ein Leitkegel.">
+                        <a class="bild-link" href="assets/img/ironman/lieferwagen-1280.webp" data-pswp-width="1280" data-pswp-height="960"><img src="assets/img/ironman/lieferwagen-640.webp" srcset="assets/img/ironman/lieferwagen-640.webp 640w, assets/img/ironman/lieferwagen-1280.webp 1280w" sizes="(max-width: 47.5rem) 100vw, 38rem" width="1280" height="960" loading="lazy" alt="Selfie im Laderaum eines Lieferwagens: drei lachende Helfer, zwei davon in Leuchtwesten, dazwischen ein Leitkegel."></a>
                         <figcaption>Pause im Lieferwagen</figcaption>
                     </figure></li>
                 </ul>
@@ -123,15 +125,15 @@
                 <h2>Von der Strecke</h2>
                 <ul class="bildreihe">
                     <li><figure>
-                        <img src="assets/img/fotos/triathlon-bergkulisse-640.webp" srcset="assets/img/fotos/triathlon-bergkulisse-640.webp 640w, assets/img/fotos/triathlon-bergkulisse-1280.webp 1280w" sizes="(max-width: 31rem) 100vw, (max-width: 47.5rem) 50vw, 24rem" width="2500" height="2146" loading="lazy" alt="Radfahrer fährt eine Strassenkurve hinunter, dahinter Berge im Dunst.">
+                        <a class="bild-link" href="assets/img/fotos/triathlon-bergkulisse-2500.webp" data-pswp-width="2500" data-pswp-height="2146"><img src="assets/img/fotos/triathlon-bergkulisse-640.webp" srcset="assets/img/fotos/triathlon-bergkulisse-640.webp 640w, assets/img/fotos/triathlon-bergkulisse-1280.webp 1280w, assets/img/fotos/triathlon-bergkulisse-2500.webp 2500w" sizes="(max-width: 31rem) 100vw, (max-width: 47.5rem) 50vw, 24rem" width="2500" height="2146" loading="lazy" alt="Radfahrer fährt eine Strassenkurve hinunter, dahinter Berge im Dunst."></a>
                         <figcaption>Vor den Bergen</figcaption>
                     </figure></li>
                     <li><figure>
-                        <img src="assets/img/fotos/triathlon-bauernhaus-640.webp" srcset="assets/img/fotos/triathlon-bauernhaus-640.webp 640w, assets/img/fotos/triathlon-bauernhaus-1280.webp 1280w" sizes="(max-width: 31rem) 100vw, (max-width: 47.5rem) 50vw, 24rem" width="2500" height="1667" loading="lazy" alt="Triathlet in rotem Anzug fährt eine Kurve vor einem Bauernhaus, daneben ein Tempo-50-Schild.">
+                        <a class="bild-link" href="assets/img/fotos/triathlon-bauernhaus-2500.webp" data-pswp-width="2500" data-pswp-height="1667"><img src="assets/img/fotos/triathlon-bauernhaus-640.webp" srcset="assets/img/fotos/triathlon-bauernhaus-640.webp 640w, assets/img/fotos/triathlon-bauernhaus-1280.webp 1280w, assets/img/fotos/triathlon-bauernhaus-2500.webp 2500w" sizes="(max-width: 31rem) 100vw, (max-width: 47.5rem) 50vw, 24rem" width="2500" height="1667" loading="lazy" alt="Triathlet in rotem Anzug fährt eine Kurve vor einem Bauernhaus, daneben ein Tempo-50-Schild."></a>
                         <figcaption>Tempo 50</figcaption>
                     </figure></li>
                     <li><figure>
-                        <img src="assets/img/fotos/triathlon-zeitfahrrad-640.webp" srcset="assets/img/fotos/triathlon-zeitfahrrad-640.webp 640w, assets/img/fotos/triathlon-zeitfahrrad-1280.webp 1280w" sizes="(max-width: 31rem) 100vw, (max-width: 47.5rem) 50vw, 24rem" width="1667" height="2500" loading="lazy" alt="Triathlet in grün-blauem Anzug auf dem Zeitfahrrad, tief über den Lenker gebeugt.">
+                        <a class="bild-link" href="assets/img/fotos/triathlon-zeitfahrrad-1667.webp" data-pswp-width="1667" data-pswp-height="2500"><img src="assets/img/fotos/triathlon-zeitfahrrad-640.webp" srcset="assets/img/fotos/triathlon-zeitfahrrad-640.webp 640w, assets/img/fotos/triathlon-zeitfahrrad-1280.webp 1280w, assets/img/fotos/triathlon-zeitfahrrad-1667.webp 1667w" sizes="(max-width: 31rem) 100vw, (max-width: 47.5rem) 50vw, 24rem" width="1667" height="2500" loading="lazy" alt="Triathlet in grün-blauem Anzug auf dem Zeitfahrrad, tief über den Lenker gebeugt."></a>
                         <figcaption>Auf dem Aerolenker</figcaption>
                     </figure></li>
                 </ul>

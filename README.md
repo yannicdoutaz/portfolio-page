@@ -24,7 +24,9 @@ css/style.css              Design-Tokens, Layout
 js/main.js                 Projektkarten, Filter und «Als Nächstes» aus data/projekte.json
 js/formular.js             Kontaktformular: Prüfung mit Meldung beim Feld, Versand per E-Mail-Programm
 js/github.js               «Aus der Werkstatt»: Commits, Sprachen und Zahlen live aus der GitHub-API, mit Zwischenspeicher
-js/galerie.js              Galerie aus data/fotos.json: Filter, Grossansicht mit PhotoSwipe
+js/galerie.js              Galerie aus data/fotos.json mit Filter
+js/grossansicht.js         Grossansicht als Popup mit PhotoSwipe, genutzt von Galerie und Projektseiten
+js/projektbilder.js        Startet die Grossansicht auf den Projektseiten
 js/ironman.js              Karte, Zeitregler und Höhenprofil aus data/ironman.json, mit Leaflet
 js/prototyp.js             Vergleich Entwurf und Design, Figma-Prototyp erst auf Klick
 data/ironman.json          Vereinfachte Radstrecke mit Kilometern, Abschnitten und Höhen
@@ -112,11 +114,11 @@ jedem Deployment prüft [.github/workflows/pruefen.yml](.github/workflows/pruefe
 die Live-Seite antwortet.
 
 **Responsivität**
-- Zwei Umbrüche für Tablet und Handy: [css/style.css#L1854](css/style.css#L1854) und
-  [#L1885](css/style.css#L1885), Menü-Knopf fürs Handy in [js/main.js](js/main.js).
+- Zwei Umbrüche für Tablet und Handy: [css/style.css#L1922](css/style.css#L1922) und
+  [#L1970](css/style.css#L1970), Menü-Knopf fürs Handy in [js/main.js](js/main.js).
 - Raster, die sich selbst anpassen, ohne Media Query: Projektkarten
-  [css/style.css#L854](css/style.css#L854), Galerie in Spalten
-  [#L1792](css/style.css#L1792).
+  [css/style.css#L857](css/style.css#L857), Galerie in Spalten
+  [#L1860](css/style.css#L1860).
 - Schriftgrössen und Abstände wachsen mit der Fensterbreite (`clamp()`,
   [css/style.css#L71](css/style.css#L71)).
 - Bilder in mehreren Breiten mit `srcset`, der Browser lädt die passende Grösse
@@ -128,7 +130,7 @@ die Live-Seite antwortet.
   als CSS-Variablen ([css/style.css#L49](css/style.css#L49)).
 - Dynamische Inhalte: Projekte und Filter aus JSON
   ([js/main.js#L100](js/main.js#L100)), sicher mit `textContent` statt `innerHTML`
-  ([#L132](js/main.js#L132)).
+  ([#L130](js/main.js#L130)).
 - Formularvalidierung mit Meldung beim Feld und Fokus auf den ersten Fehler
   ([js/formular.js#L8](js/formular.js#L8), [#L90](js/formular.js#L90)).
 - API-Integration mit Datenkombination: Repository, Sprachen und Commits aus der GitHub-API
@@ -138,8 +140,9 @@ die Live-Seite antwortet.
 - Pagination: ältere Commits seitenweise über den `Link`-Header
   ([js/github.js#L76](js/github.js#L76)), Laden erst in Sichtweite
   ([#L208](js/github.js#L208)).
-- Third-Party-Bibliothek: PhotoSwipe für die Grossansicht, der Hauptteil lädt erst beim
-  ersten Klick ([js/galerie.js#L84](js/galerie.js#L84)).
+- Third-Party-Bibliothek: PhotoSwipe für die Grossansicht in Galerie und Projektseiten, der
+  Hauptteil lädt erst beim ersten Klick
+  ([js/grossansicht.js#L25](js/grossansicht.js#L25)).
 - Interaktive Karte mit Leaflet: Ein Regler steht für den Renntag, aus seinem Wert berechnet
   eine Funktion Schilder, Feld und Besenwagen ([js/ironman.js](js/ironman.js), `zustand()`).
   Dazu Kartenbilder von swisstopo und ein selbst gezeichnetes Höhenprofil als SVG.
@@ -159,7 +162,7 @@ Die Seite «So entsteht diese Seite» (werkstatt.html) zeigt die letzten Commits
 - Bedienbar mit Tastatur: Reiter mit Pfeiltasten ([js/main.js#L84](js/main.js#L84)),
   Menü mit Escape, Grossansicht mit Pfeiltasten und Escape.
 - Weniger Bewegung, wenn das System es verlangt
-  ([css/style.css#L406](css/style.css#L406)).
+  ([css/style.css#L408](css/style.css#L408)).
 
 ## KI-Nutzung
 
