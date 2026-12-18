@@ -234,9 +234,16 @@ select {
     border-radius: 99px;
 }
 
+/* minmax(0, 1fr) und width: 100 %: Die Auswahlfelder füllen die Spalte und werden nie
+   breiter als sie, auch wenn ihr längster Eintrag mit der Systemschrift mehr Platz bräuchte. */
 .aktionen {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.4rem;
+}
+
+.aktionen select {
+    width: 100%;
 }
 
 .team {
