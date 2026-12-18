@@ -116,6 +116,12 @@ for (const seite of SEITEN) {
     test(`Kein seitliches Scrollen und keine Fehler in der Konsole: ${seite}`, async ({ page }) => {
         const fehler = [];
         page.on("pageerror", (f) => fehler.push(f.message));
+        // Meldet der Browser einen Verstoss gegen die Content-Security-Policy, fehlt dort eine Quelle
+        page.on("console", (meldung) => {
+            if (meldung.text().includes("Content Security Policy")) {
+                fehler.push(meldung.text());
+            }
+        });
         await page.goto(seite);
         for (const breite of [320, page.viewportSize().width]) {
             await page.setViewportSize({ width: breite, height: 800 });

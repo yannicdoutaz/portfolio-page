@@ -177,6 +177,10 @@ die Live-Seite antwortet.
   Reihenfolge und Auslastung neu ([demo/support-cockpit/app.js](demo/support-cockpit/app.js)).
 - Bild-Skript in Python: Wasserzeichen, Urheber-Metadaten, Manifest für die Galerie
   ([tools/bilder.py#L77](tools/bilder.py#L77), [#L116](tools/bilder.py#L116)).
+- Sicherheit: Jede Seite trägt eine Content-Security-Policy als `<meta>`. Skripte laufen nur
+  von dieser Seite und von GoatCounter, Daten kommen nur von der GitHub-API, Kartenbilder
+  von swisstopo. Es gibt kein Inline-Skript und kein Inline-Style, Text aus Daten wird nie
+  als HTML eingesetzt ([js/dom.js](js/dom.js)). Ein Test meldet jeden Verstoss gegen die Policy.
 - Automatische HTML-Prüfung bei jedem Push ([.htmlvalidate.json](.htmlvalidate.json)).
 - Tests der Abläufe mit Playwright bei jedem Push
   ([tests/ablaeufe.spec.js](tests/ablaeufe.spec.js)), siehe Abschnitt «Tests».

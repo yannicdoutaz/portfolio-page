@@ -3,6 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Content-Security-Policy: Der Browser lädt und führt nur aus, was hier erlaubt ist. Skripte nur von
+         dieser Seite und GoatCounter (Statistik), Daten nur von der GitHub-API, Kartenbilder von swisstopo,
+         als Rahmen nur die eigene Demo und der Figma-Prototyp. Eingeschleuster Code im HTML würde nicht ausgeführt. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self'; img-src 'self' data: https://wmts.geo.admin.ch https://yannicdoutaz.goatcounter.com; connect-src 'self' https://api.github.com https://yannicdoutaz.goatcounter.com; frame-src 'self' https://embed.figma.com https://www.figma.com; object-src 'none'; base-uri 'self'">
     <title>Über mich · Yannic Doutaz</title>
     <meta name="description" content="Über Yannic Doutaz: was mich an Systemen und Prozessen fasziniert, Werdegang, Führungsausbildung und Fähigkeiten.">
     <link rel="icon" type="image/png" href="assets/img/logo-d.png">
