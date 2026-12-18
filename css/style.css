@@ -1287,7 +1287,7 @@ body > footer:not(.schluss) {
 
 .bildreihe {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
     gap: 1rem;
     margin: 0;
     padding: 0;
@@ -1301,6 +1301,15 @@ body > footer:not(.schluss) {
 .bildreihe img {
     aspect-ratio: 4 / 5;
     object-fit: cover;
+}
+
+.bildreihe--einsatz {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Genau vier Bilder: vier nebeneinander oder zwei mal zwei, nie drei plus eins */
+.bildreihe--vier {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .bildreihe--einsatz img {
@@ -1381,15 +1390,45 @@ body > footer:not(.schluss) {
     color: var(--farbe-text-leise);
 }
 
-/* ---------- Projektseiten mit Karte, Demo oder Bildern in voller Breite ---------- */
+/* ---------- Projektseiten: breiter Inhalt ---------- */
+/* 78rem abzüglich Seitenrand ergeben rund 1150 px Inhalt */
 main.breite-seite {
     max-width: 78rem;
 }
 
 /* Fliesstext bleibt in lesbarer Breite, auch wenn die Seite breiter ist */
-.breite-seite p,
-.breite-seite .fakten {
+.breite-seite p {
     max-width: var(--breite-text);
+}
+
+/* Fakten nutzen die ganze Breite: so viele Spalten, wie Platz haben */
+.breite-seite .fakten {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    max-width: none;
+}
+
+/* Hochformat links, Text rechts daneben */
+.auftakt {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: var(--abstand-l);
+    align-items: center;
+    margin-top: var(--abstand-l);
+}
+
+.auftakt .projekt-bild {
+    margin: 0;
+}
+
+.auftakt-text section:first-child h2 {
+    margin-top: 0;
+}
+
+/* Zwei kurze Textabschnitte nebeneinander */
+.textpaar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: 0 var(--abstand-l);
 }
 
 .breite-seite .projekt-lead {
@@ -1856,6 +1895,10 @@ main.werkstatt-seite {
         padding: 0.55rem 0.8rem;
     }
 
+    .bildreihe--vier {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .mosaik {
         grid-template-columns: repeat(3, 1fr);
         grid-template-rows: 11rem 11rem 11rem;
@@ -1899,7 +1942,9 @@ main.werkstatt-seite {
         text-align: left;
     }
 
-    /* Bildschirmfotos untereinander */
+    /* Bilder und Text untereinander */
+    .auftakt,
+    .bildreihe--einsatz,
     .ansichten {
         grid-template-columns: minmax(0, 1fr);
     }
