@@ -1111,6 +1111,16 @@ body > header:not(.kopfzeile) nav a {
     color: var(--farbe-text-leise);
 }
 
+/* Profile auf anderen Plattformen, unter dem E-Mail-Knopf */
+.profile {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
 /* Formular */
 .formular {
     display: grid;
@@ -1374,7 +1384,7 @@ body > footer:not(.schluss) {
     grid-column: 1 / -1;
 }
 
-/* Ironman, Hinter den Kulissen: drei Aufnahmen hoch, darunter zwei quer */
+/* Ironman, Hinter den Kulissen: je eine hohe und eine quere Aufnahme pro Reihe, im Wechsel */
 .kulissen {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -1390,7 +1400,7 @@ body > footer:not(.schluss) {
 }
 
 .kulissen .quer {
-    grid-column: span 3;
+    grid-column: span 4;
 }
 
 .kulissen figure {
@@ -1409,7 +1419,7 @@ body > footer:not(.schluss) {
 }
 
 .kulissen .quer img {
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 23 / 15; /* gleich hoch wie 3:4 daneben */
 }
 
 .kulissen figcaption {
@@ -2002,12 +2012,11 @@ main.werkstatt-seite {
         grid-column: 1 / -1;
     }
 
-    /* Hinter den Kulissen: zwei nebeneinander, Video und Querformat über die ganze Breite */
+    /* Hinter den Kulissen: hoch nebeneinander, quer über die ganze Breite */
     .kulissen li {
         grid-column: span 3;
     }
 
-    .kulissen .kulissen-film,
     .kulissen .quer {
         grid-column: 1 / -1;
     }
@@ -2118,6 +2127,11 @@ main.werkstatt-seite {
 
     .bereich .feld {
         min-height: 15rem;
+    }
+
+    /* «Zusammenarbeiten» ist das längste Wort der Seite: Titel wächst erst ab 364 px auf volle Grösse */
+    .schluss h2 {
+        font-size: clamp(2rem, 11vw, 2.5rem);
     }
 
     .fuss {

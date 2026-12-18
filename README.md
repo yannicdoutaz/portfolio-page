@@ -114,11 +114,11 @@ jedem Deployment prüft [.github/workflows/pruefen.yml](.github/workflows/pruefe
 die Live-Seite antwortet.
 
 **Responsivität**
-- Zwei Umbrüche für Tablet und Handy: [css/style.css#L1922](css/style.css#L1922) und
-  [#L1970](css/style.css#L1970), Menü-Knopf fürs Handy in [js/main.js](js/main.js).
+- Zwei Umbrüche für Tablet und Handy: [css/style.css#L1932](css/style.css#L1932) und
+  [#L1980](css/style.css#L1980), Menü-Knopf fürs Handy in [js/main.js](js/main.js).
 - Raster, die sich selbst anpassen, ohne Media Query: Projektkarten
   [css/style.css#L857](css/style.css#L857), Galerie in Spalten
-  [#L1860](css/style.css#L1860).
+  [#L1870](css/style.css#L1870).
 - Schriftgrössen und Abstände wachsen mit der Fensterbreite (`clamp()`,
   [css/style.css#L71](css/style.css#L71)).
 - Bilder in mehreren Breiten mit `srcset`, der Browser lädt die passende Grösse
