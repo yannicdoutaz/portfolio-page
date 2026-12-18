@@ -1522,6 +1522,11 @@ main.breite-seite {
     max-width: 78rem;
 }
 
+/* «Über mich» steht in der Navigation und ist darum gleich breit wie Projekte und Galerie */
+main.hauptseite {
+    max-width: 90rem;
+}
+
 /* Fliesstext bleibt in lesbarer Breite, auch wenn die Seite breiter ist */
 .breite-seite p {
     max-width: var(--breite-text);
