@@ -42,7 +42,7 @@ jobs:
       - name: Seiten und Daten abrufen
         run: |
           set -e
-          for pfad in "/" "/rechtliches.html" "/galerie.html" "/data/projekte.json"; do
+          for pfad in "/" "/rechtliches.html" "/galerie.html" "/data/projekte.json" "/ironman.html" "/studyguide.html" "/support-cockpit.html" "/leihbar.html" "/mylearnconnect.html" "/demo/support-cockpit/index.html"; do
             code=$(curl -s -o /dev/null -w "%{http_code}" "$BASIS$pfad")
             echo "$code $pfad"
             [ "$code" = "200" ] || { echo "Nicht erreichbar: $pfad"; exit 1; }

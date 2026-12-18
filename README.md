@@ -12,6 +12,12 @@ index.html                 Startseite: Hero mit Bildmosaik, Über mich, Bereiche
 rechtliches.html           Impressum und Datenschutz
 hauptner-coverfoto.html    Projekt: Coverfoto Herbstkatalog, Hauptner Jagd
 reka-abschiedsfilm.html    Projekt: Abschiedsfilm, Reka
+ironman.html               Engagement: Renntag am Ironman in Thun auf einer interaktiven Karte
+studyguide.html            Projekt: StudyGuide und Vorgänger Lerncockpit, in Bildern
+support-cockpit.html       Projekt: Support-Cockpit mit nachgebauter Demo
+leihbar.html               Projekt: LeihBar, Teamprojekt
+mylearnconnect.html        Projekt: MyLearnConnect, vom Entwurf zum Figma-Prototyp
+demo/support-cockpit/      Lauffähiger Nachbau des Support-Cockpits mit erfundenen Daten
 galerie.html               Fotogalerie
 werkstatt.html             So entsteht diese Seite: Commits live aus der GitHub-API
 css/style.css              Design-Tokens, Layout
@@ -19,11 +25,15 @@ js/main.js                 Projektkarten, Filter und «Als Nächstes» aus data/
 js/formular.js             Kontaktformular: Prüfung mit Meldung beim Feld, Versand per E-Mail-Programm
 js/github.js               «Aus der Werkstatt»: Commits, Sprachen und Zahlen live aus der GitHub-API, mit Zwischenspeicher
 js/galerie.js              Galerie aus data/fotos.json: Filter, Grossansicht mit PhotoSwipe
+js/ironman.js              Karte, Zeitregler und Höhenprofil aus data/ironman.json, mit Leaflet
+js/prototyp.js             Vergleich Entwurf und Design, Figma-Prototyp erst auf Klick
+data/ironman.json          Vereinfachte Radstrecke mit Kilometern, Abschnitten und Höhen
 data/projekte.json         Projektdaten (Titel, Kategorie, Text, Tags, Link, Status)
 data/fotos.json            Fotoliste für die Galerie, erzeugt von tools/bilder.py
 assets/img/                web-optimierte Bilder: Porträt, Logo, Fotos (fotos/, mit Wasserzeichen)
 assets/video/              Video ohne Tonspur (MP4 und WebM) mit Posterbild
 assets/vendor/photoswipe/  PhotoSwipe 5.4.4 (MIT) für die Grossansicht, selbst gehostet
+assets/vendor/leaflet/     Leaflet 1.9.4 (BSD-2-Clause) für die Karte, selbst gehostet
 .github/workflows/         Automatische Prüfung: HTML bei jedem Push, Live-Seite nach jedem Deployment
 docs/design/               Design-Prozess in Figma und Design-Entscheide
 tools/                     Bild-Skript, Video-Skript und Git-Hook
@@ -86,8 +96,8 @@ HTML vor dem Commit prüfen (gleiche Regeln wie die GitHub Action, `.htmlvalidat
 Die Startseite ist im Stil «Moos bei Nacht» gestaltet
 ([Design-Entscheid 003](docs/design/entscheide/003-visuelle-welt-moos-bei-nacht.md)),
 responsiv und mit Menü für das Handy. Galerie, Kontaktformular und der Abschnitt «Aus der
-Werkstatt» sind fertig. Offen sind die Unterseiten im neuen Stil und Bilder zu den Projekten
-aus Automatisierung und Studium. Siehe die
+Werkstatt» sind fertig, ebenso die Projektseiten mit Demos. Offen sind eigene Aufnahmen vom
+Helfereinsatz am Ironman. Siehe die
 [Issues](https://github.com/yannicdoutaz/portfolio-page/issues).
 
 Schriften: Anton und Familjen Grotesk (SIL Open Font License), selbst gehostet unter
@@ -103,11 +113,11 @@ jedem Deployment prüft [.github/workflows/pruefen.yml](.github/workflows/pruefe
 die Live-Seite antwortet.
 
 **Responsivität**
-- Zwei Umbrüche für Tablet und Handy: [css/style.css#L1286](css/style.css#L1286) und
-  [#L1317](css/style.css#L1317), Menü-Knopf fürs Handy in [js/main.js](js/main.js).
+- Zwei Umbrüche für Tablet und Handy: [css/style.css#L1810](css/style.css#L1810) und
+  [#L1841](css/style.css#L1841), Menü-Knopf fürs Handy in [js/main.js](js/main.js).
 - Raster, die sich selbst anpassen, ohne Media Query: Projektkarten
-  [css/style.css#L744](css/style.css#L744), Galerie in Spalten
-  [#L1225](css/style.css#L1225).
+  [css/style.css#L854](css/style.css#L854), Galerie in Spalten
+  [#L1748](css/style.css#L1748).
 - Schriftgrössen und Abstände wachsen mit der Fensterbreite (`clamp()`,
   [css/style.css#L71](css/style.css#L71)).
 - Bilder in mehreren Breiten mit `srcset`, der Browser lädt die passende Grösse
@@ -118,8 +128,8 @@ die Live-Seite antwortet.
 - Trennung von HTML, CSS und JavaScript, ein Modul pro Aufgabe in [js/](js/), Design-Tokens
   als CSS-Variablen ([css/style.css#L49](css/style.css#L49)).
 - Dynamische Inhalte: Projekte und Filter aus JSON
-  ([js/main.js#L99](js/main.js#L99)), sicher mit `textContent` statt `innerHTML`
-  ([#L129](js/main.js#L129)).
+  ([js/main.js#L100](js/main.js#L100)), sicher mit `textContent` statt `innerHTML`
+  ([#L132](js/main.js#L132)).
 - Formularvalidierung mit Meldung beim Feld und Fokus auf den ersten Fehler
   ([js/formular.js#L8](js/formular.js#L8), [#L90](js/formular.js#L90)).
 - API-Integration mit Datenkombination: Repository, Sprachen und Commits aus der GitHub-API
@@ -131,18 +141,23 @@ die Live-Seite antwortet.
   ([#L208](js/github.js#L208)).
 - Third-Party-Bibliothek: PhotoSwipe für die Grossansicht, der Hauptteil lädt erst beim
   ersten Klick ([js/galerie.js#L84](js/galerie.js#L84)).
+- Interaktive Karte mit Leaflet: Ein Regler steht für den Renntag, aus seinem Wert berechnet
+  eine Funktion Schilder, Feld und Besenwagen ([js/ironman.js](js/ironman.js), `zustand()`).
+  Dazu Kartenbilder von swisstopo und ein selbst gezeichnetes Höhenprofil als SVG.
+- Support-Cockpit als Nachbau mit erfundenen Daten: Jede Änderung rechnet Dringlichkeit,
+  Reihenfolge und Auslastung neu ([demo/support-cockpit/app.js](demo/support-cockpit/app.js)).
 - Bild-Skript in Python: Wasserzeichen, Urheber-Metadaten, Manifest für die Galerie
   ([tools/bilder.py#L77](tools/bilder.py#L77), [#L116](tools/bilder.py#L116)).
 - Automatische HTML-Prüfung bei jedem Push ([.htmlvalidate.json](.htmlvalidate.json)).
 
 **Commit-History:** kleine Commits mit beschreibenden Nachrichten seit Oktober 2026,
-siehe [Verlauf](https://github.com/yannicdoutaz/portfolio-page/commits/main/). Die
+siehe [Verlauf](https://github.com/yannicdoutaz/portfolio-page/commits/main/).
 Die Seite «So entsteht diese Seite» (werkstatt.html) zeigt die letzten Commits live.
 
 **Gestaltung und Funktionalität**
 - Gestaltungssystem «Moos bei Nacht» in [DESIGN.md](DESIGN.md), Weg dahin mit Varianten in
   Figma in [docs/design/](docs/design/).
-- Bedienbar mit Tastatur: Reiter mit Pfeiltasten ([js/main.js#L56](js/main.js#L56)),
+- Bedienbar mit Tastatur: Reiter mit Pfeiltasten ([js/main.js#L84](js/main.js#L84)),
   Menü mit Escape, Grossansicht mit Pfeiltasten und Escape.
 - Weniger Bewegung, wenn das System es verlangt
   ([css/style.css#L406](css/style.css#L406)).
@@ -159,6 +174,12 @@ prüfe jeden Vorschlag, bevor er ins Repo kommt.
 Im Dezember 2026 hat Claude das Kontaktformular, den Abschnitt «Aus der Werkstatt», die
 Galerie mit PhotoSwipe und diesen Abschnitt mit Belegen geschrieben, die Fotos ausgewählt
 und aufbereitet sowie die Alt-Texte entworfen. Die Auswahl und die Texte habe ich geprüft.
+
+Am 18. Dezember 2026 hat Claude den Werdegang, die Ironman-Seite mit Karte, die Projektseiten
+und die Demo des Support-Cockpits gebaut und die Texte nach meinen Angaben und Unterlagen
+entworfen. Die Beispieldaten in der Demo und auf den Bildern von StudyGuide und Lerncockpit
+(Module, Karten, Fragen, Tickets, Personen) hat Claude erfunden. StudyGuide, Lerncockpit
+und Support-Cockpit selbst sind ebenfalls zusammen mit Claude entstanden.
 
 Commits, an denen Claude mitgeschrieben hat, tragen in der Nachricht eine Zeile
 `KI: …` mit Angabe, wofür KI eingesetzt wurde.
