@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Support-Cockpit · Yannic Doutaz</title>
+    <meta name="description" content="Live-Übersicht über offene Support-Tickets mit nachvollziehbarer Dringlichkeit. Nachbau zum Ausprobieren mit erfundenen Daten.">
+    <link rel="icon" type="image/png" href="assets/img/logo-d.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html">Start</a>
+            <a href="index.html#ueber-mich">Über mich</a>
+            <a href="index.html#projekte">Projekte</a>
+            <a href="galerie.html">Galerie</a>
+            <a href="index.html#kontakt">Kontakt</a>
+        </nav>
+    </header>
+
+    <main class="breite-seite">
+        <p class="zurueck"><a href="index.html#projekte">&larr; Zurück zu den Projekten</a></p>
+
+        <article class="projekt">
+            <h1>Support-Cockpit</h1>
+            <p class="projekt-meta">Arbeitsprojekt · Technischer Support · 2026</p>
+
+            <p class="projekt-lead">Welches Ticket zuerst? Das Cockpit beantwortet diese Frage auf einen Blick: Was brennt, wer wartet auf eine Antwort, welche Frist rutscht und wer im Team noch Luft hat.</p>
+
+            <section aria-labelledby="demo-titel">
+                <h2 id="demo-titel">Ausprobieren</h2>
+                <p>Ein vereinfachter Nachbau mit erfundenen Firmen, Personen und Tickets. Ändere einen Status oder weise ein Ticket zu: Reihenfolge und Auslastung rechnen sofort nach.</p>
+                <div class="demo">
+                    <iframe src="demo/support-cockpit/index.html" title="Ausprobieren" loading="lazy"></iframe>
+                </div>
+                <p><a class="knopf knopf--rahmen" href="demo/support-cockpit/index.html">Demo in voller Grösse öffnen</a></p>
+            </section>
+
+            <section>
+                <h2>Die Idee dahinter</h2>
+                <ul class="funktionen">
+                    <li><h3>Eine Zahl mit Begründung</h3><p>Jedes Ticket bekommt eine Dringlichkeit von 1 bis 10. Daneben steht, woher sie kommt: Frist vorbei, Ausfall, wieder geöffnet.</p></li>
+                    <li><h3>Farbe heisst immer dasselbe</h3><p>Rot ist dringend, gelb wird es bald, grün läuft. Farben für die Dekoration gibt es nicht.</p></li>
+                    <li><h3>Handeln statt nur schauen</h3><p>Status und zuständige Person lassen sich direkt in der Liste ändern.</p></li>
+                    <li><h3>Knappe Rechte</h3><p>Das echte Cockpit darf Tickets lesen und aktualisieren, aber keine Mails an Kundinnen und Kunden senden.</p></li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Echt und Demo</h2>
+                <p>Das echte Cockpit arbeitet mit Live-Daten aus Zoho Desk und ist nur intern zugänglich. Für diese Seite habe ich die Grundidee neu gebaut, ohne Code, Namen oder Zahlen aus dem Betrieb. Die Regeln für die Dringlichkeit sind in der Demo vereinfacht.</p>
+            </section>
+
+            <section>
+                <h2>Fakten</h2>
+                <dl class="fakten">
+                    <div><dt>Rolle</dt><dd>Idee, Regeln, Umsetzung und Betrieb im Team</dd></div>
+                    <div><dt>KI</dt><dd>Cockpit und Demo zusammen mit Claude gebaut</dd></div>
+                    <div><dt>Anbindung</dt><dd>Zoho Desk über einen MCP-Connector</dd></div>
+                    <div><dt>Demo</dt><dd>HTML, CSS und JavaScript, ohne Server</dd></div>
+                </dl>
+            </section>
+        </article>
+    </main>
+
+    <footer>
+        <small>&copy; 2026 Yannic Doutaz · Fotos und Videos: Yannic Doutaz</small>
+        · <a href="rechtliches.html#impressum">Impressum</a>
+        · <a href="rechtliches.html#datenschutz">Datenschutz</a>
+        · <a href="werkstatt.html">So entsteht diese Seite</a>
+    </footer>
+    <!-- Besucherstatistik ohne Cookies, siehe rechtliches.html#datenschutz -->
+    <script data-goatcounter="https://yannicdoutaz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

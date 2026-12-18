@@ -29,7 +29,10 @@
             "kategorie": "automatisierung-ki",
             "meta": "Arbeitsprojekt · Technischer Support · 2026",
             "text": "Eine Live-Übersicht über die offenen Support-Tickets: Dringlichkeit, Fristen und Auslastung im Team auf einen Blick. Status und Besitzer lassen sich direkt im Cockpit ändern. Die Anbindung läuft über einen MCP-Connector mit bewusst knappen Rechten: Das Cockpit darf Tickets lesen und aktualisieren, aber keine Mails an Kundinnen und Kunden senden.",
-            "tags": ["Zoho Desk", "MCP", "Claude"]
+            "tags": ["Zoho Desk", "MCP", "Claude"],
+            "link": "support-cockpit.html",
+            "bild": "projekte/support-cockpit",
+            "bildAlt": "Support-Cockpit mit vier Kennzahlen, einer nach Dringlichkeit sortierten Ticketliste und der Auslastung im Team."
         },
         {
             "titel": "Automatische Ticket-Sortierung",

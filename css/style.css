@@ -1501,6 +1501,56 @@ main.breite-seite {
     color: var(--farbe-text-leise);
 }
 
+/* ---------- Projektseiten: Funktionen ---------- */
+.funktionen {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    gap: 1.5rem 3rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.funktionen h3 {
+    font-size: 1.375rem;
+}
+
+.funktionen p {
+    margin: 0.5rem 0 0;
+    color: var(--farbe-text-leise);
+}
+
+/* ---------- Projektseiten: Demo im Rahmen ---------- */
+.demo {
+    margin: var(--abstand-m) 0;
+    overflow: hidden;
+    background-color: var(--farbe-flaeche);
+    border: 1.5px solid var(--farbe-linie);
+    border-radius: var(--radius);
+}
+
+.demo iframe {
+    display: block;
+    width: 100%;
+    height: clamp(32rem, 80vh, 46rem);
+    border: 0;
+}
+
+.demo--figma {
+    display: grid;
+    gap: 1rem;
+    place-content: center;
+    justify-items: start;
+    min-height: 20rem;
+    padding: var(--abstand-m);
+}
+
+/* Sobald der Prototyp geladen ist, füllt er den ganzen Rahmen */
+.demo--figma:has(iframe) {
+    display: block;
+    padding: 0;
+}
+
 /* ---------- Galerie ---------- */
 /* Breiter als die Textseiten, damit drei Spalten Platz haben */
 main.galerie-seite {

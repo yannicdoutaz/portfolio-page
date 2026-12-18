@@ -1,0 +1,299 @@
+/* Support-Cockpit, Demo. Farbe heisst immer dasselbe: rot dringend, gelb bald, grün ruhig. */
+:root {
+    color-scheme: light;
+    --grund: #f3f4f1;
+    --flaeche: #fff;
+    --text: #1f241d;
+    --leise: #5c6358;
+    --linie: #d9dcd4;
+    --rot: #b3261e;
+    --gelb: #8a6100;
+    --gruen: #2e6b3c;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font: 16px/1.5 system-ui, sans-serif;
+    color: var(--text);
+    background: var(--grund);
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol {
+    margin: 0;
+    padding: 0;
+}
+
+ul,
+ol {
+    list-style: none;
+}
+
+button,
+select {
+    font: inherit;
+    color: inherit;
+}
+
+:focus-visible {
+    outline: 3px solid #1d4ed8;
+    outline-offset: 2px;
+}
+
+.kopf {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    color: #fff;
+    background: #1f2a1f;
+}
+
+.kopf h1 {
+    font-size: 1.25rem;
+}
+
+.kopf h1 span {
+    padding: 0.1rem 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #1f2a1f;
+    background: #d8b04c;
+    border-radius: 99px;
+}
+
+.kopf p {
+    flex: 1;
+    font-size: 0.9rem;
+}
+
+.kopf button {
+    padding: 0.4rem 0.9rem;
+    background: none;
+    border: 1px solid #7d8a7a;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+main {
+    max-width: 76rem;
+    margin: 0 auto;
+    padding: 1.5rem;
+}
+
+.kacheln {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.25rem), 1fr));
+    gap: 0.75rem;
+}
+
+.kachel {
+    display: grid;
+    padding: 0.9rem 1.1rem;
+    text-align: left;
+    background: var(--flaeche);
+    border: 2px solid var(--linie);
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.kachel strong {
+    font-size: 2rem;
+    line-height: 1.1;
+}
+
+.kachel span {
+    font-weight: 600;
+}
+
+.kachel small {
+    color: var(--leise);
+}
+
+.kachel--brennt strong,
+.kachel--rutscht strong {
+    color: var(--rot);
+}
+
+.kachel--antworten strong {
+    color: var(--gelb);
+}
+
+.kachel--laeuft strong {
+    color: var(--gruen);
+}
+
+.kachel[aria-pressed="true"] {
+    border-color: var(--text);
+}
+
+.spalten {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 17rem;
+    gap: 2rem;
+    margin-top: 1.75rem;
+}
+
+h2 {
+    font-size: 1.1rem;
+}
+
+.zeile {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+}
+
+select {
+    max-width: 100%;
+    padding: 0.35rem 0.5rem;
+    background: var(--flaeche);
+    border: 1px solid #a9afa4;
+    border-radius: 8px;
+}
+
+.tickets {
+    display: grid;
+    gap: 0.6rem;
+}
+
+.ticket {
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr) 13rem;
+    gap: 1rem;
+    align-items: center;
+    padding: 0.9rem 1rem;
+    background: var(--flaeche);
+    border: 1px solid var(--linie);
+    border-radius: 12px;
+}
+
+.score {
+    display: grid;
+    text-align: center;
+}
+
+.score strong {
+    font-size: 1.6rem;
+    line-height: 1.1;
+}
+
+.score span {
+    font-size: 0.75rem;
+    color: var(--leise);
+}
+
+.ticket--hoch .score strong {
+    color: var(--rot);
+}
+
+.ticket--mittel .score strong {
+    color: var(--gelb);
+}
+
+.ticket--tief .score strong {
+    color: var(--gruen);
+}
+
+.ticket h3 {
+    font-size: 1rem;
+}
+
+.meta {
+    font-size: 0.875rem;
+    color: var(--leise);
+}
+
+.gruende {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.4rem;
+}
+
+.gruende span {
+    padding: 0.1rem 0.5rem;
+    font-size: 0.8rem;
+    background: #eceee8;
+    border-radius: 99px;
+}
+
+.aktionen {
+    display: grid;
+    gap: 0.4rem;
+}
+
+.team {
+    display: grid;
+    gap: 0.8rem;
+    margin: 0.75rem 0;
+}
+
+.balken {
+    height: 0.6rem;
+    margin-top: 0.25rem;
+    overflow: hidden;
+    background: #dfe2da;
+    border-radius: 99px;
+}
+
+.balken i {
+    display: block;
+    height: 100%;
+    background: var(--gruen);
+}
+
+.balken--voll i {
+    background: var(--rot);
+}
+
+.erklaerung {
+    margin-bottom: 1.5rem;
+    font-size: 0.875rem;
+    color: var(--leise);
+}
+
+.regeln {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.meldung {
+    min-height: 1.5rem;
+    margin-top: 1rem;
+    color: var(--leise);
+}
+
+@media (max-width: 56rem) {
+    .spalten {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ticket {
+        grid-template-columns: 3rem minmax(0, 1fr);
+    }
+
+    .aktionen {
+        grid-column: 2;
+    }
+}
+
+@media (max-width: 24rem) {
+    main {
+        padding: 1rem;
+    }
+
+    .ticket {
+        padding: 0.75rem;
+    }
+}

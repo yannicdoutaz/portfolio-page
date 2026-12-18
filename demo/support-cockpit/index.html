@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Support-Cockpit · Demo mit erfundenen Daten</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="app.js"></script>
+</head>
+<body>
+    <header class="kopf">
+        <h1>Support-Cockpit <span>Demo</span></h1>
+        <p>Alle Tickets, Firmen und Personen sind erfunden.</p>
+        <button type="button" id="zurueck">Demo zurücksetzen</button>
+    </header>
+
+    <main>
+        <section aria-label="Überblick" class="kacheln" id="kacheln"></section>
+
+        <div class="spalten">
+            <section aria-labelledby="titel-tickets">
+                <div class="zeile">
+                    <h2 id="titel-tickets">Offene Tickets</h2>
+                    <label>Person
+                        <select id="filter-person"></select>
+                    </label>
+                </div>
+                <ol class="tickets" id="tickets"></ol>
+                <p class="leer" id="leer" hidden>Hier ist gerade nichts offen.</p>
+            </section>
+
+            <aside aria-labelledby="titel-team">
+                <h2 id="titel-team">Auslastung</h2>
+                <ul class="team" id="team"></ul>
+                <p class="erklaerung">Dringende Tickets zählen mehr als ruhige. Ab 100 Prozent ist eine Person voll.</p>
+                <h2>So entsteht die Dringlichkeit</h2>
+                <ul class="regeln" id="regeln"></ul>
+            </aside>
+        </div>
+        <p class="meldung" id="meldung" role="status"></p>
+    </main>
+</body>
+</html>
