@@ -1,7 +1,9 @@
 # Automatische Prüfungen
 # 1. HTML: Bei jedem Push und Pull Request prüft html-validate alle Seiten
 #    (Regeln in .htmlvalidate.json). Ein Fehler macht den Lauf rot.
-# 2. Erreichbarkeit: Nach jedem Deployment von GitHub Pages und alle drei Tage
+# 2. Abläufe: Playwright bedient die Seite in Chromium, am Desktop und als Handy
+#    (tests/ablaeufe.spec.js): Filter, Reiter, Formular, Menü, Breite aller Seiten.
+# 3. Erreichbarkeit: Nach jedem Deployment von GitHub Pages und alle drei Tage
 #    wird geprüft, ob die Live-Seite und die Projektdaten antworten.
 
 name: Prüfen
@@ -31,6 +33,20 @@ jobs:
         with:
           node-version: 24
       - run: npx --yes html-validate@11.21.1 *.html
+
+  ablaeufe:
+    name: Abläufe testen
+    if: github.event_name == 'push' || github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test
 
   erreichbar:
     name: Live-Seite erreichbar

@@ -40,7 +40,8 @@ assets/video/              Videos ohne Tonspur (MP4 und WebM) mit Posterbild
 assets/vendor/photoswipe/  PhotoSwipe 5.4.4 (MIT) für die Grossansicht, selbst gehostet
 assets/vendor/leaflet/     Leaflet 1.9.4 (BSD-2-Clause) für die Karte, selbst gehostet
 assets/vendor/d3/          D3 7.9.0 (ISC) für das Diagramm, selbst gehostet
-.github/workflows/         Automatische Prüfung: HTML bei jedem Push, Live-Seite nach jedem Deployment
+.github/workflows/         Automatische Prüfung: HTML und Abläufe bei jedem Push, Live-Seite nach jedem Deployment
+tests/                     Tests der Abläufe mit Playwright (Filter, Reiter, Formular, Menü, Breite)
 docs/design/               Design-Prozess in Figma und Design-Entscheide
 tools/                     Bild-Skript, Video-Skript und Git-Hook
 ```
@@ -96,6 +97,22 @@ Karten aus dem HTML, ohne Filter.
 
 HTML vor dem Commit prüfen (gleiche Regeln wie die GitHub Action, `.htmlvalidate.json`):
 `npx html-validate *.html`
+
+## Tests
+
+Wenige Tests, die echte Abläufe im Browser absichern, statt einzelne Funktionen zu prüfen
+([tests/ablaeufe.spec.js](tests/ablaeufe.spec.js)): Projektfilter, Reiter mit Pfeiltasten,
+Fehlermeldungen im Kontaktformular, Menü am Handy, Werkstatt ohne Antwort von GitHub. Dazu
+für jede Seite: kein seitliches Scrollen bei 320 px und keine Fehler in der Konsole.
+Playwright läuft mit Chromium am Desktop und als emuliertes Handy, lokal und bei jedem Push.
+
+```
+npm install                       einmalig
+npx playwright install chromium   einmalig, lädt den Browser
+npm test
+```
+
+npm braucht es nur für die Tests, die Seite selbst kommt ohne Build aus.
 
 ## Stand
 
@@ -159,6 +176,8 @@ die Live-Seite antwortet.
 - Bild-Skript in Python: Wasserzeichen, Urheber-Metadaten, Manifest für die Galerie
   ([tools/bilder.py#L77](tools/bilder.py#L77), [#L116](tools/bilder.py#L116)).
 - Automatische HTML-Prüfung bei jedem Push ([.htmlvalidate.json](.htmlvalidate.json)).
+- Tests der Abläufe mit Playwright bei jedem Push
+  ([tests/ablaeufe.spec.js](tests/ablaeufe.spec.js)), siehe Abschnitt «Tests».
 
 **Commit-History:** kleine Commits mit beschreibenden Nachrichten seit Oktober 2026,
 siehe [Verlauf](https://github.com/yannicdoutaz/portfolio-page/commits/main/).

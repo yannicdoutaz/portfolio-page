@@ -7,3 +7,7 @@ Webseite - Bilder/
 
 # Video-Originale: Ablage, nicht fürs Web. Nur aufbereitete Fassungen in assets/video/ werden committet.
 Videos/
+
+# Tests mit Playwright: Berichte und Aufzeichnungen
+test-results/
+playwright-report/
