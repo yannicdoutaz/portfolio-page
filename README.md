@@ -9,6 +9,7 @@ Portfolioseite von Yannic Doutaz, Einzelarbeit im Modul EWEB Web Engineering (BF
 
 ```
 index.html                 Startseite: Hero mit Bildmosaik, Über mich, Bereiche mit je einem Projekt, Im Film, Kontakt
+ueber-mich.html            Über mich: Werdegang, Führungsausbildung und Fähigkeiten
 projekte.html              Alle Projekte als Karten mit Filter
 rechtliches.html           Impressum und Datenschutz
 hauptner-coverfoto.html    Projekt: Coverfoto Herbstkatalog, Hauptner Jagd
@@ -116,11 +117,11 @@ jedem Deployment prüft [.github/workflows/pruefen.yml](.github/workflows/pruefe
 die Live-Seite antwortet.
 
 **Responsivität**
-- Zwei Umbrüche für Tablet und Handy: [css/style.css#L2000](css/style.css#L2000) und
-  [#L2048](css/style.css#L2048), Menü-Knopf fürs Handy in [js/main.js](js/main.js).
+- Zwei Umbrüche für Tablet und Handy: [css/style.css#L2030](css/style.css#L2030) und
+  [#L2078](css/style.css#L2078), Menü-Knopf fürs Handy in [js/main.js](js/main.js).
 - Raster, die sich selbst anpassen, ohne Media Query: Projektkarten
-  [css/style.css#L888](css/style.css#L888), Galerie in Spalten
-  [#L1933](css/style.css#L1933).
+  [css/style.css#L889](css/style.css#L889), Galerie in Spalten
+  [#L1963](css/style.css#L1963).
 - Schriftgrössen und Abstände wachsen mit der Fensterbreite (`clamp()`,
   [css/style.css#L71](css/style.css#L71)).
 - Bilder in mehreren Breiten mit `srcset`, der Browser lädt die passende Grösse
@@ -184,7 +185,8 @@ und die Demo des Support-Cockpits gebaut und die Texte nach meinen Angaben und U
 entworfen. Die Beispieldaten in der Demo und auf den Bildern von StudyGuide und Lerncockpit
 (Module, Karten, Fragen, Tickets, Personen) hat Claude erfunden. Am selben Tag hat Claude
 die Grossansicht für die Projektseiten, die Projekte in den Bereichen der Startseite und die
-Seite `projekte.html` gebaut. StudyGuide, Lerncockpit
+Seiten `projekte.html` und `ueber-mich.html` gebaut, letztere mit Texten nach meinen Angaben
+und Bewerbungsunterlagen. StudyGuide, Lerncockpit
 und Support-Cockpit selbst sind ebenfalls zusammen mit Claude entstanden.
 
 Commits, an denen Claude mitgeschrieben hat, tragen in der Nachricht eine Zeile

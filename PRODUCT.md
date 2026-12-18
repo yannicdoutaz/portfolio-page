@@ -35,7 +35,7 @@ Technik und Gestaltung verbinden: im Beruf mit Support-Prozessen, Automatisierun
 
 ## Capabilities and Constraints
 
-- Seiten: Startseite (Hero, Über mich, Skills, Projekte, Kontakt), Fallstudien-Unterseiten pro Projekt, Galerie.
+- Seiten: Startseite (Hero, Über mich, Bereiche, Film, Kontakt), Über mich mit Werdegang, Projekte, Fallstudien-Unterseiten pro Projekt, Galerie.
 - Projektdaten liegen in `data/projekte.json`; Karten und Kategorie-Filter entstehen per JavaScript. Scheitert das Laden, bleiben statische Karten im HTML stehen.
 - Kontaktformular mit Versand über Formspree (Endpoint noch nicht eingerichtet).
 - Stack: reines HTML, CSS und JavaScript ohne Framework, statisch gehostet. Kein eigener Server.

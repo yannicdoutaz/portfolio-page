@@ -593,17 +593,8 @@ body > header:not(.kopfzeile) nav a {
 }
 
 /* ---------- Werdegang: Zeitstrahl ---------- */
-.werdegang {
-    margin-top: var(--abstand-l);
-}
-
-.werdegang h3 {
-    margin-bottom: var(--abstand-m);
-    font-size: var(--titel-m);
-}
-
 .zeitstrahl {
-    margin: 0;
+    margin: var(--abstand-m) 0 0;
     padding: 0;
     list-style: none;
 }
@@ -662,8 +653,11 @@ body > header:not(.kopfzeile) nav a {
     color: var(--farbe-gold);
 }
 
-.zeitstrahl h4 {
+.zeitstrahl h3 {
     margin: 0;
+    font-family: var(--schrift-text);
+    font-weight: 700;
+    text-transform: none;
     font-size: var(--text-l);
     line-height: 1.35;
 }
@@ -766,6 +760,13 @@ body > header:not(.kopfzeile) nav a {
 .liste .logo {
     flex: none;
     width: 0.75rem;
+}
+
+/* Kurze Einträge nebeneinander, so viele Spalten, wie Platz haben */
+.liste--raster {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    column-gap: var(--abstand-m);
 }
 
 /* Vorschau eines Projekts neben dem Bereich: Bild füllt die Höhe, darunter Titel und Angaben */
@@ -1525,6 +1526,35 @@ main.breite-seite {
 
 .breite-seite .projekt-lead {
     font-size: var(--text-l);
+}
+
+/* ---------- Über mich: Fähigkeiten in Gruppen ---------- */
+.koennen {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: var(--abstand-m) var(--abstand-l);
+    margin-top: var(--abstand-m);
+}
+
+.koennen h3 {
+    margin: 0;
+    font-family: var(--schrift-text);
+    font-size: var(--text-l);
+    font-weight: 700;
+    text-transform: none;
+}
+
+.koennen .projekt-tags {
+    margin-top: 0.75rem;
+}
+
+.knopfreihe {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--abstand-s);
+    max-width: none;
+    margin-top: var(--abstand-l);
 }
 
 /* ---------- Ironman: Karte eines Renntags ---------- */

@@ -216,7 +216,7 @@ Eine dunkle Moospalette mit einem warmen Haferweiss als Text, einem einzigen gol
 ### Named Rules
 **The Versal-Titel Rule.** Anton steht immer in Versalien, mit Laufweite 0.01em und enger Zeilenhöhe. Familjen Grotesk steht nie in Anton-Grössen, Anton nie in Fliesstext.
 
-**The Karten-Ausnahme Rule.** Kartentitel sind die einzigen Überschriften in Familjen Grotesk: Sie stehen in einem dichten Raster, wo Anton-Versalien zu laut wären.
+**The Karten-Ausnahme Rule.** Nur Kartentitel, die Stationen im Werdegang und die Gruppen der Fähigkeiten stehen als Überschriften in Familjen Grotesk: Sie folgen dicht aufeinander, dort wären Anton-Versalien zu laut.
 
 ## Layout
 
