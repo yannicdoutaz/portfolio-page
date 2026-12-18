@@ -2129,6 +2129,11 @@ main.werkstatt-seite {
         min-height: 15rem;
     }
 
+    /* «Zusammenarbeiten» ist das längste Wort der Seite: Titel wächst erst ab 364 px auf volle Grösse */
+    .schluss h2 {
+        font-size: clamp(2rem, 11vw, 2.5rem);
+    }
+
     .fuss {
         flex-direction: column;
     }
