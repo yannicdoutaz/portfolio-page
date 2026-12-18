@@ -1331,6 +1331,9 @@ p {
     text-transform: uppercase;
     white-space: nowrap;
     user-select: none;
+    /* Die Zeilenhöhe ist kleiner als die Schrift, darum ragt die Textfläche nach oben über
+       den Senden-Knopf. Ohne diese Zeile fängt der Schmuck-Schriftzug dort die Klicks ab. */
+    pointer-events: none;
 }
 
 .fuss {
