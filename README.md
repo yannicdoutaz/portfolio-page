@@ -24,6 +24,7 @@ werkstatt.html             So entsteht diese Seite: Commits und Diagramm live au
 css/style.css              Design-Tokens, Layout
 js/main.js                 Menü auf dem Handy (alle Seiten) und Reiter «Bereiche» (Startseite)
 js/projekte.js             Projektkarten, Filter und «Als Nächstes» aus data/projekte.json
+js/dom.js                  Gemeinsamer Helfer: Elemente mit Klasse und Text erzeugen, ohne innerHTML
 js/formular.js             Kontaktformular: Prüfung mit Meldung beim Feld, Versand per E-Mail-Programm
 js/github.js               «Aus der Werkstatt»: Commits, Sprachen und Zahlen live aus der GitHub-API, mit Zwischenspeicher
 js/diagramm.js             Diagramm «Wann die Seite entsteht» mit D3: Commits nach Wochentag und Tageszeit
@@ -118,8 +119,8 @@ npm braucht es nur für die Tests, die Seite selbst kommt ohne Build aus.
 
 Die Startseite ist im Stil «Moos bei Nacht» gestaltet
 ([Design-Entscheid 003](docs/design/entscheide/003-visuelle-welt-moos-bei-nacht.md)),
-responsiv und mit Menü für das Handy. Galerie, Kontaktformular und der Abschnitt «Aus der
-Werkstatt» sind fertig, ebenso die Projektseiten. Offene Punkte stehen in den
+responsiv und mit Menü für das Handy. Galerie, Kontaktformular und die Seite «So entsteht
+diese Seite» sind fertig, ebenso die sechs Projektseiten. Offene Punkte stehen in den
 [Issues](https://github.com/yannicdoutaz/portfolio-page/issues).
 
 Schriften: Anton und Familjen Grotesk (SIL Open Font License), selbst gehostet unter
@@ -135,32 +136,33 @@ jedem Deployment prüft [.github/workflows/pruefen.yml](.github/workflows/pruefe
 die Live-Seite antwortet.
 
 **Responsivität**
-- Zwei Umbrüche für Tablet und Handy: [css/style.css#L2038](css/style.css#L2038) und
-  [#L2086](css/style.css#L2086), Menü-Knopf fürs Handy in [js/main.js](js/main.js).
+- Zwei Umbrüche für Tablet und Handy: [css/style.css#L2057](css/style.css#L2057) und
+  [#L2105](css/style.css#L2105), Menü-Knopf fürs Handy in [js/main.js](js/main.js).
 - Raster, die sich selbst anpassen, ohne Media Query: Projektkarten
-  [css/style.css#L892](css/style.css#L892), Galerie in Spalten
-  [#L1971](css/style.css#L1971).
+  [css/style.css#L863](css/style.css#L863), Galerie in Spalten
+  [#L1990](css/style.css#L1990).
 - Schriftgrössen und Abstände wachsen mit der Fensterbreite (`clamp()`,
   [css/style.css#L71](css/style.css#L71)).
 - Bilder in mehreren Breiten mit `srcset`, der Browser lädt die passende Grösse
   ([js/galerie.js](js/galerie.js), Dateien aus [tools/bilder.py](tools/bilder.py)).
-- Geprüft bei 320, 375, 768, 1024, 1440 und 1920 px: kein horizontales Scrollen.
+- Geprüft bei elf Breiten von 320 bis 1920 px: kein horizontales Scrollen. Bei 320 px
+  prüft das zusätzlich ein Test für jede Seite ([tests/ablaeufe.spec.js](tests/ablaeufe.spec.js)).
 
 **Codequalität und Komplexität**
 - Trennung von HTML, CSS und JavaScript, ein Modul pro Aufgabe in [js/](js/), Design-Tokens
   als CSS-Variablen ([css/style.css#L49](css/style.css#L49)).
 - Dynamische Inhalte: Projekte und Filter aus JSON
-  ([js/projekte.js#L14](js/projekte.js#L14)), sicher mit `textContent` statt `innerHTML`
-  ([#L58](js/projekte.js#L58)).
+  ([js/projekte.js#L16](js/projekte.js#L16)), sicher mit `textContent` statt `innerHTML`
+  ([js/dom.js](js/dom.js)).
 - Formularvalidierung mit Meldung beim Feld und Fokus auf den ersten Fehler
   ([js/formular.js#L8](js/formular.js#L8), [#L90](js/formular.js#L90)).
 - API-Integration mit Datenkombination: Repository, Sprachen und Commits aus der GitHub-API
-  gleichzeitig geladen ([js/github.js#L165](js/github.js#L165)).
+  gleichzeitig geladen ([js/github.js#L173](js/github.js#L173)).
 - Caching: Antworten im `localStorage`, danach Rückfrage mit ETag; Antworten mit 304 zählen
-  nicht gegen das Limit ([js/github.js#L36](js/github.js#L36)).
+  nicht gegen das Limit ([js/github.js#L41](js/github.js#L41)).
 - Pagination: ältere Commits seitenweise über den `Link`-Header
-  ([js/github.js#L76](js/github.js#L76)), Laden erst in Sichtweite
-  ([#L208](js/github.js#L208)).
+  ([js/github.js#L81](js/github.js#L81)), Laden erst in Sichtweite
+  ([#L221](js/github.js#L221)).
 - Diagramm mit D3: Commits nach Wochentag und Tageszeit. Die Zeitpunkte aller Commits kommen
   seitenweise aus der GitHub-API, D3 zählt sie pro Feld (`d3.rollup`), rechnet mit Skalen in
   Pixel um und zeichnet Achsen und Kreise ([js/diagramm.js](js/diagramm.js)). Bei neuer
@@ -189,7 +191,7 @@ Die Seite «So entsteht diese Seite» (werkstatt.html) zeigt die letzten Commits
 - Bedienbar mit Tastatur: Reiter mit Pfeiltasten ([js/main.js#L74](js/main.js#L74)),
   Menü mit Escape, Grossansicht mit Pfeiltasten und Escape.
 - Weniger Bewegung, wenn das System es verlangt
-  ([css/style.css#L408](css/style.css#L408)).
+  ([css/style.css#L391](css/style.css#L391)).
 
 ## KI-Nutzung
 
@@ -212,6 +214,11 @@ die Grossansicht für die Projektseiten, die Projekte in den Bereichen der Start
 Seiten `projekte.html` und `ueber-mich.html` gebaut, letztere mit Texten nach meinen Angaben
 und Bewerbungsunterlagen. StudyGuide, Lerncockpit
 und Support-Cockpit selbst sind ebenfalls zusammen mit Claude entstanden.
+
+Am Abend des 18. Dezember 2026 hat Claude die ganze Seite geprüft (Breiten, Links, Konsole,
+Code) und danach die Kopfzeile der Unterseiten vereinheitlicht, das Diagramm mit D3 und die
+Tests mit Playwright geschrieben und den Code aufgeräumt. Die Auswahl der Massnahmen und die
+Entscheide, was entfernt wird, sind von mir.
 
 Commits, an denen Claude mitgeschrieben hat, tragen in der Nachricht eine Zeile
 `KI: …` mit Angabe, wofür KI eingesetzt wurde.

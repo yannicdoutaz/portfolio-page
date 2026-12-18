@@ -1,6 +1,8 @@
 // Projekte aus data/projekte.json: Karten mit Filter (projekte.html) und «Als Nächstes» (Startseite).
 // Jede Seite füllt nur, was sie im HTML hat. Scheitert das Laden, bleibt der Inhalt aus dem HTML stehen.
 
+import { element } from "./dom.js";
+
 const PROJEKTE_URL = "data/projekte.json";
 
 // Farbfeld pro Kategorie für Projekte ohne Bild
@@ -17,17 +19,6 @@ async function ladeProjekte() {
         throw new Error(`Projekte konnten nicht geladen werden (${antwort.status})`);
     }
     return antwort.json();
-}
-
-function element(tag, klasse, text) {
-    const el = document.createElement(tag);
-    if (klasse) {
-        el.className = klasse;
-    }
-    if (text) {
-        el.textContent = text;
-    }
-    return el;
 }
 
 // Mit Bild: Vorschau in zwei Breiten aus assets/img/. Ohne: Farbfeld mit Kategorie.
@@ -55,8 +46,8 @@ function erstelleTags(tags) {
     return liste;
 }
 
-// Baut eine Karte. textContent statt innerHTML, damit Text aus der
-// JSON-Datei nie als HTML ausgeführt wird.
+// Baut eine Karte. element() setzt Text über textContent statt innerHTML,
+// damit Text aus der JSON-Datei nie als HTML ausgeführt wird (js/dom.js).
 function erstelleKarte(projekt, kategorieLabel) {
     const karte = element("article", "karte");
     karte.dataset.kategorie = projekt.kategorie;

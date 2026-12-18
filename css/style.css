@@ -430,18 +430,6 @@ p {
 .feld--rinde { background-color: var(--ton-rinde); }
 .feld--moos { background-color: var(--ton-moos); }
 .feld--ocker { background-color: var(--ton-ocker); }
-.feld--tief { background-color: var(--ton-tief); }
-
-/* Feld ohne Foto: grosses Logo als Zeichen statt Platzhaltertext */
-.feld--zeichen {
-    display: grid;
-    place-items: center;
-}
-
-.feld--zeichen .logo {
-    width: clamp(5rem, 12vw, 9rem);
-    color: rgb(236 229 210 / 0.18);
-}
 
 .mosaik-link {
     margin: 1rem 0 0;

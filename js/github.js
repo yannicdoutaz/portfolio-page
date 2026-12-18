@@ -4,6 +4,7 @@
 // aller Commits zeichnet js/diagramm.js ein Diagramm mit D3.
 
 import { zeichneRhythmus } from "./diagramm.js";
+import { element } from "./dom.js";
 
 const REPO = "yannicdoutaz/portfolio-page";
 const API = `https://api.github.com/repos/${REPO}`;
@@ -100,17 +101,6 @@ async function ladeZeitpunkte() {
 }
 
 // ---------- Darstellen ----------
-
-function element(tag, klasse, text) {
-    const el = document.createElement(tag);
-    if (klasse) {
-        el.className = klasse;
-    }
-    if (text !== undefined) {
-        el.textContent = text;
-    }
-    return el;
-}
 
 // Sprachen in Prozent, z. B. { HTML: 30344, CSS: 23255 } -> Balken mit Legende
 function zeigeSprachen(ziel, sprachen) {

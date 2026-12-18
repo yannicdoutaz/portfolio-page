@@ -54,7 +54,7 @@ Technik und Gestaltung verbinden: im Beruf mit Support-Prozessen, Automatisierun
 
 - Sechs reale Projekte in `data/projekte.json`, jedes mit eigener Unterseite, darunter ein Kundenauftrag (`hauptner-coverfoto.html`).
 - Eigene Fotos und Videostills; die Originale liegen lokal und sind nicht versioniert, Web-Exporte folgen in `assets/img/`.
-- Noch nicht vorhanden: Porträtfoto, Bilder auf der Seite, Fallstudien für die Projekte aus Automatisierung, KI und Studium.
+- Porträt, Galerie mit 23 Fotos und Bilder auf allen Projektseiten sind vorhanden.
 - Keine Testimonials, Kundenstimmen, Kennzahlen oder Auszeichnungen vorhanden. Nichts davon erfinden.
 
 ## Product Principles
