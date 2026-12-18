@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" class="no-js">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,17 +7,30 @@
     <meta name="description" content="Coverfoto für den Herbstkatalog von Hauptner Jagd: Planung, Shooting und Bildbearbeitung.">
     <link rel="stylesheet" href="assets/vendor/photoswipe/photoswipe.css">
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
     <script type="module" src="js/projektbilder.js"></script>
 </head>
 <body>
-    <header>
-        <nav>
+    <!-- Symbole einmal definieren, danach mit <use> wiederverwenden -->
+    <svg class="symbole" width="0" height="0" aria-hidden="true">
+        <symbol id="pfeil" viewBox="0 0 16 16"><path d="M4 12L12 4M12 4H5.5M12 4V10.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="menue" viewBox="0 0 16 16"><path d="M2 5h12M2 11h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    </svg>
+
+    <header class="kopfzeile">
+        <a class="marke" href="index.html"><span class="logo" aria-hidden="true"></span>Yannic Doutaz</a>
+        <button class="menue-knopf" type="button" aria-expanded="false" aria-controls="hauptnavigation">
+            Menü <svg aria-hidden="true"><use href="#menue"/></svg>
+        </button>
+        <nav id="hauptnavigation" class="navpille" aria-label="Hauptnavigation">
             <a href="index.html">Start</a>
             <a href="ueber-mich.html">Über mich</a>
-            <a href="projekte.html">Projekte</a>
+            <a href="index.html#bereiche">Bereiche</a>
+            <a href="projekte.html" aria-current="true">Projekte</a>
             <a href="galerie.html">Galerie</a>
-            <a href="index.html#kontakt">Kontakt</a>
+            <a class="nur-mobil" href="index.html#kontakt">Kontakt</a>
         </nav>
+        <a class="knopf" href="index.html#kontakt">Kontakt <span class="knopf-kreis"><svg aria-hidden="true"><use href="#pfeil"/></svg></span></a>
     </header>
 
     <main class="breite-seite">

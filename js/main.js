@@ -1,4 +1,4 @@
-// Startseite: Menü auf dem Handy und Reiter «Bereiche».
+// Alle Seiten: Menü auf dem Handy. Startseite: Reiter «Bereiche».
 // Alles baut auf funktionierendem HTML auf: Ohne JavaScript bleibt die Seite vollständig.
 
 // Ab hier läuft JavaScript: CSS darf Navigation und Bereiche einklappen.

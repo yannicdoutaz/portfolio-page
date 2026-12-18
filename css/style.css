@@ -272,7 +272,8 @@ p {
     border-radius: var(--radius-pille);
 }
 
-.navpille a[aria-current="page"],
+/* "page" markiert die aktuelle Seite, "true" den Bereich, zu dem eine Projektseite gehört */
+.navpille a[aria-current],
 .navpille a:hover {
     color: var(--farbe-grund);
     background-color: var(--farbe-text);
@@ -285,24 +286,6 @@ p {
 /* Kontakt steht auf grossen Bildschirmen als eigener Knopf rechts */
 .navpille .nur-mobil {
     display: none;
-}
-
-/* Unterseiten: Kopfzeile ohne eigene Klassen */
-body > header:not(.kopfzeile) {
-    padding: 1.75rem var(--rand);
-}
-
-body > header:not(.kopfzeile) nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.375rem;
-}
-
-body > header:not(.kopfzeile) nav a {
-    padding: 0.5rem 1rem;
-    text-decoration: none;
-    background-color: var(--farbe-flaeche);
-    border-radius: var(--radius-pille);
 }
 
 /* ---------- Hero ---------- */

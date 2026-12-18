@@ -22,7 +22,7 @@ demo/support-cockpit/      Lauffähiger Nachbau des Support-Cockpits mit erfunde
 galerie.html               Fotogalerie
 werkstatt.html             So entsteht diese Seite: Commits live aus der GitHub-API
 css/style.css              Design-Tokens, Layout
-js/main.js                 Startseite: Menü auf dem Handy und Reiter «Bereiche»
+js/main.js                 Menü auf dem Handy (alle Seiten) und Reiter «Bereiche» (Startseite)
 js/projekte.js             Projektkarten, Filter und «Als Nächstes» aus data/projekte.json
 js/formular.js             Kontaktformular: Prüfung mit Meldung beim Feld, Versand per E-Mail-Programm
 js/github.js               «Aus der Werkstatt»: Commits, Sprachen und Zahlen live aus der GitHub-API, mit Zwischenspeicher
