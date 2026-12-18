@@ -10,6 +10,7 @@ Eigene Fotos in `assets/img/fotos/` tragen Urheber und Copyright in den Metadate
 | --- | --- | --- | --- | --- |
 | `assets/img/portraet-ruecken-*.webp` | Joel Künzli | aufgenommen auf Madeira | «Foto: Joel Künzli» beim Bild und im Fuss der Startseite | **offen**, schriftliche Bestätigung einholen |
 | `assets/img/fremd/hauptner-*.webp` (Website-Banner, Kachel «Optik», Flyer-Ausschnitt ohne Gutscheincode) | Hauptner Jagd (Layout und Text), Fotos Yannic Doutaz | hauptner-jagd.ch und Flyer zum Optik-Sortiment | Bildunterschrift und Satz «Layout und Texte stammen von Hauptner Jagd» auf `hauptner-coverfoto.html` | Kundenauftrag, Nutzung als Referenz |
+| `assets/img/projekte/leihbar-*.webp` (Bildschirmfoto der Demo) | Team «Murmeli Bisu», Fotos in den Inseraten von Unsplash | statische Demo des Teamprojekts | Projektseite `leihbar.html` nennt das Team | **offen**, OK des Teams einholen (Unsplash-Fotos sind frei nutzbar) |
 
 ## Offen
 

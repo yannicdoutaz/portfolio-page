@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LeihBar · Yannic Doutaz</title>
+    <meta name="description" content="LeihBar: Nachbarschafts-Plattform zum Leihen und Verleihen, Teamprojekt im Software Engineering mit Next.js und PostgreSQL.">
+    <link rel="icon" type="image/png" href="assets/img/logo-d.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html">Start</a>
+            <a href="index.html#ueber-mich">Über mich</a>
+            <a href="index.html#projekte">Projekte</a>
+            <a href="galerie.html">Galerie</a>
+            <a href="index.html#kontakt">Kontakt</a>
+        </nav>
+    </header>
+
+    <main class="breite-seite">
+        <p class="zurueck"><a href="index.html#projekte">&larr; Zurück zu den Projekten</a></p>
+
+        <article class="projekt">
+            <h1>LeihBar</h1>
+            <p class="projekt-meta">BFH · Teamprojekt «Murmeli Bisu» · Frühling 2026</p>
+
+            <p class="projekt-lead">Statt eine Bohrmaschine zu kaufen, die jahrelang im Keller liegt, leihst du sie in der Nachbarschaft. LeihBar ist die Plattform dafür, entwickelt im Team vom ersten Issue bis zum laufenden Container.</p>
+
+            <figure class="projekt-bild">
+                <img src="assets/img/projekte/leihbar-640.webp" srcset="assets/img/projekte/leihbar-640.webp 640w, assets/img/projekte/leihbar-1280.webp 1211w" sizes="(max-width: 78rem) 100vw, 74rem" width="1211" height="635" alt="LeihBar mit drei Beispiel-Inseraten: Bohrmaschine, Wurfzelt und Standmixer, je mit Preis und Verfügbarkeit.">
+                <figcaption>Inserate auf der Startseite: Kategorie, Verfügbarkeit und Preis pro Tag.</figcaption>
+            </figure>
+            <p><a class="knopf knopf--rahmen" href="https://w-wseg.pages.ti.bfh.ch/26-fs/murmeli-bisu/demo/">Demo auf GitLab ansehen</a></p>
+            <p><small>Die Demo zeigt nur die Oberfläche. Anmelden und Ausleihen brauchen den Server und gehen dort nicht.</small></p>
+
+            <section>
+                <h2>Was LeihBar kann</h2>
+                <ul class="funktionen">
+                    <li><h3>Inserieren</h3><p>Titel, Zustand, Bilder, Tagesgebühr und Kaution. Den Ort schlägt die amtliche Suche von geo.admin.ch vor.</p></li>
+                    <li><h3>Finden</h3><p>Suche mit Filter nach Kategorie, Detailseite mit Bildergalerie und Karte.</p></li>
+                    <li><h3>Ausleihen</h3><p>Mit einem Klick wechselt ein Gegenstand auf «verliehen». Wer ihn besitzt, nimmt ihn später wieder zurück.</p></li>
+                    <li><h3>Überblick</h3><p>Das Dashboard zeigt, was man ausgeliehen hat und welche eigenen Sachen unterwegs sind.</p></li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>So ist es gebaut</h2>
+                <dl class="fakten">
+                    <div><dt>Oberfläche</dt><dd>Next.js 16, React 19, TypeScript, Tailwind CSS</dd></div>
+                    <div><dt>Daten</dt><dd>PostgreSQL mit Prisma, Eingaben geprüft mit Zod</dd></div>
+                    <div><dt>Anmeldung</dt><dd>Auth.js, Passwörter gehasht</dd></div>
+                    <div><dt>Qualität</dt><dd>Unit-Tests mit Vitest, GitLab CI, Docker</dd></div>
+                    <div><dt>Arbeitsweise</dt><dd>Team mit Issues, Branches und Iterationen</dd></div>
+                </dl>
+            </section>
+        </article>
+    </main>
+
+    <footer>
+        <small>&copy; 2026 Yannic Doutaz · Fotos und Videos: Yannic Doutaz</small>
+        · <a href="rechtliches.html#impressum">Impressum</a>
+        · <a href="rechtliches.html#datenschutz">Datenschutz</a>
+        · <a href="werkstatt.html">So entsteht diese Seite</a>
+    </footer>
+    <!-- Besucherstatistik ohne Cookies, siehe rechtliches.html#datenschutz -->
+    <script data-goatcounter="https://yannicdoutaz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

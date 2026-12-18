@@ -70,6 +70,16 @@
             "tags": ["Python", "RAG", "Embeddings"]
         },
         {
+            "titel": "LeihBar",
+            "kategorie": "studium",
+            "meta": "BFH · Teamprojekt «Murmeli Bisu» · 2026",
+            "text": "Eine Plattform, um Gegenstände in der Nachbarschaft zu leihen und zu verleihen: Inserate mit Bildern und Karte, Suche, Ausleihe und Rücknahme. Im Team umgesetzt mit Datenbank, Anmeldung und automatischen Tests.",
+            "tags": ["Next.js", "PostgreSQL", "GitLab CI"],
+            "link": "leihbar.html",
+            "bild": "projekte/leihbar",
+            "bildAlt": "LeihBar mit drei Beispiel-Inseraten: Bohrmaschine, Wurfzelt und Standmixer."
+        },
+        {
             "titel": "Helfer am Ironman in Thun",
             "kategorie": "engagement",
             "meta": "Ironman Switzerland · Helfereinsatz · seit fünf Jahren",
