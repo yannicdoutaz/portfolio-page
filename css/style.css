@@ -786,15 +786,18 @@ body > header:not(.kopfzeile) nav a {
     inset: 0;
 }
 
-/* Bildschirmfoto: wie ein Fenster auf dem Erdton, rechts und unten angeschnitten */
-.vorschau .feld--bildschirm img {
-    inset: 12% auto auto 10%;
-    width: 112%;
-    height: auto;
-    min-height: 88%;
-    object-position: left top;
+/* Bildschirmfoto: füllt das Feld in ganzer Breite, damit seitlich kein Text angeschnitten wird.
+   Das Seitenverhältnis legt den Schnitt unten zwischen zwei Zeilen der Oberfläche. */
+.vorschau .feld--bildschirm {
+    flex: none;
+    min-height: 0;
+    aspect-ratio: 1.68;
     border: 1.5px solid var(--farbe-linie);
-    border-radius: 14px 0 0;
+}
+
+.vorschau .feld--bildschirm img {
+    object-position: top;
+    transform-origin: top;
 }
 
 .vorschau h4 {
@@ -925,6 +928,11 @@ body > header:not(.kopfzeile) nav a {
 
 :is(.karte, .vorschau):has(a:hover) .feld img {
     transform: scale(1.03);
+}
+
+/* Bildschirmfotos wachsen weniger, sonst rutscht ihr Text an die Kante */
+.vorschau:has(a:hover) .feld--bildschirm img {
+    transform: scale(1.012);
 }
 
 /* Tastatur: Der Rahmen zeigt die ganze Klickfläche, nicht nur den Titel */
@@ -2223,7 +2231,7 @@ main.werkstatt-seite {
         grid-template-columns: 1fr;
     }
 
-    .vorschau .feld {
+    .vorschau .feld:not(.feld--bildschirm) {
         min-height: 15rem;
     }
 

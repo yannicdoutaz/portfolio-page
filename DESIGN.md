@@ -265,7 +265,7 @@ Weich, voll und mit einem kleinen Kreis am Ende, der den gezeichneten Pfeil trä
 ### Cards / Containers
 - **Projektkarte:** kein Rahmen und keine Fläche; ein Bildfeld im Format 4:3, darunter Titel in Text L, Meta-Zeile in Haferweiss (600), Kurztext in Flechtengrau und Stichwörter als Schildchen. Hat das Projekt eine eigene Seite, ist der Titel golden unterstrichen und das Bild gehört zur Klickfläche; beim Überfahren wächst das Bild leicht. Ohne eigene Seite bleiben Titel und Bild ruhig.
 - **Schildchen (Stichwörter):** Moosfläche mit 1px-Linie, 8px-Ecken, 0.8125rem in 600. Keine Pille, weil man sie nicht anklicken kann.
-- **Projektvorschau in den Bereichen:** Bildfeld in der Höhe der Textspalte, darunter Titel und Meta-Zeile, Verhalten wie bei der Projektkarte. Bildschirmfotos stehen als Fenster auf einem Erdton, rechts und unten angeschnitten.
+- **Projektvorschau in den Bereichen:** Bildfeld in der Höhe der Textspalte, darunter Titel und Meta-Zeile, Verhalten wie bei der Projektkarte. Bildschirmfotos füllen das Feld in ganzer Breite und sind nur unten angeschnitten.
 - **Bildfeld:** `--radius`, Erdton als Grund, Bild füllt per `object-fit: cover`. Solange ein Bild fehlt, steht unten links eine Notiz (0.75rem) wie «Bild folgt · Wildtiere». Diese Felder sind Platzhalter, bis echte Fotos vorliegen.
 - **Bildrahmen mit Bögen:** Porträt im Format 4:5 mit `--radius`, umrahmt von den zwei goldenen Viertelbögen.
 
