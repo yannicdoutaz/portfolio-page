@@ -30,8 +30,8 @@ js/prototyp.js             Vergleich Entwurf und Design, Figma-Prototyp erst auf
 data/ironman.json          Vereinfachte Radstrecke mit Kilometern, Abschnitten und Höhen
 data/projekte.json         Projektdaten (Titel, Kategorie, Text, Tags, Link, Status)
 data/fotos.json            Fotoliste für die Galerie, erzeugt von tools/bilder.py
-assets/img/                web-optimierte Bilder: Porträt, Logo, Fotos (fotos/, mit Wasserzeichen)
-assets/video/              Video ohne Tonspur (MP4 und WebM) mit Posterbild
+assets/img/                web-optimierte Bilder: Porträt, Logo, Fotos (fotos/, mit Wasserzeichen), Einsatzbilder (ironman/)
+assets/video/              Videos ohne Tonspur (MP4 und WebM) mit Posterbild
 assets/vendor/photoswipe/  PhotoSwipe 5.4.4 (MIT) für die Grossansicht, selbst gehostet
 assets/vendor/leaflet/     Leaflet 1.9.4 (BSD-2-Clause) für die Karte, selbst gehostet
 .github/workflows/         Automatische Prüfung: HTML bei jedem Push, Live-Seite nach jedem Deployment
@@ -96,8 +96,7 @@ HTML vor dem Commit prüfen (gleiche Regeln wie die GitHub Action, `.htmlvalidat
 Die Startseite ist im Stil «Moos bei Nacht» gestaltet
 ([Design-Entscheid 003](docs/design/entscheide/003-visuelle-welt-moos-bei-nacht.md)),
 responsiv und mit Menü für das Handy. Galerie, Kontaktformular und der Abschnitt «Aus der
-Werkstatt» sind fertig, ebenso die Projektseiten mit Demos. Offen sind eigene Aufnahmen vom
-Helfereinsatz am Ironman. Siehe die
+Werkstatt» sind fertig, ebenso die Projektseiten. Offene Punkte stehen in den
 [Issues](https://github.com/yannicdoutaz/portfolio-page/issues).
 
 Schriften: Anton und Familjen Grotesk (SIL Open Font License), selbst gehostet unter
@@ -113,11 +112,11 @@ jedem Deployment prüft [.github/workflows/pruefen.yml](.github/workflows/pruefe
 die Live-Seite antwortet.
 
 **Responsivität**
-- Zwei Umbrüche für Tablet und Handy: [css/style.css#L1810](css/style.css#L1810) und
-  [#L1841](css/style.css#L1841), Menü-Knopf fürs Handy in [js/main.js](js/main.js).
+- Zwei Umbrüche für Tablet und Handy: [css/style.css#L1854](css/style.css#L1854) und
+  [#L1885](css/style.css#L1885), Menü-Knopf fürs Handy in [js/main.js](js/main.js).
 - Raster, die sich selbst anpassen, ohne Media Query: Projektkarten
   [css/style.css#L854](css/style.css#L854), Galerie in Spalten
-  [#L1748](css/style.css#L1748).
+  [#L1792](css/style.css#L1792).
 - Schriftgrössen und Abstände wachsen mit der Fensterbreite (`clamp()`,
   [css/style.css#L71](css/style.css#L71)).
 - Bilder in mehreren Breiten mit `srcset`, der Browser lädt die passende Grösse

@@ -12,6 +12,7 @@ Eigene Fotos in `assets/img/fotos/` tragen Urheber und Copyright in den Metadate
 | `assets/img/fremd/hauptner-*.webp` (Website-Banner, Kachel «Optik», Flyer-Ausschnitt ohne Gutscheincode) | Hauptner Jagd (Layout und Text), Fotos Yannic Doutaz | hauptner-jagd.ch und Flyer zum Optik-Sortiment | Bildunterschrift und Satz «Layout und Texte stammen von Hauptner Jagd» auf `hauptner-coverfoto.html` | Kundenauftrag, Nutzung als Referenz |
 | `assets/img/projekte/leihbar-*.webp` (Bildschirmfoto der Demo) | Team «Murmeli Bisu», Fotos in den Inseraten von Unsplash | statische Demo des Teamprojekts | Projektseite `leihbar.html` nennt das Team | **offen**, OK des Teams einholen (Unsplash-Fotos sind frei nutzbar) |
 | `assets/img/projekte/myle-*.webp`, `mylearnconnect-*.webp` | Gruppenarbeit zu viert | Figma-Prototyp, Export als PDF | `mylearnconnect.html` nennt die Gruppenarbeit | **offen**, OK der Gruppe einholen und Herkunft von Logo «myle», Icons und Kopfbildern klären |
+| `assets/img/ironman/*.webp`, `assets/video/ironman-sonnenaufgang.*` | aus dem Helferteam, Namen offen | Handyaufnahmen vom Einsatz | «Einsatzbilder: aus dem Team» im Fuss von `ironman.html` | **offen**, OK aller abgebildeten Personen und der Fotografierenden |
 
 ## Offen
 

@@ -1337,6 +1337,50 @@ body > footer:not(.schluss) {
     grid-column: 1 / -1;
 }
 
+/* Ironman, Hinter den Kulissen: drei Aufnahmen hoch, darunter zwei quer */
+.kulissen {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-auto-flow: dense;
+    gap: 1.25rem 1rem;
+    margin: var(--abstand-m) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.kulissen li {
+    grid-column: span 2;
+}
+
+.kulissen .quer {
+    grid-column: span 3;
+}
+
+.kulissen figure {
+    margin: 0;
+}
+
+.kulissen img,
+.kulissen video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    background-color: var(--ton-tief);
+    border-radius: calc(var(--radius) / 2);
+}
+
+.kulissen .quer img {
+    aspect-ratio: 4 / 3;
+}
+
+.kulissen figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.8125rem;
+    color: var(--farbe-text-leise);
+}
+
 /* ---------- Projektseiten mit Karte, Demo oder Bildern in voller Breite ---------- */
 main.breite-seite {
     max-width: 78rem;
@@ -1867,6 +1911,16 @@ main.werkstatt-seite {
     }
 
     .vergleich {
+        grid-column: 1 / -1;
+    }
+
+    /* Hinter den Kulissen: zwei nebeneinander, Video und Querformat über die ganze Breite */
+    .kulissen li {
+        grid-column: span 3;
+    }
+
+    .kulissen .kulissen-film,
+    .kulissen .quer {
         grid-column: 1 / -1;
     }
 
