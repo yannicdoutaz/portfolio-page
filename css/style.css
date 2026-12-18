@@ -1525,13 +1525,6 @@ main.breite-seite {
     margin-top: 0;
 }
 
-/* Zwei kurze Textabschnitte nebeneinander */
-.textpaar {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-    gap: 0 var(--abstand-l);
-}
-
 .breite-seite .projekt-lead {
     font-size: var(--text-l);
 }

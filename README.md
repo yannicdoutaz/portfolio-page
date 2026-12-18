@@ -13,7 +13,6 @@ ueber-mich.html            Über mich: Werdegang, Führungsausbildung und Fähig
 projekte.html              Alle Projekte als Karten mit Filter
 rechtliches.html           Impressum und Datenschutz
 hauptner-coverfoto.html    Projekt: Coverfoto Herbstkatalog, Hauptner Jagd
-reka-abschiedsfilm.html    Projekt: Abschiedsfilm, Reka
 ironman.html               Engagement: Renntag am Ironman in Thun auf einer interaktiven Karte
 studyguide.html            Projekt: StudyGuide und Vorgänger Lerncockpit, in Bildern
 support-cockpit.html       Projekt: Support-Cockpit mit nachgebauter Demo
@@ -90,8 +89,8 @@ Pages alles öffentlich ausliefert. Begründung und Weg:
 
 In VS Code mit «Live Server» oder im Projektordner `python3 -m http.server 8080`
 und dann `http://localhost:8080` öffnen. Per Doppelklick (`file://`) blockiert der
-Browser das Laden von `data/projekte.json`, dann zeigt `projekte.html` nur die statischen
-Karten der Projekte mit eigener Seite.
+Browser das Laden von `data/projekte.json`, dann zeigt `projekte.html` die statischen
+Karten aus dem HTML, ohne Filter.
 
 HTML vor dem Commit prüfen (gleiche Regeln wie die GitHub Action, `.htmlvalidate.json`):
 `npx html-validate *.html`
