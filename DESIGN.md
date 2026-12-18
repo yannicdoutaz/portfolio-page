@@ -183,7 +183,7 @@ Eine dunkle Moospalette mit einem warmen Haferweiss als Text, einem einzigen gol
 - **Moosfläche** (`--farbe-flaeche`): Eine Stufe heller. Navigationspille, Formularfelder, Navigationslinks der Unterseiten und der riesige Name im Fuss.
 - **Waldboden** (`--farbe-tief`): Eine Stufe dunkler. Nur der Schlussbereich mit Kontakt und Fuss.
 - **Haferweiss** (`--farbe-text`): Titel, Fliesstext erster Ordnung, Füllung der Standardknöpfe und aktiver Reiter.
-- **Flechtengrau** (`--farbe-text-leise`): Fliesstext zweiter Ordnung, Rolle, Meta-Zeilen, Tags, Laufband, Fuss.
+- **Flechtengrau** (`--farbe-text-leise`): Fliesstext zweiter Ordnung, Rolle, Laufband, Fuss.
 - **Moosrinne** (`--farbe-linie`): Haarlinien (1px) und Knopfrahmen (1.5px): Laufband-Kanten, Listen, Faktenblock, Rahmen von Reitern, Filtern und Feldern.
 
 ### Bildfeld-Töne
@@ -244,7 +244,7 @@ Zwei Formen tragen die Welt: die Pille (`--radius-pille`) für alles Bedienbare 
 Am Porträt sitzen zwei goldene Viertelbögen (4px Linie, 9.5rem, auf dem Handy 6rem), einer oben links, einer unten rechts. Linien und Laufband-Kanten bleiben gerade Haarlinien.
 
 ### Named Rules
-**The Pille-oder-Bild Rule.** Bedienbares ist eine Pille oder ein Kreis, Bildhaftes hat 22px-Ecken. Spitze Ecken an Knöpfen, Feldern oder Bildern gibt es nicht.
+**The Pille-oder-Bild Rule.** Bedienbares ist eine Pille oder ein Kreis, Bildhaftes hat 22px-Ecken. Schildchen haben 8px-Ecken und sind nicht bedienbar. Spitze Ecken an Knöpfen, Feldern oder Bildern gibt es nicht.
 
 ## Components
 
@@ -263,7 +263,8 @@ Weich, voll und mit einem kleinen Kreis am Ende, der den gezeichneten Pfeil trä
 - **State:** Hover färbt die Linie golden. Gewählt (`aria-selected` bzw. `aria-pressed`) ist haferweiss gefüllt mit Moos-Schwarz als Schrift.
 
 ### Cards / Containers
-- **Projektkarte:** kein Rahmen und keine Fläche; ein Bildfeld im Format 4:3, darunter Titel in Text L, Meta-Zeile, Kurztext und Tags in Flechtengrau. Hat das Projekt eine eigene Seite, ist der Titel golden unterstrichen und das Bild gehört zur Klickfläche; beim Überfahren wächst das Bild leicht. Ohne eigene Seite bleiben Titel und Bild ruhig.
+- **Projektkarte:** kein Rahmen und keine Fläche; ein Bildfeld im Format 4:3, darunter Titel in Text L, Meta-Zeile in Haferweiss (600), Kurztext in Flechtengrau und Stichwörter als Schildchen. Hat das Projekt eine eigene Seite, ist der Titel golden unterstrichen und das Bild gehört zur Klickfläche; beim Überfahren wächst das Bild leicht. Ohne eigene Seite bleiben Titel und Bild ruhig.
+- **Schildchen (Stichwörter):** Moosfläche mit 1px-Linie, 8px-Ecken, 0.8125rem in 600. Keine Pille, weil man sie nicht anklicken kann.
 - **Projektvorschau in den Bereichen:** Bildfeld in der Höhe der Textspalte, darunter Titel und Meta-Zeile, Verhalten wie bei der Projektkarte. Bildschirmfotos stehen als Fenster auf einem Erdton, rechts und unten angeschnitten.
 - **Bildfeld:** `--radius`, Erdton als Grund, Bild füllt per `object-fit: cover`. Solange ein Bild fehlt, steht unten links eine Notiz (0.75rem) wie «Bild folgt · Wildtiere». Diese Felder sind Platzhalter, bis echte Fotos vorliegen.
 - **Bildrahmen mit Bögen:** Porträt im Format 4:5 mit `--radius`, umrahmt von den zwei goldenen Viertelbögen.

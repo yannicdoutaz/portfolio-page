@@ -116,11 +116,11 @@ jedem Deployment prüft [.github/workflows/pruefen.yml](.github/workflows/pruefe
 die Live-Seite antwortet.
 
 **Responsivität**
-- Zwei Umbrüche für Tablet und Handy: [css/style.css#L1984](css/style.css#L1984) und
-  [#L2032](css/style.css#L2032), Menü-Knopf fürs Handy in [js/main.js](js/main.js).
+- Zwei Umbrüche für Tablet und Handy: [css/style.css#L2000](css/style.css#L2000) und
+  [#L2048](css/style.css#L2048), Menü-Knopf fürs Handy in [js/main.js](js/main.js).
 - Raster, die sich selbst anpassen, ohne Media Query: Projektkarten
   [css/style.css#L888](css/style.css#L888), Galerie in Spalten
-  [#L1917](css/style.css#L1917).
+  [#L1933](css/style.css#L1933).
 - Schriftgrössen und Abstände wachsen mit der Fensterbreite (`clamp()`,
   [css/style.css#L71](css/style.css#L71)).
 - Bilder in mehreren Breiten mit `srcset`, der Browser lädt die passende Grösse
@@ -132,7 +132,7 @@ die Live-Seite antwortet.
   als CSS-Variablen ([css/style.css#L49](css/style.css#L49)).
 - Dynamische Inhalte: Projekte und Filter aus JSON
   ([js/projekte.js#L14](js/projekte.js#L14)), sicher mit `textContent` statt `innerHTML`
-  ([#L51](js/projekte.js#L51)).
+  ([#L58](js/projekte.js#L58)).
 - Formularvalidierung mit Meldung beim Feld und Fokus auf den ersten Fehler
   ([js/formular.js#L8](js/formular.js#L8), [#L90](js/formular.js#L90)).
 - API-Integration mit Datenkombination: Repository, Sprachen und Commits aus der GitHub-API

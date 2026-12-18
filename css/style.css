@@ -950,10 +950,12 @@ body > header:not(.kopfzeile) nav a {
     letter-spacing: 0;
 }
 
+/* Angaben zum Projekt (Kunde, Art, Jahr): heller und kräftiger als die Beschreibung */
 .projekt-meta {
-    margin: 0.3rem 0 0;
+    margin: 0.35rem 0 0;
     font-size: var(--text-s);
-    color: var(--farbe-text-leise);
+    font-weight: 600;
+    color: var(--farbe-text);
 }
 
 .karte-text {
@@ -962,10 +964,24 @@ body > header:not(.kopfzeile) nav a {
     color: var(--farbe-text-leise);
 }
 
+/* Stichwörter als Schildchen. Bewusst keine Pillen: Die Pillenform gehört allem, was man anklicken kann. */
 .projekt-tags {
-    margin: 0.7rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.projekt-tags li {
+    padding: 0.25rem 0.65rem;
     font-size: 0.8125rem;
-    color: var(--farbe-text-leise);
+    font-weight: 600;
+    line-height: 1.4;
+    background-color: var(--farbe-flaeche);
+    border: 1px solid var(--farbe-linie);
+    border-radius: 8px;
 }
 
 /* ---------- Als Nächstes: geplante Projekte oder Aufruf ---------- */

@@ -48,6 +48,13 @@ function erstelleFeld(projekt, kategorieLabel) {
     return feld;
 }
 
+function erstelleTags(tags) {
+    const liste = element("ul", "projekt-tags");
+    liste.setAttribute("aria-label", "Stichwörter");
+    liste.append(...tags.map((tag) => element("li", "", tag)));
+    return liste;
+}
+
 // Baut eine Karte. textContent statt innerHTML, damit Text aus der
 // JSON-Datei nie als HTML ausgeführt wird.
 function erstelleKarte(projekt, kategorieLabel) {
@@ -68,7 +75,7 @@ function erstelleKarte(projekt, kategorieLabel) {
         titel,
         element("p", "projekt-meta", projekt.meta),
         element("p", "karte-text", projekt.text),
-        element("p", "projekt-tags", projekt.tags.join(" · "))
+        erstelleTags(projekt.tags)
     );
     return karte;
 }
