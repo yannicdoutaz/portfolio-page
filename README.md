@@ -8,7 +8,8 @@ Portfolioseite von Yannic Doutaz, Einzelarbeit im Modul EWEB Web Engineering (BF
 ## Struktur
 
 ```
-index.html                 Startseite: Hero mit Bildmosaik, Über mich, Bereiche, Im Film, Projekte, Kontakt
+index.html                 Startseite: Hero mit Bildmosaik, Über mich, Bereiche mit je einem Projekt, Im Film, Kontakt
+projekte.html              Alle Projekte als Karten mit Filter
 rechtliches.html           Impressum und Datenschutz
 hauptner-coverfoto.html    Projekt: Coverfoto Herbstkatalog, Hauptner Jagd
 reka-abschiedsfilm.html    Projekt: Abschiedsfilm, Reka
@@ -21,7 +22,8 @@ demo/support-cockpit/      Lauffähiger Nachbau des Support-Cockpits mit erfunde
 galerie.html               Fotogalerie
 werkstatt.html             So entsteht diese Seite: Commits live aus der GitHub-API
 css/style.css              Design-Tokens, Layout
-js/main.js                 Projektkarten, Filter und «Als Nächstes» aus data/projekte.json
+js/main.js                 Startseite: Menü auf dem Handy und Reiter «Bereiche»
+js/projekte.js             Projektkarten, Filter und «Als Nächstes» aus data/projekte.json
 js/formular.js             Kontaktformular: Prüfung mit Meldung beim Feld, Versand per E-Mail-Programm
 js/github.js               «Aus der Werkstatt»: Commits, Sprachen und Zahlen live aus der GitHub-API, mit Zwischenspeicher
 js/galerie.js              Galerie aus data/fotos.json mit Filter
@@ -87,8 +89,8 @@ Pages alles öffentlich ausliefert. Begründung und Weg:
 
 In VS Code mit «Live Server» oder im Projektordner `python3 -m http.server 8080`
 und dann `http://localhost:8080` öffnen. Per Doppelklick (`file://`) blockiert der
-Browser das Laden von `data/projekte.json`, dann erscheinen nur die zwei statischen
-Projektkarten.
+Browser das Laden von `data/projekte.json`, dann zeigt `projekte.html` nur die statischen
+Karten der Projekte mit eigener Seite.
 
 HTML vor dem Commit prüfen (gleiche Regeln wie die GitHub Action, `.htmlvalidate.json`):
 `npx html-validate *.html`
@@ -114,11 +116,11 @@ jedem Deployment prüft [.github/workflows/pruefen.yml](.github/workflows/pruefe
 die Live-Seite antwortet.
 
 **Responsivität**
-- Zwei Umbrüche für Tablet und Handy: [css/style.css#L1932](css/style.css#L1932) und
-  [#L1980](css/style.css#L1980), Menü-Knopf fürs Handy in [js/main.js](js/main.js).
+- Zwei Umbrüche für Tablet und Handy: [css/style.css#L1984](css/style.css#L1984) und
+  [#L2032](css/style.css#L2032), Menü-Knopf fürs Handy in [js/main.js](js/main.js).
 - Raster, die sich selbst anpassen, ohne Media Query: Projektkarten
-  [css/style.css#L857](css/style.css#L857), Galerie in Spalten
-  [#L1870](css/style.css#L1870).
+  [css/style.css#L888](css/style.css#L888), Galerie in Spalten
+  [#L1917](css/style.css#L1917).
 - Schriftgrössen und Abstände wachsen mit der Fensterbreite (`clamp()`,
   [css/style.css#L71](css/style.css#L71)).
 - Bilder in mehreren Breiten mit `srcset`, der Browser lädt die passende Grösse
@@ -129,8 +131,8 @@ die Live-Seite antwortet.
 - Trennung von HTML, CSS und JavaScript, ein Modul pro Aufgabe in [js/](js/), Design-Tokens
   als CSS-Variablen ([css/style.css#L49](css/style.css#L49)).
 - Dynamische Inhalte: Projekte und Filter aus JSON
-  ([js/main.js#L100](js/main.js#L100)), sicher mit `textContent` statt `innerHTML`
-  ([#L130](js/main.js#L130)).
+  ([js/projekte.js#L14](js/projekte.js#L14)), sicher mit `textContent` statt `innerHTML`
+  ([#L51](js/projekte.js#L51)).
 - Formularvalidierung mit Meldung beim Feld und Fokus auf den ersten Fehler
   ([js/formular.js#L8](js/formular.js#L8), [#L90](js/formular.js#L90)).
 - API-Integration mit Datenkombination: Repository, Sprachen und Commits aus der GitHub-API
@@ -159,7 +161,7 @@ Die Seite «So entsteht diese Seite» (werkstatt.html) zeigt die letzten Commits
 **Gestaltung und Funktionalität**
 - Gestaltungssystem «Moos bei Nacht» in [DESIGN.md](DESIGN.md), Weg dahin mit Varianten in
   Figma in [docs/design/](docs/design/).
-- Bedienbar mit Tastatur: Reiter mit Pfeiltasten ([js/main.js#L84](js/main.js#L84)),
+- Bedienbar mit Tastatur: Reiter mit Pfeiltasten ([js/main.js#L74](js/main.js#L74)),
   Menü mit Escape, Grossansicht mit Pfeiltasten und Escape.
 - Weniger Bewegung, wenn das System es verlangt
   ([css/style.css#L408](css/style.css#L408)).
@@ -180,7 +182,9 @@ und aufbereitet sowie die Alt-Texte entworfen. Die Auswahl und die Texte habe ic
 Am 18. Dezember 2026 hat Claude den Werdegang, die Ironman-Seite mit Karte, die Projektseiten
 und die Demo des Support-Cockpits gebaut und die Texte nach meinen Angaben und Unterlagen
 entworfen. Die Beispieldaten in der Demo und auf den Bildern von StudyGuide und Lerncockpit
-(Module, Karten, Fragen, Tickets, Personen) hat Claude erfunden. StudyGuide, Lerncockpit
+(Module, Karten, Fragen, Tickets, Personen) hat Claude erfunden. Am selben Tag hat Claude
+die Grossansicht für die Projektseiten, die Projekte in den Bereichen der Startseite und die
+Seite `projekte.html` gebaut. StudyGuide, Lerncockpit
 und Support-Cockpit selbst sind ebenfalls zusammen mit Claude entstanden.
 
 Commits, an denen Claude mitgeschrieben hat, tragen in der Nachricht eine Zeile

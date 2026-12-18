@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Projekte · Yannic Doutaz</title>
+    <meta name="description" content="Alle Projekte von Yannic Doutaz: Fotografie und Video, Automatisierung und KI, Studium und Engagement.">
+    <link rel="icon" type="image/png" href="assets/img/logo-d.png">
+    <link rel="stylesheet" href="css/style.css">
+    <script type="module" src="js/projekte.js"></script>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html">Start</a>
+            <a href="index.html#ueber-mich">Über mich</a>
+            <a href="projekte.html">Projekte</a>
+            <a href="galerie.html">Galerie</a>
+            <a href="index.html#kontakt">Kontakt</a>
+        </nav>
+    </header>
+
+    <main class="projekte-seite">
+        <p class="zurueck"><a href="index.html#bereiche">&larr; Zurück zur Startseite</a></p>
+
+        <h1>Projekte</h1>
+        <p class="galerie-lead">Aufträge, Arbeit, Studium und Engagement. Unterstrichene Titel führen zu einer eigenen Seite mit Bildern und Hintergrund.</p>
+
+        <h2 class="sr-only">Alle Projekte</h2>
+        <!-- Filter und Karten erzeugt js/projekte.js aus data/projekte.json. Die Karten unten bleiben
+             stehen, wenn das Laden scheitert oder JavaScript aus ist: alle Projekte mit eigener Seite. -->
+        <div id="projekt-filter" class="filter" role="group" aria-label="Nach Bereich filtern" hidden></div>
+
+        <div id="projekt-liste" class="projekt-liste">
+            <article class="karte">
+                <figure class="feld"><img src="assets/img/fotos/hauptner-zielstock-sonnenaufgang-640.webp" srcset="assets/img/fotos/hauptner-zielstock-sonnenaufgang-640.webp 640w, assets/img/fotos/hauptner-zielstock-sonnenaufgang-1280.webp 1280w" sizes="(max-width: 47.5rem) 100vw, 33vw" loading="lazy" alt="Zwei Jäger mit Gewehr auf dem Zielstock am Waldrand, durch die Bäume scheint die aufgehende Sonne."></figure>
+                <h3><a href="hauptner-coverfoto.html">Coverfoto Herbstkatalog</a></h3>
+                <p class="projekt-meta">Hauptner Jagd · Kundenauftrag · 2022</p>
+            </article>
+            <article class="karte">
+                <div class="feld feld--ocker"><span class="notiz">Fotografie und Video</span></div>
+                <h3><a href="reka-abschiedsfilm.html">Abschiedsfilm</a></h3>
+                <p class="projekt-meta">Reka · Kundenauftrag · 2024</p>
+            </article>
+            <article class="karte">
+                <figure class="feld"><img src="assets/img/projekte/support-cockpit-640.webp" srcset="assets/img/projekte/support-cockpit-640.webp 640w, assets/img/projekte/support-cockpit-1280.webp 1280w" sizes="(max-width: 47.5rem) 100vw, 33vw" loading="lazy" alt="Support-Cockpit mit vier Kennzahlen, einer nach Dringlichkeit sortierten Ticketliste und der Auslastung im Team."></figure>
+                <h3><a href="support-cockpit.html">Support-Cockpit für Zoho Desk</a></h3>
+                <p class="projekt-meta">Arbeitsprojekt · Technischer Support · 2026</p>
+            </article>
+            <article class="karte">
+                <figure class="feld"><img src="assets/img/projekte/studyguide-640.webp" srcset="assets/img/projekte/studyguide-640.webp 640w, assets/img/projekte/studyguide-1280.webp 1280w" sizes="(max-width: 47.5rem) 100vw, 33vw" loading="lazy" alt="Wochenübersicht in StudyGuide mit Terminen, Fristen und Lernstand pro Modul."></figure>
+                <h3><a href="studyguide.html">StudyGuide</a></h3>
+                <p class="projekt-meta">Eigenes Projekt · BFH · 2026</p>
+            </article>
+            <article class="karte">
+                <figure class="feld"><img src="assets/img/projekte/leihbar-640.webp" srcset="assets/img/projekte/leihbar-640.webp 640w, assets/img/projekte/leihbar-1280.webp 1280w" sizes="(max-width: 47.5rem) 100vw, 33vw" loading="lazy" alt="LeihBar mit drei Beispiel-Inseraten: Bohrmaschine, Wurfzelt und Standmixer."></figure>
+                <h3><a href="leihbar.html">LeihBar</a></h3>
+                <p class="projekt-meta">BFH · Teamprojekt «Murmeli Bisu» · 2026</p>
+            </article>
+            <article class="karte">
+                <figure class="feld"><img src="assets/img/projekte/mylearnconnect-640.webp" srcset="assets/img/projekte/mylearnconnect-640.webp 640w, assets/img/projekte/mylearnconnect-1280.webp 1280w" sizes="(max-width: 47.5rem) 100vw, 33vw" loading="lazy" alt="Drei App-Bildschirme nebeneinander: grauer Entwurf, fertige Startseite und Notenübersicht."></figure>
+                <h3><a href="mylearnconnect.html">MyLearnConnect</a></h3>
+                <p class="projekt-meta">Studium und Arbeit · Gruppenarbeit · 2025</p>
+            </article>
+            <article class="karte">
+                <figure class="feld"><img src="assets/img/fotos/triathlon-bauernhaus-640.webp" srcset="assets/img/fotos/triathlon-bauernhaus-640.webp 640w, assets/img/fotos/triathlon-bauernhaus-1280.webp 1280w" sizes="(max-width: 47.5rem) 100vw, 33vw" loading="lazy" alt="Triathlet in rotem Anzug fährt eine Kurve vor einem Bauernhaus, daneben ein Tempo-50-Schild."></figure>
+                <h3><a href="ironman.html">Helfer am Ironman in Thun</a></h3>
+                <p class="projekt-meta">Ironman Switzerland · Helfereinsatz · seit fünf Jahren</p>
+            </article>
+        </div>
+    </main>
+
+    <footer>
+        <small>&copy; 2026 Yannic Doutaz · Fotos und Videos: Yannic Doutaz</small>
+        · <a href="rechtliches.html#impressum">Impressum</a>
+        · <a href="rechtliches.html#datenschutz">Datenschutz</a>
+    </footer>
+    <!-- Besucherstatistik ohne Cookies, siehe rechtliches.html#datenschutz -->
+    <script data-goatcounter="https://yannicdoutaz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

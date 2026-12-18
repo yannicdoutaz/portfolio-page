@@ -410,10 +410,6 @@ body > header:not(.kopfzeile) nav a {
         animation: none;
     }
 
-    .galerie img {
-        transition: none;
-    }
-
     html {
         scroll-behavior: auto;
     }
@@ -772,8 +768,43 @@ body > header:not(.kopfzeile) nav a {
     width: 0.75rem;
 }
 
-.bereich .feld {
-    min-height: 26rem;
+/* Vorschau eines Projekts neben dem Bereich: Bild füllt die Höhe, darunter Titel und Angaben */
+.vorschau {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.vorschau .feld {
+    flex: 1;
+    min-height: 24rem;
+}
+
+.vorschau .feld img {
+    position: absolute;
+    inset: 0;
+}
+
+/* Bildschirmfoto: wie ein Fenster auf dem Erdton, rechts und unten angeschnitten */
+.vorschau .feld--bildschirm img {
+    inset: 12% auto auto 10%;
+    width: 112%;
+    height: auto;
+    min-height: 88%;
+    object-position: left top;
+    border: 1.5px solid var(--farbe-linie);
+    border-radius: 14px 0 0;
+}
+
+.vorschau h4 {
+    margin: 1.1rem 0 0;
+    font-size: var(--text-l);
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.bereiche-mehr {
+    margin: var(--abstand-l) 0 0;
 }
 
 /* Mit JavaScript: nur der gewählte Bereich ist sichtbar */
@@ -861,8 +892,44 @@ body > header:not(.kopfzeile) nav a {
 }
 
 .karte {
+    position: relative;
     display: flex;
     flex-direction: column;
+}
+
+/* Ein Link pro Karte: Er steht im Titel, seine Fläche liegt zusätzlich über dem Bild */
+.karte h3 a::after,
+.vorschau h4 a::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+}
+
+.karte h3 a::after {
+    aspect-ratio: 4 / 3;
+}
+
+.vorschau h4 a::after {
+    height: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .karte .feld img,
+    .vorschau .feld img {
+        transition: transform 0.4s ease;
+    }
+}
+
+:is(.karte, .vorschau):has(a:hover) .feld img {
+    transform: scale(1.03);
+}
+
+/* Tastatur: Der Rahmen zeigt die ganze Klickfläche, nicht nur den Titel */
+:is(.karte, .vorschau):has(a:focus-visible) .feld {
+    outline: 2px solid var(--farbe-gold);
+    outline-offset: 3px;
 }
 
 .karte[hidden] {
@@ -873,25 +940,14 @@ body > header:not(.kopfzeile) nav a {
     aspect-ratio: 4 / 3;
 }
 
-.karte-kopf {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-top: 1.1rem;
-}
-
 .karte h3 {
+    margin-top: 1.1rem;
     font-family: var(--schrift-text);
     font-size: var(--text-l);
     font-weight: 700;
     line-height: 1.3;
     text-transform: none;
     letter-spacing: 0;
-}
-
-.karte h3 a {
-    text-decoration: none;
 }
 
 .projekt-meta {
@@ -910,24 +966,6 @@ body > header:not(.kopfzeile) nav a {
     margin: 0.7rem 0 0;
     font-size: 0.8125rem;
     color: var(--farbe-text-leise);
-}
-
-.ansehen {
-    display: inline-flex;
-    flex: none;
-    align-items: center;
-    gap: 0.4rem;
-    min-height: 2rem;
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    text-decoration: none;
-}
-
-.ansehen svg {
-    width: 0.9rem;
-    height: 0.9rem;
 }
 
 /* ---------- Als Nächstes: geplante Projekte oder Aufruf ---------- */
@@ -1838,6 +1876,15 @@ main.galerie-seite {
     max-width: 90rem;
 }
 
+/* Projekte: drei Karten nebeneinander */
+main.projekte-seite {
+    max-width: 90rem;
+}
+
+.projekte-seite .filter {
+    margin: var(--abstand-m) 0 var(--abstand-l);
+}
+
 /* Werkstatt: breiter als die Textseiten, weil Zahlen und Commit-Liste nebeneinander stehen */
 main.werkstatt-seite {
     max-width: 90rem;
@@ -1893,7 +1940,12 @@ main.werkstatt-seite {
 .galerie img {
     width: 100%;
     background-color: var(--platzhalter, var(--farbe-flaeche));
-    transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .galerie img {
+        transition: transform 0.4s ease, opacity 0.4s ease;
+    }
 }
 
 .galerie a:hover img,
@@ -2125,7 +2177,7 @@ main.werkstatt-seite {
         grid-template-columns: 1fr;
     }
 
-    .bereich .feld {
+    .vorschau .feld {
         min-height: 15rem;
     }
 

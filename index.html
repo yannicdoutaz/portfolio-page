@@ -9,6 +9,7 @@
     <link rel="icon" type="image/png" href="assets/img/logo-d.png">
     <link rel="stylesheet" href="css/style.css">
     <script src="js/main.js" defer></script>
+    <script type="module" src="js/projekte.js"></script>
     <script type="module" src="js/formular.js"></script>
     <!-- Strukturierte Daten (schema.org) für Suchmaschinen. Vor jedem Commit prüfen, ob sie noch zum Inhalt passen. -->
     <script type="application/ld+json">
@@ -76,7 +77,7 @@
             <a href="#start" aria-current="page">Start</a>
             <a href="#ueber-mich">Über mich</a>
             <a href="#bereiche">Bereiche</a>
-            <a href="#projekte">Projekte</a>
+            <a href="projekte.html">Projekte</a>
             <a href="galerie.html">Galerie</a>
             <a class="nur-mobil" href="#kontakt">Kontakt</a>
         </nav>
@@ -91,7 +92,7 @@
                     <p class="rolle">Teamleiter Technischer Support und Student Digital Business &amp; AI an der BFH. Im Beruf Support-Prozesse und Web, in der Freizeit Kamera und Schnitt.</p>
                 </div>
                 <p class="aussage">
-                    <span>Technik <a class="pille" href="#projekte"><span class="sr-only">Projekte ansehen</span><svg aria-hidden="true"><use href="#pfeil"/></svg></a></span>
+                    <span>Technik <a class="pille" href="#bereiche"><span class="sr-only">Bereiche und Projekte ansehen</span><svg aria-hidden="true"><use href="#pfeil"/></svg></a></span>
                     <span>und Gestaltung</span>
                 </p>
             </div>
@@ -159,7 +160,7 @@
                         <div><dt>Studium</dt><dd>Digital Business &amp; AI, BFH</dd></div>
                         <div><dt>E-Mail</dt><dd><a href="mailto:doutaz.yannic@gmail.com">doutaz.yannic@gmail.com</a></dd></div>
                     </dl>
-                    <a class="knopf" href="#projekte">Projekte ansehen <span class="knopf-kreis"><svg aria-hidden="true"><use href="#pfeil"/></svg></span></a>
+                    <a class="knopf" href="projekte.html">Projekte ansehen <span class="knopf-kreis"><svg aria-hidden="true"><use href="#pfeil"/></svg></span></a>
                 </div>
             </div>
             <div class="werdegang">
@@ -224,8 +225,9 @@
             </div>
         </section>
 
+        <!-- Jeder Bereich zeigt rechts ein Projekt. Die Sprungmarke «projekte» fängt alte Links auf index.html#projekte auf. -->
         <section id="bereiche" class="abschnitt">
-            <div class="abschnitt-kopf">
+            <div class="abschnitt-kopf" id="projekte">
                 <h2>Bereiche</h2>
                 <div class="reiter-pfeile">
                     <button class="rundknopf" type="button" data-schritt="-1" aria-label="Vorheriger Bereich"><svg class="pfeil" aria-hidden="true"><use href="#links"/></svg></button>
@@ -238,6 +240,7 @@
                 <button class="reiter" type="button" role="tab" id="reiter-foto" aria-controls="bereich-foto" aria-selected="true">Fotografie und Video</button>
                 <button class="reiter" type="button" role="tab" id="reiter-auto" aria-controls="bereich-auto" aria-selected="false" tabindex="-1">Automatisierung und KI</button>
                 <button class="reiter" type="button" role="tab" id="reiter-studium" aria-controls="bereich-studium" aria-selected="false" tabindex="-1">Studium</button>
+                <button class="reiter" type="button" role="tab" id="reiter-engagement" aria-controls="bereich-engagement" aria-selected="false" tabindex="-1">Engagement</button>
             </div>
 
             <div class="bereich" id="bereich-foto" role="tabpanel" aria-labelledby="reiter-foto">
@@ -251,7 +254,11 @@
                         <li><span class="logo" aria-hidden="true"></span>Bildbearbeitung in Lightroom</li>
                     </ul>
                 </div>
-                <figure class="feld"><img src="assets/img/fotos/hauptner-im-anschlag-640.webp" srcset="assets/img/fotos/hauptner-im-anschlag-640.webp 640w, assets/img/fotos/hauptner-im-anschlag-1280.webp 1280w" sizes="(max-width: 64rem) 100vw, 50vw" width="2500" height="1667" loading="lazy" alt="Jäger mit Tarnmütze legt das Gewehr an, hinter ihm liegt Nebel über dem Waldrand."></figure>
+                <article class="vorschau">
+                    <figure class="feld"><img src="assets/img/fotos/hauptner-zielstock-sonnenaufgang-640.webp" srcset="assets/img/fotos/hauptner-zielstock-sonnenaufgang-640.webp 640w, assets/img/fotos/hauptner-zielstock-sonnenaufgang-1280.webp 1280w" sizes="(max-width: 64rem) 100vw, 50vw" width="1667" height="2500" loading="lazy" alt="Zwei Jäger mit Gewehr auf dem Zielstock am Waldrand, durch die Bäume scheint die aufgehende Sonne."></figure>
+                    <h4><a href="hauptner-coverfoto.html">Coverfoto Herbstkatalog</a></h4>
+                    <p class="projekt-meta">Hauptner Jagd · Kundenauftrag · 2022</p>
+                </article>
             </div>
 
             <div class="bereich" id="bereich-auto" role="tabpanel" aria-labelledby="reiter-auto">
@@ -265,7 +272,11 @@
                         <li><span class="logo" aria-hidden="true"></span>Git</li>
                     </ul>
                 </div>
-                <figure class="feld"><img src="assets/img/projekte/support-cockpit-640.webp" srcset="assets/img/projekte/support-cockpit-640.webp 640w, assets/img/projekte/support-cockpit-1280.webp 1211w" sizes="(max-width: 64rem) 100vw, 50vw" width="1211" height="908" loading="lazy" alt="Support-Cockpit mit erfundenen Tickets, sortiert nach Dringlichkeit, daneben die Auslastung im Team."></figure>
+                <article class="vorschau">
+                    <figure class="feld feld--bildschirm"><img src="assets/img/projekte/support-cockpit-640.webp" srcset="assets/img/projekte/support-cockpit-640.webp 640w, assets/img/projekte/support-cockpit-1280.webp 1211w" sizes="(max-width: 64rem) 100vw, 50vw" width="1211" height="908" loading="lazy" alt="Support-Cockpit mit erfundenen Tickets, sortiert nach Dringlichkeit, daneben die Auslastung im Team."></figure>
+                    <h4><a href="support-cockpit.html">Support-Cockpit für Zoho Desk</a></h4>
+                    <p class="projekt-meta">Arbeitsprojekt · Technischer Support · 2026</p>
+                </article>
             </div>
 
             <div class="bereich" id="bereich-studium" role="tabpanel" aria-labelledby="reiter-studium">
@@ -279,8 +290,32 @@
                         <li><span class="logo" aria-hidden="true"></span>Notion und Figma</li>
                     </ul>
                 </div>
-                <figure class="feld"><img src="assets/img/projekte/mylearnconnect-640.webp" srcset="assets/img/projekte/mylearnconnect-640.webp 640w, assets/img/projekte/mylearnconnect-1280.webp 1280w" sizes="(max-width: 64rem) 100vw, 50vw" width="1280" height="854" loading="lazy" alt="Drei Bildschirme der App MyLearnConnect: grauer Entwurf, fertige Startseite und Notenübersicht."></figure>
+                <article class="vorschau">
+                    <figure class="feld feld--moos feld--bildschirm"><img src="assets/img/projekte/studyguide-lernen-640.webp" srcset="assets/img/projekte/studyguide-lernen-640.webp 640w, assets/img/projekte/studyguide-lernen-1280.webp 1236w" sizes="(max-width: 64rem) 100vw, 50vw" width="1236" height="889" loading="lazy" alt="StudyGuide im Modus Lernen: drei Ringe für erarbeitet, gesehen und gemeistert, darunter Vorschläge für den nächsten Schritt."></figure>
+                    <h4><a href="studyguide.html">StudyGuide</a></h4>
+                    <p class="projekt-meta">Eigenes Projekt · BFH · 2026</p>
+                </article>
             </div>
+
+            <div class="bereich" id="bereich-engagement" role="tabpanel" aria-labelledby="reiter-engagement">
+                <div>
+                    <h3>Engagement</h3>
+                    <p>Seit fünf Jahren helfe ich am Ironman in Thun. Zu dritt stellen wir vor dem Rennen die Umleitungen für den Verkehr auf und räumen sie am Abend wieder ab.</p>
+                    <ul class="liste">
+                        <li><span class="logo" aria-hidden="true"></span>Verkehrsumleitung auf der Radstrecke</li>
+                        <li><span class="logo" aria-hidden="true"></span>Rund 80 Schilder, Aufbau ab drei Uhr morgens</li>
+                        <li><span class="logo" aria-hidden="true"></span>Abbau hinter dem Besenwagen</li>
+                        <li><span class="logo" aria-hidden="true"></span>Dazwischen Sportfotos von der Strecke</li>
+                    </ul>
+                </div>
+                <article class="vorschau">
+                    <figure class="feld"><img src="assets/img/fotos/triathlon-bauernhaus-640.webp" srcset="assets/img/fotos/triathlon-bauernhaus-640.webp 640w, assets/img/fotos/triathlon-bauernhaus-1280.webp 1280w" sizes="(max-width: 64rem) 100vw, 50vw" width="2500" height="1667" loading="lazy" alt="Triathlet in rotem Anzug fährt eine Kurve vor einem Bauernhaus, daneben ein Tempo-50-Schild."></figure>
+                    <h4><a href="ironman.html">Helfer am Ironman in Thun</a></h4>
+                    <p class="projekt-meta">Ironman Switzerland · Helfereinsatz · seit fünf Jahren</p>
+                </article>
+            </div>
+
+            <p class="bereiche-mehr"><a class="knopf" href="projekte.html">Alle Projekte ansehen <span class="knopf-kreis"><svg aria-hidden="true"><use href="#pfeil"/></svg></span></a></p>
         </section>
 
         <section id="film" class="abschnitt">
@@ -303,46 +338,12 @@
             </figure>
         </section>
 
-        <section id="projekte" class="abschnitt">
-            <div class="abschnitt-kopf">
-                <h2>Projekte</h2>
-                <!-- Filter und Karten erzeugt js/main.js aus data/projekte.json.
-                     Die zwei Karten unten bleiben stehen, falls das Laden scheitert. -->
-                <div id="projekt-filter" class="filter" hidden></div>
-            </div>
-
-            <div id="projekt-liste" class="projekt-liste">
-                <article class="karte">
-                    <figure class="feld"><img src="assets/img/fotos/hauptner-zielstock-sonnenaufgang-640.webp" srcset="assets/img/fotos/hauptner-zielstock-sonnenaufgang-640.webp 640w, assets/img/fotos/hauptner-zielstock-sonnenaufgang-1280.webp 1280w" sizes="(max-width: 47.5rem) 100vw, 33vw" width="1667" height="2500" loading="lazy" alt="Zwei Jäger mit Gewehr auf dem Zielstock am Waldrand, durch die Bäume scheint die aufgehende Sonne."></figure>
-                    <div class="karte-kopf">
-                        <div>
-                            <h3><a href="hauptner-coverfoto.html">Coverfoto Herbstkatalog</a></h3>
-                            <p class="projekt-meta">Hauptner Jagd · Kundenauftrag · 2022</p>
-                        </div>
-                        <a class="ansehen" href="hauptner-coverfoto.html" aria-hidden="true" tabindex="-1">Ansehen <svg aria-hidden="true"><use href="#pfeil"/></svg></a>
-                    </div>
-                    <p class="karte-text">Das Titelbild für den Herbstkatalog von Hauptner Jagd in der Schweiz und in Deutschland: zwei Jäger auf der Pirsch im Haslimoos, im Morgennebel bei Sonnenaufgang.</p>
-                </article>
-                <article class="karte">
-                    <div class="feld feld--rinde"><span class="notiz">Fotografie und Video</span></div>
-                    <div class="karte-kopf">
-                        <div>
-                            <h3><a href="reka-abschiedsfilm.html">Abschiedsfilm</a></h3>
-                            <p class="projekt-meta">Reka · Kundenauftrag · 2024</p>
-                        </div>
-                        <a class="ansehen" href="reka-abschiedsfilm.html" aria-hidden="true" tabindex="-1">Ansehen <svg aria-hidden="true"><use href="#pfeil"/></svg></a>
-                    </div>
-                    <p class="karte-text">Ein einstündiger Dankesfilm zur Pensionierung einer langjährigen Person bei Reka, als Überraschung im Kinosaal vor über 100 Gästen gezeigt.</p>
-                </article>
-            </div>
-        </section>
-
         <section id="als-naechstes" class="abschnitt">
             <div class="abschnitt-kopf">
                 <h2>Als Nächstes</h2>
             </div>
 
-            <!-- js/main.js füllt die Liste mit Projekten, die in data/projekte.json "status": "geplant" haben.
+            <!-- js/projekte.js füllt die Liste mit Projekten, die in data/projekte.json "status": "geplant" haben.
                  Gibt es keine, bleibt der Aufruf stehen. Ohne JavaScript ist ebenfalls der Aufruf sichtbar. -->
             <div id="geplant-liste" class="projekt-liste" hidden></div>
 

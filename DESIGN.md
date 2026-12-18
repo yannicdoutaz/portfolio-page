@@ -210,7 +210,7 @@ Eine dunkle Moospalette mit einem warmen Haferweiss als Text, einem einzigen gol
 - **Text M** (Familjen Grotesk 400, `--text-m`, 1.6): Fliesstext, höchstens 65ch (`--breite-text`).
 - **Text S** (Familjen Grotesk 400, `--text-s`): Meta-Zeilen, Formular-Labels (600), Formular-Hinweis. Daneben ist 0.8125rem für Tags, Faktenbegriffe, Datenschutz und Fuss gebräuchlich, ohne eigene Variable.
 - **Bedienung** (Familjen Grotesk, 0.9375rem): Knöpfe (600), Navigationslinks, Reiter, Filter und Kurztext der Projektkarten (400). Wie die beiden folgenden Stufen ohne eigene Variable im CSS.
-- **Notiz** (Familjen Grotesk, 0.75rem): Notizen in Bildfeldern; der Link «Ansehen» auf Projektkarten in 600, Versalien, Laufweite 0.1em.
+- **Notiz** (Familjen Grotesk, 0.75rem): Notizen in Bildfeldern.
 - **Laufband** (Familjen Grotesk 400, 0.8125rem, Laufweite 0.14em, Versalien): Nur die Begriffe im Laufband.
 
 ### Named Rules
@@ -225,7 +225,7 @@ Der Inhalt läuft fast randlos über die volle Breite, eingerückt nur um den fl
 - **Hero:** zweispaltig, links Name und Rolle, rechts die rechtsbündige Aussage; unten bündig.
 - **Mosaik:** Raster aus vier ungleichen Spalten (1 : 1 : 1.12 : 1.4) und drei festen Zeilen, Abstand 1rem, das Porträt als hohes Feld in der dritten Spalte. Auf dem Tablet drei Spalten, auf dem Handy zwei; überzählige Felder fallen weg.
 - **Über mich und Bereiche:** zwei Spalten (Bild und Text), auf dem Tablet einspaltig.
-- **Projekte:** automatisch gefülltes Raster mit Spalten ab 22rem, Abstand 2.75rem vertikal und 1.5rem horizontal.
+- **Projekte (`projekte.html`):** automatisch gefülltes Raster mit Spalten ab 22rem, Abstand 2.75rem vertikal und 1.5rem horizontal.
 - **Schluss:** zweispaltig (Text, Formular), darunter der riesige Name und der Fuss.
 - **Umbrüche:** Tablet unter 64rem, Handy unter 47.5rem. Auf dem Handy klappt die Navigation hinter einen Menü-Knopf; ohne JavaScript bleibt sie offen.
 - **Abstände:** Skala `--abstand-xs` bis `--abstand-xl` (0.5rem, 1rem, 1.5rem, 3rem, fliessend 4.5 bis 7.5rem).
@@ -263,7 +263,8 @@ Weich, voll und mit einem kleinen Kreis am Ende, der den gezeichneten Pfeil trä
 - **State:** Hover färbt die Linie golden. Gewählt (`aria-selected` bzw. `aria-pressed`) ist haferweiss gefüllt mit Moos-Schwarz als Schrift.
 
 ### Cards / Containers
-- **Projektkarte:** kein Rahmen und keine Fläche; ein Bildfeld im Format 4:3, darunter Titel in Text L, Meta-Zeile, Kurztext und Tags in Flechtengrau. Rechts oben ein kleiner Link «Ansehen» in Versalien (0.75rem, 600, Laufweite 0.1em) mit Pfeil.
+- **Projektkarte:** kein Rahmen und keine Fläche; ein Bildfeld im Format 4:3, darunter Titel in Text L, Meta-Zeile, Kurztext und Tags in Flechtengrau. Hat das Projekt eine eigene Seite, ist der Titel golden unterstrichen und das Bild gehört zur Klickfläche; beim Überfahren wächst das Bild leicht. Ohne eigene Seite bleiben Titel und Bild ruhig.
+- **Projektvorschau in den Bereichen:** Bildfeld in der Höhe der Textspalte, darunter Titel und Meta-Zeile, Verhalten wie bei der Projektkarte. Bildschirmfotos stehen als Fenster auf einem Erdton, rechts und unten angeschnitten.
 - **Bildfeld:** `--radius`, Erdton als Grund, Bild füllt per `object-fit: cover`. Solange ein Bild fehlt, steht unten links eine Notiz (0.75rem) wie «Bild folgt · Wildtiere». Diese Felder sind Platzhalter, bis echte Fotos vorliegen.
 - **Bildrahmen mit Bögen:** Porträt im Format 4:5 mit `--radius`, umrahmt von den zwei goldenen Viertelbögen.
 
