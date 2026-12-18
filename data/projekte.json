@@ -2,7 +2,8 @@
     "kategorien": [
         { "id": "foto-video", "label": "Fotografie und Video" },
         { "id": "automatisierung-ki", "label": "Automatisierung und KI" },
-        { "id": "studium", "label": "Studium" }
+        { "id": "studium", "label": "Studium" },
+        { "id": "engagement", "label": "Engagement" }
     ],
     "projekte": [
         {
@@ -12,7 +13,7 @@
             "text": "Das Titelbild für den Herbstkatalog von Hauptner Jagd in der Schweiz und in Deutschland: zwei Jäger auf der Pirsch im Haslimoos, im Morgennebel bei Sonnenaufgang.",
             "tags": ["Fotografie", "Shooting-Planung", "Print"],
             "link": "hauptner-coverfoto.html",
-            "bild": "hauptner-zielstock-sonnenaufgang",
+            "bild": "fotos/hauptner-zielstock-sonnenaufgang",
             "bildAlt": "Zwei Jäger mit Gewehr auf dem Zielstock am Waldrand, durch die Bäume scheint die aufgehende Sonne."
         },
         {
@@ -64,6 +65,16 @@
             "meta": "BFH · Gruppenprojekt SAI3 · 2026",
             "text": "Ein Chatbot, der Support-Fragen mit dem Wissen aus zwölf Monaten Ticketdaten beantworten soll. Im Projekt entstanden eine Datenpipeline über die Zoho-Desk-API, ein Filter gegen Systemmails und Rauschen sowie die Wahl des Embedding-Modells.",
             "tags": ["Python", "RAG", "Embeddings"]
+        },
+        {
+            "titel": "Helfer am Ironman in Thun",
+            "kategorie": "engagement",
+            "meta": "Ironman Switzerland · Helfereinsatz · seit fünf Jahren",
+            "text": "Zu dritt stellen wir zwischen drei und acht Uhr morgens rund 80 Umleitungsschilder an der Radstrecke auf und räumen sie am Abend hinter dem Besenwagen wieder ab. Die Seite zeigt den Renntag auf einer interaktiven Karte.",
+            "tags": ["Organisation", "Verkehr", "Leaflet"],
+            "link": "ironman.html",
+            "bild": "fotos/triathlon-bauernhaus",
+            "bildAlt": "Triathlet in rotem Anzug fährt eine Kurve vor einem Bauernhaus, daneben ein Tempo-50-Schild."
         }
     ]
 }

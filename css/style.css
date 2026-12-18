@@ -1256,6 +1256,251 @@ body > footer:not(.schluss) {
     grid-column: 1 / -1;
 }
 
+/* ---------- Projektseiten mit Karte, Demo oder Bildern in voller Breite ---------- */
+main.breite-seite {
+    max-width: 78rem;
+}
+
+/* Fliesstext bleibt in lesbarer Breite, auch wenn die Seite breiter ist */
+.breite-seite p,
+.breite-seite .fakten {
+    max-width: var(--breite-text);
+}
+
+.breite-seite .projekt-lead {
+    font-size: var(--text-l);
+}
+
+/* ---------- Ironman: Karte eines Renntags ---------- */
+.einsatz {
+    margin-top: var(--abstand-m);
+    overflow: hidden;
+    background-color: var(--farbe-flaeche);
+    border-radius: var(--radius);
+}
+
+.einsatz[hidden] {
+    display: none;
+}
+
+.einsatz-karte {
+    height: clamp(22rem, 68vh, 38rem);
+    background-color: var(--farbe-tief);
+}
+
+/* Helle Kartenbilder in das dunkle Farbschema holen: Relief abdunkeln, Landeskarte umkehren */
+.einsatz-karte .kacheln-relief {
+    filter: sepia(0.6) hue-rotate(40deg) saturate(1.1) brightness(0.42) contrast(1.15);
+}
+
+.einsatz-karte .kacheln-karte {
+    filter: invert(1) sepia(0.35) hue-rotate(35deg) brightness(0.8) contrast(0.85);
+}
+
+.einsatz-karte.leaflet-container {
+    font: inherit;
+    font-size: var(--text-s);
+}
+
+.einsatz-karte .leaflet-control-attribution,
+.einsatz-karte .leaflet-bar a {
+    color: var(--farbe-text);
+    background-color: rgb(27 33 23 / 0.85);
+}
+
+.einsatz-karte .leaflet-control-attribution a {
+    color: inherit;
+}
+
+.einsatz-karte .leaflet-bar a {
+    border-color: var(--farbe-linie);
+}
+
+.karten-ort span,
+.karten-besen span {
+    position: absolute;
+    white-space: nowrap;
+    border-radius: var(--radius-pille);
+}
+
+.karten-ort span {
+    left: 0.6rem;
+    padding: 0.1rem 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--farbe-text);
+    background-color: rgb(27 33 23 / 0.8);
+    transform: translateY(-50%);
+}
+
+.karten-ort--oben span {
+    left: 0;
+    transform: translate(-50%, -170%);
+}
+
+.karten-besen span {
+    padding: 0.25rem 0.7rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--farbe-auf-gold);
+    background-color: var(--farbe-fehler);
+    transform: translate(-50%, -140%);
+}
+
+.einsatz-steuerung {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1rem 2rem;
+    align-items: end;
+    padding: var(--abstand-m);
+}
+
+.einsatz-zeit {
+    margin: 0;
+    font-family: var(--schrift-titel);
+    font-size: var(--titel-m);
+    line-height: 1.1;
+}
+
+.einsatz-text {
+    min-height: 3.2em;
+    margin: 0.35rem 0 0;
+    color: var(--farbe-text-leise);
+}
+
+.einsatz-zahl {
+    margin: 0;
+    color: var(--farbe-text-leise);
+    text-align: right;
+}
+
+.einsatz-zahl strong {
+    display: block;
+    font: 400 var(--titel-xl)/1 var(--schrift-titel);
+    font-variant-numeric: tabular-nums;
+    color: var(--farbe-gold);
+}
+
+.einsatz-regler {
+    display: flex;
+    grid-column: 1 / -1;
+    gap: 1.25rem;
+    align-items: center;
+}
+
+.einsatz-regler .knopf {
+    flex: none;
+    min-width: 7.5rem;
+    justify-content: center;
+}
+
+.einsatz-regler input {
+    flex: 1;
+    min-width: 0;
+    height: 1.5rem;
+    accent-color: var(--farbe-gold);
+    cursor: pointer;
+}
+
+.einsatz-phasen {
+    display: flex;
+    flex-wrap: wrap;
+    grid-column: 1 / -1;
+    gap: 0.5rem;
+}
+
+.einsatz-phasen button {
+    padding: 0.55rem 1rem;
+    font: 600 var(--text-s)/1 var(--schrift-text);
+    color: var(--farbe-text);
+    background: none;
+    border: 1.5px solid var(--farbe-linie);
+    border-radius: var(--radius-pille);
+    cursor: pointer;
+}
+
+.einsatz-phasen button:hover {
+    border-color: var(--farbe-gold);
+}
+
+.einsatz-phasen button[aria-pressed="true"] {
+    color: var(--farbe-auf-gold);
+    background-color: var(--farbe-gold);
+    border-color: var(--farbe-gold);
+}
+
+.einsatz-profil {
+    margin: 0;
+    padding: 0 var(--abstand-m) var(--abstand-m);
+}
+
+.einsatz-profil svg {
+    display: block;
+    width: 100%;
+    height: 7rem;
+    cursor: crosshair;
+    touch-action: pan-y;
+}
+
+.einsatz-profil figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.8125rem;
+    color: var(--farbe-text-leise);
+}
+
+.profil-abschnitt {
+    fill: var(--farbe-gold);
+    opacity: 0.16;
+}
+
+.profil-flaeche {
+    fill: var(--ton-oliv);
+    opacity: 0.7;
+}
+
+.profil-linie {
+    fill: none;
+    stroke: var(--farbe-text);
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
+}
+
+.profil-marke {
+    stroke: var(--farbe-gold);
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+}
+
+.einsatz-hinweis {
+    color: var(--farbe-text-leise);
+}
+
+/* ---------- Ablauf: Schritte nebeneinander ---------- */
+.ablauf {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ablauf li {
+    padding-top: 1rem;
+    border-top: 2px solid var(--farbe-gold);
+}
+
+.ablauf h3 {
+    font-size: 1.5rem;
+}
+
+.ablauf-zeit {
+    margin: 0 0 0.6rem;
+    font-size: var(--text-s);
+    font-weight: 600;
+    color: var(--farbe-text-leise);
+}
+
 /* ---------- Galerie ---------- */
 /* Breiter als die Textseiten, damit drei Spalten Platz haben */
 main.galerie-seite {
@@ -1385,6 +1630,15 @@ main.werkstatt-seite {
 
 /* ---------- Mobile ---------- */
 @media (max-width: 47.5rem) {
+    /* Ironman: Zahl unter den Text, damit beides lesbar bleibt */
+    .einsatz-steuerung {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .einsatz-zahl {
+        text-align: left;
+    }
+
     .kopfzeile {
         position: relative;
         flex-wrap: wrap;

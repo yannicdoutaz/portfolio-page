@@ -11,6 +11,7 @@ const FELD_PRO_KATEGORIE = {
     "foto-video": "feld--ocker",
     "automatisierung-ki": "feld--oliv",
     studium: "feld--moos",
+    engagement: "feld--rinde",
 };
 
 // ---------- Menü (Handy) ----------
@@ -132,13 +133,13 @@ function erstelleKarte(projekt, kategorieLabel) {
     const karte = element("article", "karte");
     karte.dataset.kategorie = projekt.kategorie;
 
-    // Mit Bild: Vorschau aus den Web-Fotos von tools/bilder.py. Ohne: Farbfeld mit Kategorie.
+    // Mit Bild: Vorschau in zwei Breiten aus assets/img/. Ohne: Farbfeld mit Kategorie.
     let feld;
     if (projekt.bild) {
         feld = element("figure", "feld");
         const bild = document.createElement("img");
-        bild.src = `assets/img/fotos/${projekt.bild}-640.webp`;
-        bild.srcset = `assets/img/fotos/${projekt.bild}-640.webp 640w, assets/img/fotos/${projekt.bild}-1280.webp 1280w`;
+        bild.src = `assets/img/${projekt.bild}-640.webp`;
+        bild.srcset = `assets/img/${projekt.bild}-640.webp 640w, assets/img/${projekt.bild}-1280.webp 1280w`;
         bild.sizes = "(max-width: 47.5rem) 100vw, 33vw";
         bild.alt = projekt.bildAlt ?? "";
         bild.loading = "lazy";

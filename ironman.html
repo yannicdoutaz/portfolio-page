@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Helfer am Ironman in Thun · Yannic Doutaz</title>
+    <meta name="description" content="Seit fünf Jahren stellen wir zu dritt rund 80 Umleitungsschilder an der Radstrecke des Ironman in Thun. Mit interaktiver Karte vom Aufbau bis zum Abbau.">
+    <link rel="icon" type="image/png" href="assets/img/logo-d.png">
+    <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="assets/vendor/leaflet/leaflet.js" defer></script>
+    <script type="module" src="js/ironman.js"></script>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html">Start</a>
+            <a href="index.html#ueber-mich">Über mich</a>
+            <a href="index.html#projekte">Projekte</a>
+            <a href="galerie.html">Galerie</a>
+            <a href="index.html#kontakt">Kontakt</a>
+        </nav>
+    </header>
+
+    <main class="breite-seite">
+        <p class="zurueck"><a href="index.html#projekte">&larr; Zurück zu den Projekten</a></p>
+
+        <article class="projekt">
+            <h1>80 Schilder vor acht Uhr</h1>
+            <p class="projekt-meta">Ironman Switzerland, Thun · Helfereinsatz · seit fünf Jahren</p>
+
+            <p class="projekt-lead">Wenn am Ironman in Thun die ersten Velos losfahren, ist unsere halbe Arbeit schon getan. Zusammen mit Leandro Kübli und Louis Bachmann stelle ich auf einem Teil der Radstrecke die Umleitungen für den Verkehr auf, und am Abend räumen wir sie wieder ab.</p>
+
+            <section aria-labelledby="karte-titel">
+                <h2 id="karte-titel">Ein Renntag auf der Karte</h2>
+                <p>Schieb den Regler durch den Tag oder drück auf «Abspielen». Gold sind unsere zwei Abschnitte.</p>
+
+                <!-- js/ironman.js baut hier Karte, Schilder und Höhenprofil aus data/ironman.json auf.
+                     Ohne JavaScript bleibt der Ablauf im nächsten Abschnitt als Text. -->
+                <div class="einsatz" id="einsatz" hidden>
+                    <div class="einsatz-karte" id="einsatz-karte"></div>
+
+                    <div class="einsatz-steuerung">
+                        <div class="einsatz-stand">
+                            <p class="einsatz-zeit" id="einsatz-zeit">03.00 Uhr</p>
+                            <p class="einsatz-text" id="einsatz-text" aria-live="polite"></p>
+                        </div>
+                        <p class="einsatz-zahl"><strong id="einsatz-zahl">0</strong> Schilder stehen</p>
+                        <div class="einsatz-regler">
+                            <button class="knopf knopf--rahmen" type="button" id="einsatz-spielen">Abspielen</button>
+                            <label class="sr-only" for="einsatz-schieber">Zeitpunkt im Renntag</label>
+                            <input type="range" id="einsatz-schieber" min="0" max="1000" value="0" step="1">
+                        </div>
+                        <div class="einsatz-phasen" role="group" aria-label="Zu einer Phase springen">
+                            <button type="button" data-wert="0">Aufbau</button>
+                            <button type="button" data-wert="300">Rennen</button>
+                            <button type="button" data-wert="600">Abbau</button>
+                        </div>
+                    </div>
+
+                    <figure class="einsatz-profil">
+                        <svg id="einsatz-profil" viewBox="0 0 900 150" preserveAspectRatio="none" role="img" aria-label="Höhenprofil einer Runde: Start in Thun auf rund 560 Metern, höchster Punkt bei Rüschegg auf rund 900 Metern."></svg>
+                        <figcaption id="einsatz-profil-text">Höhenprofil einer Runde über 90 Kilometer. Fahr mit der Maus darüber, um die Stelle auf der Karte zu sehen.</figcaption>
+                    </figure>
+                </div>
+                <p class="einsatz-hinweis"><small>Die Linie ist vereinfacht und nicht zum Nachfahren gedacht. Die Schilder sind gleichmässig verteilt, ihre echten Standorte zeigt die Karte nicht. Auch das Tempo des Rennens ist nur angedeutet. Die offizielle Strecke steht bei <a href="https://www.ironman.com/races/im-switzerland/course#bike">Ironman Switzerland</a>.</small></p>
+            </section>
+
+            <section>
+                <h2>So läuft der Tag ab</h2>
+                <ol class="ablauf">
+                    <li>
+                        <p class="ablauf-zeit">03.00 bis 08.00 Uhr</p>
+                        <h3>Aufbau</h3>
+                        <p>Rund 80 Schilder für die Verkehrsumleitung müssen stehen, bevor das Rennen auf die Strasse kommt. Wir sind für zwei Teile zuständig: von Thun bis Uttigen und von Rüschegg zurück nach Thun.</p>
+                    </li>
+                    <li>
+                        <p class="ablauf-zeit">Tagsüber</p>
+                        <h3>Rennen</h3>
+                        <p>Die Radstrecke führt zweimal über dieselbe Runde, zusammen 180 Kilometer mit rund 2200 Höhenmetern. Die Schilder bleiben stehen. Zeit, um an die Strecke zu gehen und zu fotografieren.</p>
+                    </li>
+                    <li>
+                        <p class="ablauf-zeit">Ab etwa 17.00 Uhr</p>
+                        <h3>Abbau</h3>
+                        <p>Hinter den letzten Athletinnen und Athleten fahren die Polizei und der Besenwagen. Ist der Besenwagen vorbei, fahren wir hinterher und räumen Stück für Stück ab.</p>
+                    </li>
+                </ol>
+            </section>
+
+            <section>
+                <h2>Von der Strecke</h2>
+                <ul class="bildreihe">
+                    <li><figure>
+                        <img src="assets/img/fotos/triathlon-bergkulisse-640.webp" srcset="assets/img/fotos/triathlon-bergkulisse-640.webp 640w, assets/img/fotos/triathlon-bergkulisse-1280.webp 1280w" sizes="(max-width: 47.5rem) 100vw, 20rem" width="2500" height="2146" loading="lazy" alt="Radfahrer fährt eine Strassenkurve hinunter, dahinter Berge im Dunst.">
+                        <figcaption>Vor den Bergen</figcaption>
+                    </figure></li>
+                    <li><figure>
+                        <img src="assets/img/fotos/triathlon-bauernhaus-640.webp" srcset="assets/img/fotos/triathlon-bauernhaus-640.webp 640w, assets/img/fotos/triathlon-bauernhaus-1280.webp 1280w" sizes="(max-width: 47.5rem) 100vw, 20rem" width="2500" height="1667" loading="lazy" alt="Triathlet in rotem Anzug fährt eine Kurve vor einem Bauernhaus, daneben ein Tempo-50-Schild.">
+                        <figcaption>Tempo 50</figcaption>
+                    </figure></li>
+                    <li><figure>
+                        <img src="assets/img/fotos/triathlon-zeitfahrrad-640.webp" srcset="assets/img/fotos/triathlon-zeitfahrrad-640.webp 640w, assets/img/fotos/triathlon-zeitfahrrad-1280.webp 1280w" sizes="(max-width: 47.5rem) 100vw, 20rem" width="1667" height="2500" loading="lazy" alt="Triathlet in grün-blauem Anzug auf dem Zeitfahrrad, tief über den Lenker gebeugt.">
+                        <figcaption>Auf dem Aerolenker</figcaption>
+                    </figure></li>
+                </ul>
+                <p>Mehr davon in der <a href="galerie.html">Galerie</a> unter «Sport».</p>
+            </section>
+
+            <section>
+                <h2>Fakten</h2>
+                <dl class="fakten">
+                    <div><dt>Team</dt><dd>Leandro Kübli, Louis Bachmann und ich</dd></div>
+                    <div><dt>Rolle</dt><dd>Helfer, Verkehrsumleitung auf der Radstrecke</dd></div>
+                    <div><dt>Abschnitte</dt><dd>Thun bis Uttigen, Rüschegg bis Thun</dd></div>
+                    <div><dt>Material</dt><dd>rund 80 Umleitungsschilder</dd></div>
+                    <div><dt>Anlass</dt><dd><a href="https://www.ironman.com/races/im-switzerland">Ironman Switzerland, Thun</a></dd></div>
+                </dl>
+            </section>
+        </article>
+    </main>
+
+    <footer>
+        <small>&copy; 2026 Yannic Doutaz · Fotos und Videos: Yannic Doutaz</small>
+        · <a href="rechtliches.html#impressum">Impressum</a>
+        · <a href="rechtliches.html#datenschutz">Datenschutz</a>
+        · <a href="werkstatt.html">So entsteht diese Seite</a>
+    </footer>
+    <!-- Besucherstatistik ohne Cookies, siehe rechtliches.html#datenschutz -->
+    <script data-goatcounter="https://yannicdoutaz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
