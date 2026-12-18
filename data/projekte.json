@@ -60,7 +60,10 @@
             "kategorie": "studium",
             "meta": "Eigenes Projekt · BFH · 2026",
             "text": "Mein Lernsystem fürs Studium. Ein Python-Skript übernimmt die Unterlagen aus Moodle, ein Git-Repo hält Inhalte, Lernmodell und Entscheide fest. Eine Web-App mit zwei Modi plant das Semester und fragt den Stoff mit Karteikarten ab, die Aufgaben laufen mit TickTick synchron.",
-            "tags": ["Python", "Claude", "TickTick"]
+            "tags": ["Python", "Claude", "TickTick"],
+            "link": "studyguide.html",
+            "bild": "projekte/studyguide",
+            "bildAlt": "Wochenübersicht in StudyGuide mit Terminen, Fristen und Lernstand pro Modul."
         },
         {
             "titel": "RAG-Chatbot für den Support",

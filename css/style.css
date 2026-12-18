@@ -1501,7 +1501,38 @@ main.breite-seite {
     color: var(--farbe-text-leise);
 }
 
-/* ---------- Projektseiten: Funktionen ---------- */
+/* ---------- Projektseiten: Ansichten und Funktionen ---------- */
+/* Bildschirmfotos: das erste über die ganze Breite, die anderen nebeneinander */
+.ansichten {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--abstand-m) 2rem;
+    margin: var(--abstand-m) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ansichten .breit {
+    grid-column: 1 / -1;
+}
+
+.ansichten figure {
+    margin: 0;
+}
+
+.ansichten img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1.5px solid var(--farbe-linie);
+    border-radius: var(--radius);
+}
+
+.ansichten figcaption {
+    margin-top: 0.75rem;
+    color: var(--farbe-text-leise);
+}
+
 .funktionen {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
@@ -1727,6 +1758,11 @@ main.werkstatt-seite {
 
 /* ---------- Mobile ---------- */
 @media (max-width: 47.5rem) {
+    /* Bildschirmfotos untereinander */
+    .ansichten {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
     /* MyLearnConnect am Handy: Regler über die ganze Breite, Bildschirme zu zweit */
     .vergleich-reihe {
         grid-template-columns: repeat(2, minmax(0, 1fr));
