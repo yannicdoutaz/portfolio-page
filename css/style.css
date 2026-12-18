@@ -593,6 +593,87 @@ body > header:not(.kopfzeile) nav a {
     margin-top: 2.25rem;
 }
 
+/* ---------- Werdegang: Zeitstrahl ---------- */
+.werdegang {
+    margin-top: var(--abstand-l);
+}
+
+.werdegang h3 {
+    margin-bottom: var(--abstand-m);
+    font-size: var(--titel-m);
+}
+
+.zeitstrahl {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Drei Spalten: Jahr, Linie mit Punkt, Inhalt. Die Linie zeichnet ::before, den Punkt ::after. */
+.zeitstrahl li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 9rem minmax(0, 1fr);
+    gap: 4rem;
+    padding-bottom: 2.25rem;
+}
+
+.zeitstrahl li::before,
+.zeitstrahl li::after {
+    content: "";
+    position: absolute;
+    left: 11rem;
+    translate: -50% 0;
+}
+
+.zeitstrahl li::before {
+    top: 0.5rem;
+    bottom: -0.5rem;
+    width: 2px;
+    background-color: var(--farbe-linie);
+}
+
+.zeitstrahl li:last-child::before {
+    display: none;
+}
+
+.zeitstrahl li::after {
+    top: 0.45rem;
+    width: 0.9rem;
+    aspect-ratio: 1;
+    background-color: var(--farbe-gold);
+    border: 3px solid var(--farbe-grund);
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px var(--farbe-gold);
+}
+
+.zeitstrahl .zeitstrahl-neben::after {
+    background-color: var(--farbe-grund);
+}
+
+.zeitstrahl p {
+    max-width: var(--breite-text);
+    margin: 0.5rem 0 0;
+}
+
+.zeitstrahl .zeitstrahl-zeit {
+    margin: 0;
+    font-weight: 600;
+    text-align: right;
+    color: var(--farbe-gold);
+}
+
+.zeitstrahl h4 {
+    margin: 0;
+    font-size: var(--text-l);
+    line-height: 1.35;
+}
+
+.zeitstrahl .zeitstrahl-ort {
+    margin-top: 0.15rem;
+    color: var(--farbe-text-leise);
+}
+
 /* ---------- Bereiche (Reiter) ---------- */
 .reiter-pfeile {
     display: flex;
@@ -1758,6 +1839,22 @@ main.werkstatt-seite {
 
 /* ---------- Mobile ---------- */
 @media (max-width: 47.5rem) {
+    /* Zeitstrahl: Linie links, Jahr über dem Inhalt */
+    .zeitstrahl li {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.25rem;
+        padding-left: 2rem;
+    }
+
+    .zeitstrahl li::before,
+    .zeitstrahl li::after {
+        left: 0.5rem;
+    }
+
+    .zeitstrahl .zeitstrahl-zeit {
+        text-align: left;
+    }
+
     /* Bildschirmfotos untereinander */
     .ansichten {
         grid-template-columns: minmax(0, 1fr);
